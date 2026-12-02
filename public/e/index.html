@@ -571,6 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ready = () => { introDone = true; body.classList.remove('intro-on'); busy = false; };
     const finishIntro = () => {
       if (introDone) return; introDone = true;
+      if (currentLogo?.parts) currentLogo.parts.forEach(p => p.g.getAnimations().forEach(a => a.cancel()));
       gsap.killTweensOf([clip, himg, $('#homeLogo')]);
       gsap.set(clip, { clipPath: 'inset(0% 0% 0% 0%)' }); gsap.set(himg, { scale: 1 }); gsap.set($('#homeLogo'), { opacity: 1 });
       body.classList.remove('intro-on'); busy = false;
@@ -585,14 +586,26 @@ document.addEventListener('DOMContentLoaded', () => {
       mountLogo($('#homeLogo')).then(L => { currentLogo = L; });
     } else {
       gsap.set(clip, { clipPath: 'inset(0 0 100% 0)' }); gsap.set(himg, { scale: 1 }); gsap.set($('#homeLogo'), { opacity: 0 });
-      const fallback = setTimeout(finishIntro, 1200);
-      mountLogo($('#homeLogo')).then(L => {
-        currentLogo = L;
-        if (!L) { clearTimeout(fallback); finishIntro(); return; }
+      let introStarted = false;
+      const sequenceFallback = setTimeout(finishIntro, 5000);
+      const openPhoto = () => {
         if (introDone) return;
-        gsap.timeline({ onComplete: () => { clearTimeout(fallback); ready(); } })
+        gsap.to(clip, { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, ease: 'power2.inOut', onComplete: () => { clearTimeout(sequenceFallback); ready(); } });
+      };
+      const simpleIntro = () => {
+        if (introDone || introStarted) return; introStarted = true;
+        gsap.timeline({ onComplete: () => { clearTimeout(sequenceFallback); ready(); } })
           .to($('#homeLogo'), { opacity: 1, duration: .3, ease: 'power1.out' }, 0)
           .to(clip, { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, ease: 'power2.inOut' }, .35);
+      };
+      const loadFallback = setTimeout(simpleIntro, 1200);
+      mountLogo($('#homeLogo')).then(L => {
+        currentLogo = L; clearTimeout(loadFallback);
+        if (introDone || introStarted) return;
+        if (!L) { simpleIntro(); return; }
+        introStarted = true; gsap.set($('#homeLogo'), { opacity: 1 });
+        Promise.resolve().then(() => { L.hideAll(); return L.play({ speed: 2 }); })
+          .then(() => { if (!introDone) openPhoto(); }, () => { if (!introDone) openPhoto(); });
       });
     }
     setChrome(0);
