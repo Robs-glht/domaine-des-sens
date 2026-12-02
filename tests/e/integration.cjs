@@ -221,6 +221,26 @@ async function trapMailto(page) {
       } finally { await context.close(); }
     });
 
+    /* ---------- Intro luxe : un geste ne doit jamais retenir ---------- */
+    await run('intro-skip', async checks => {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
+      try {
+        const page = await context.newPage();
+        await page.goto(`${ORIGIN}/e/`, { waitUntil: 'domcontentloaded' });
+        assert.equal(await page.locator('body').evaluate(el => el.classList.contains('intro-on')), true);
+        const started = Date.now();
+        await page.mouse.move(700, 420);
+        await page.mouse.wheel(0, 400);
+        await page.waitForFunction(() => !document.body.classList.contains('intro-on'), null, { timeout: 1500 });
+        assert.equal(Date.now() - started < 1000, true, 'le wheel saute immédiatement l’intro');
+        await page.waitForFunction(() => {
+          const current = document.querySelectorAll('.scene.cur');
+          return current.length === 1 && current[0].getAttribute('aria-label') === 'Le domaine';
+        }, null, { timeout: 6000 });
+        checks.push('wheel during the real intro skips it immediately and navigates to Le domaine');
+      } finally { await context.close(); }
+    });
+
     /* ---------- Trackpad réel, avec intro (régression Julien) ---------- */
     await run('trackpad-reel', async checks => {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });

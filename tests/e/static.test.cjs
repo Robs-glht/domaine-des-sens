@@ -150,10 +150,12 @@ test('format radios implement roving tabindex and the quantity is announced', ()
   assert.match(html, /id="q" aria-live="polite"/);
 });
 
-test('reduced motion uses instant navigation and disables decorative breathing', () => {
+test('reduced motion stays instant and luxe removes infinite decoration', () => {
   const html = read('index.html');
   assert.match(html, /behavior:\s*reduce\s*\?\s*'auto'\s*:\s*'smooth'/);
-  assert.match(html, /if\s*\(!reduce\)\s*L\.breathe\(\)/);
+  assert.doesNotMatch(html, /\.breathe\(/);
+  assert.doesNotMatch(html, /id="cursor"/);
+  assert.doesNotMatch(html, /stage\.addEventListener\('mousemove'/);
   assert.match(html, /@media \(prefers-reduced-motion:reduce\)/);
 });
 
