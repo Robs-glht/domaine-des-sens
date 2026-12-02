@@ -116,6 +116,26 @@ async function trapMailto(page) {
         assert.equal(await page.locator('body').evaluate(el => el.classList.contains('intro-on')), false);
         checks.push('document loads with one H1 and no blocking intro in test mode');
 
+        /* Régression Julien : la première impulsion molette doit fonctionner. */
+        await page.mouse.move(700, 420);
+        await page.mouse.wheel(0, 400);
+        await wait(3200);
+        assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), 'Le domaine', 'wheel bas ouvre la scène suivante');
+        assert.equal(await page.locator('body').evaluate(el => el.classList.contains('hint-used')), true, 'le hint disparaît après la première impulsion');
+        await page.mouse.wheel(0, -400);
+        await wait(3200);
+        assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), 'Accueil', 'wheel haut revient à la scène précédente');
+        checks.push('native wheel down/up navigates scenes and dismisses the scroll hint');
+
+        await page.evaluate(() => document.activeElement?.blur());
+        await page.keyboard.press('End');
+        await wait(3200);
+        assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), 'Venir au domaine', 'Fin rejoint la dernière scène');
+        await page.keyboard.press('Home');
+        await wait(3200);
+        assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), 'Accueil', 'Home revient à la première scène');
+        checks.push('Home/End keyboard navigation reaches first and last scenes');
+
         for (let i = 0; i < 6; i++) {
           await goScene(page, i);
           assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), ['Accueil', 'Le domaine', "L'histoire", 'Les cultures', "L'huile", 'Venir au domaine'][i]);
@@ -150,6 +170,13 @@ async function trapMailto(page) {
         await page.locator('#checkout').click();
         await wait(100);
         assert.equal(await page.locator('#toast').evaluate(el => el.classList.contains('on')), true);
+        await page.keyboard.press('Tab');
+        const toastLink = page.locator('#toast a[href^="mailto:contact@ledomainedessens.fr"]');
+        assert.equal(await toastLink.evaluate(el => el === document.activeElement), true, 'le lien mailto doit être atteignable au clavier');
+        await wait(2500);
+        assert.equal(await page.locator('#toast').evaluate(el => el.classList.contains('on') && !el.hidden), true, 'le toast reste visible tant que son lien a le focus');
+        assert.equal(await toastLink.evaluate(el => el === document.activeElement), true, 'le focus ne doit pas retomber sur BODY');
+        checks.push('checkout mailto keeps focus and remains visible beyond 2.2 seconds');
         await page.keyboard.press('Escape');
         await wait(800);
         assert.equal(await page.locator('#cart-drawer').getAttribute('aria-hidden'), 'true');
@@ -158,12 +185,31 @@ async function trapMailto(page) {
 
         await page.locator('[data-open-cart]').click();
         await wait(800);
+        await page.locator('#cart-drawer').hover();
+        await page.mouse.wheel(0, 400);
+        await wait(400);
+        assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), "L'huile", 'le tiroir ouvert isole la molette');
         for (let i = 0; i < 12; i++) {
           await page.keyboard.press('Tab');
           assert.equal(await page.evaluate(() => !!document.activeElement.closest('#cart-drawer')), true);
         }
         await page.keyboard.press('Escape');
         checks.push('closed and open cart never leak keyboard focus to the background');
+
+        /* Régression Sol : navigation clavier et visibilité réelle des étapes sorties. */
+        for (const i of [2, 3, 5]) {
+          await page.locator(`.chapters [data-go="${i}"]`).focus();
+          await page.keyboard.press('Enter');
+          await wait(3200);
+        }
+        assert.equal(await page.locator('.scene.cur').getAttribute('aria-label'), 'Venir au domaine');
+        const renderedOutsideSteps = await page.evaluate(() => [...document.querySelectorAll('.scene:not(.cur) .step')].filter(el => {
+          const s = getComputedStyle(el);
+          return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity !== 0 && el.getClientRects().length;
+        }).map(el => ({ scene: el.closest('.scene').getAttribute('aria-label'), html: el.outerHTML.slice(0, 100) })));
+        assert.deepEqual(renderedOutsideSteps, [], 'aucune étape hors scène courante ne doit être rendue');
+        await page.screenshot({ path: path.join(output, 'venir-apres-cultures.png') });
+        checks.push('keyboard Histoire → Cultures → Venir leaves no rendered steps outside the current scene');
 
         await goScene(page, 0);
         const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(r => ({ name: r.name, transferSize: r.transferSize, encodedBodySize: r.encodedBodySize })));
@@ -252,8 +298,12 @@ async function trapMailto(page) {
         await wait(400);
         await page.reload({ waitUntil: 'networkidle' });
         assert.equal(await page.locator('#count').textContent(), '1');
+        await page.goto(base, { waitUntil: 'networkidle' });
+        assert.equal(await page.locator('#count').textContent(), '1', 'le panier suit la navigation boutique → accueil');
+        await page.locator('[data-open-cart]').click();
+        assert.equal(await page.locator('#total').textContent(), '69 €');
         assert.deepEqual(errors, []);
-        checks.push('cart persists across reload; no console/HTTP errors');
+        checks.push('cart persists across reload and boutique → accueil navigation; no console/HTTP errors');
       } finally { await context.close(); }
     });
 
@@ -303,6 +353,23 @@ async function trapMailto(page) {
       } finally { await context.close(); }
     });
 
+    /* ---------- Sans JavaScript : aucun GET de données personnelles ---------- */
+    await run('sans-js', async checks => {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+      try {
+        const page = await context.newPage();
+        await page.goto(`${ORIGIN}/e/venir/`);
+        assert.equal(await page.locator('#contact-form').isVisible(), false, 'le formulaire doit être caché sans JS');
+        const noScriptMail = page.locator('noscript a[href="mailto:contact@ledomainedessens.fr"]');
+        assert.equal(await noScriptMail.count(), 1);
+        assert.equal(await page.locator('#contact-form').getAttribute('novalidate'), null);
+        await page.goto(base);
+        const visibleSteps = await page.locator('.step').evaluateAll(els => els.filter(el => getComputedStyle(el).visibility === 'visible').length);
+        assert.equal(visibleSteps, 9, 'sans JS, toutes les étapes restent lisibles en flux empilé');
+        checks.push('Venir exposes only direct mailto without JS; home steps remain readable');
+      } finally { await context.close(); }
+    });
+
     /* ---------- Pages éditoriales (Kimi) ---------- */
     await run('pages-editoriales', async checks => {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
@@ -315,8 +382,17 @@ async function trapMailto(page) {
           await checkA11y(page, slug);
           assert.deepEqual(errors, [], `${slug}: aucune erreur HTTP/console (assets 404 ?)`);
           await page.screenshot({ path: path.join(output, `${slug}-desktop.png`), fullPage: true });
+          await page.locator('[data-open-cart]').click();
+          await page.locator('#checkout').click();
+          await page.keyboard.press('Tab');
+          const mailLink = page.locator('#toast a[href^="mailto:contact@ledomainedessens.fr"]');
+          assert.equal(await mailLink.evaluate(el => el === document.activeElement), true, `${slug}: lien mailto accessible au clavier`);
+          await wait(2400);
+          assert.equal(await page.locator('#toast').evaluate(el => el.classList.contains('on') && !el.hidden), true, `${slug}: toast maintenu pendant le focus`);
+          assert.equal(await mailLink.evaluate(el => el === document.activeElement), true);
+          await page.keyboard.press('Escape');
           await page.close();
-          checks.push(`${slug}: h1, nav, axe, zéro 404`);
+          checks.push(`${slug}: h1, nav, axe, zéro 404, focus mailto maintenu`);
         }
       } finally { await context.close(); }
     });
@@ -367,6 +443,11 @@ async function trapMailto(page) {
         /* accueil (Kimi) — restauré */
         const { page: rp } = await openPage(reduced, base);
         assert.equal(await rp.locator('body').evaluate(el => el.classList.contains('flat')), true);
+        await rp.evaluate(() => { window.__wheelPrevented = null; document.addEventListener('wheel', e => { window.__wheelPrevented = e.defaultPrevented; }, { passive: true }); });
+        await rp.mouse.wheel(0, 400);
+        await wait(400);
+        assert.equal(await rp.evaluate(() => window.__wheelPrevented), false, 'reduced-motion laisse la molette native non interceptée');
+        assert.equal(await rp.evaluate(() => scrollY > 0), true, 'reduced-motion conserve le défilement natif');
         const runningInfinite = await rp.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getTiming?.().iterations === Infinity).length);
         assert.equal(runningInfinite, 0);
         await rp.screenshot({ path: path.join(output, 'reduced-motion.png') });

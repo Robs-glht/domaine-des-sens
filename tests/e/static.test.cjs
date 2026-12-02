@@ -64,7 +64,7 @@ for (const { rel, url, active, lane } of PAGES) {
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/);
     assert.match(html, /\/e\/vendor\/gsap\.min\.js/);
     assert.match(html, /\/e\/vendor\/ScrollTrigger\.min\.js/);
-    assert.match(html, /\/e\/vendor\/lenis\.min\.js/);
+    if (['domaine/index.html', 'cultures/index.html', 'mentions-legales/index.html'].includes(rel)) assert.doesNotMatch(html, /\/e\/vendor\/lenis\.min\.js/);
     assert.match(html, /\/e\/fonts\/cormorant-garamond-latin\.woff2/);
     assert.match(html, /\/e\/fonts\/manrope-latin\.woff2/);
     assert.match(html, /font-display:\s*swap/);
@@ -194,7 +194,9 @@ test('venir — adresse, itinéraire sécurisé, formulaire mailto fiable sans b
   const maps = html.match(/<a[^>]+href="https:\/\/maps\.google\.com\/[^"]*"[^>]*>/);
   assert.ok(maps, 'lien Google Maps absent');
   assert.match(maps[0], /rel="noopener"/);
-  assert.match(html, /<form[^>]+id="contact-form"/);
+  assert.match(html, /<form[^>]+id="contact-form"[^>]+hidden/);
+  assert.doesNotMatch(html, /novalidate/i);
+  assert.match(html, /<noscript>[\s\S]*?mailto:contact@ledomainedessens\.fr[\s\S]*?<\/noscript>/);
   assert.doesNotMatch(html, /action="mailto:/);
   assert.match(html, /mailto:contact@ledomainedessens\.fr/);
   assert.match(html, /id="mailto-fallback"/);

@@ -25,3 +25,13 @@ Objectif : disposer d’une direction photographique homogène et haut de gamme 
 - Droits d’utilisation web et réseaux sociaux confirmés, avec crédits éventuels.
 - Noms de fichiers explicites et légendes permettant d’identifier les personnes, dates, parcelles et contenants.
 - Logos officiels et justificatifs visuels des mentions AOP et bio, si leur usage est autorisé.
+
+## Filigranes à remplacer
+
+Contrôle visuel des **19 fichiers WebP** de `public/e/img/` effectué le 02/12/2026.
+
+| Fichier source | Constat | Remplacement provisoire en démo | Visuel client définitif à fournir |
+|---|---|---|---|
+| `Amande_NB` | Filigrane iStock visible sur la gravure d'amande | `public/e/img/Amande_NB.webp` régénéré depuis la gravure botanique originale `public/e/img/Amande_NB_provisoire.svg`, sans filigrane ; l'original `public/img/` est intact | Gravure d'amandier libre de droits, ou photographie verticale/carrée de branches, fleurs et amandes du domaine |
+
+Les 18 autres WebP, dont `Olive_NB.webp` et `Vigne_NB.webp`, ne présentent pas de filigrane visible à l'œil dans les fichiers inspectés. Cette inspection visuelle ne remplace pas la confirmation des droits d'utilisation par le client.

@@ -234,6 +234,7 @@
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  [hidden]{display:none!important}
   h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1}
   :focus-visible{outline:2px solid currentColor;outline-offset:3px}
   .u-line{position:relative}
@@ -361,7 +362,7 @@
     <a class="u-line" href="/e/boutique/">Boutique</a>
     <a class="u-line" href="/e/venir/" aria-current="page">Venir</a>
   </nav>
-  <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier <b id="count">0</b></button>
+  <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier <b id="count" aria-live="polite">0</b></button>
 </header>
 
 <main id="main">
@@ -392,7 +393,7 @@
   <section class="contact" id="ecrire" aria-label="Formulaire de contact">
     <h2 class="rv">Écrire au domaine</h2>
     <p class="intro rv">Le formulaire ouvre votre messagerie avec un message prérempli : rien n'est envoyé depuis le site, vous gardez la main sur l'envoi.</p>
-    <form id="contact-form" class="rv" novalidate="false">
+    <form id="contact-form" class="rv" hidden>
       <div class="field-row">
         <div class="field">
           <label for="contact-name">Votre nom</label>
@@ -414,6 +415,7 @@
       <button class="add" type="submit"><span>Ouvrir dans ma messagerie</span></button>
       <p class="direct">ou écrivez-nous directement : <a class="u-line" id="mailto-fallback" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a></p>
     </form>
+    <noscript><p class="direct">Sans JavaScript, écrivez-nous directement : <a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a></p></noscript>
   </section>
 </main>
 
@@ -526,6 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
      Pas d'action mailto sur le form (peu fiable) : le bouton construit l'URL,
      met à jour #mailto-fallback puis le clique. */
   const form = $('#contact-form');
+  form.hidden = false;
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
