@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version D · Le Domaine des Sens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf8; --soft:#f2f0ec; --ink:#141414; --ink-2:#55524d; --ink-3:#8c8882;
+    --line:rgba(20,20,20,.12); --black:#0d0d0d; --paper:#f4f1ec;
+    --display:"Marcellus",Georgia,serif; --sans:"Lato",system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* En-tête blanc, comme l'original */
+  header{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1360px}
+  .logo img{height:17px;width:auto}
+  nav ul{display:flex;gap:36px;list-style:none;font-size:15px}
+  nav a{color:var(--ink-2);transition:color .2s var(--ease)} nav a:hover{color:var(--ink)}
+  .tools{display:flex;align-items:center;gap:24px;font-size:15px;color:var(--ink-2)}
+  .tools a:hover{color:var(--ink)}
+  .cart{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;color:var(--ink)}
+  .cart b{font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* Hero : Eygalières + le carré noir du logo */
+  .hero{position:relative;height:calc(100svh - 72px);min-height:560px;overflow:hidden;display:grid;place-items:center}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 40%)}
+  .seal{position:relative;z-index:1;width:clamp(200px,20vw,280px);aspect-ratio:1;background:var(--black);display:flex;align-items:center;justify-content:center}
+  .seal img{width:72%;height:auto}
+  .hero-foot{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff}
+  .hero-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:32px;max-width:1360px}
+  .hero-foot p{font-size:15px;opacity:.9}
+  .hero-foot .links{display:flex;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:4px;font:700 14px var(--sans);letter-spacing:.02em;cursor:pointer;border:0;transition:background-color .2s var(--ease),color .2s var(--ease),transform .1s var(--ease)}
+  .btn:active{transform:scale(.98)}
+  .btn-white{background:#fff;color:var(--ink)} .btn-white:hover{background:var(--paper)}
+  .btn-glass{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)} .btn-glass:hover{background:rgba(255,255,255,.12)}
+  .btn-black{background:var(--ink);color:#fff;width:100%} .btn-black:hover{background:#333}
+
+  /* Ouverture noire : Août 2017 */
+  .opening{background:var(--black);color:#fff;text-align:center;padding:112px 0}
+  .opening .date{font:400 clamp(44px,5vw,72px)/1 var(--display)}
+  .opening hr{width:48px;border:0;border-top:1px solid rgba(255,255,255,.5);margin:28px auto}
+  .opening h2{font:700 20px var(--sans);margin-bottom:8px}
+  .opening p{color:rgba(255,255,255,.7)}
+
+  /* Frise */
+  .histoire{padding:120px 0 40px}
+  .sec-title{text-align:center;margin-bottom:80px}
+  .sec-title small{display:block;font-size:14px;color:var(--ink-3);margin-bottom:12px}
+  .sec-title h2{font-size:clamp(36px,4vw,56px)}
+  .timeline{position:relative;list-style:none}
+  .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+  .step{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;padding:48px 0}
+  .step::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink)}
+  .step .pic{border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+  .step .pic img{width:100%;height:100%;object-fit:cover}
+  .step .pic.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none;border-radius:0}
+  .step .pic.duo img{border-radius:4px}
+  .step:nth-child(even) .pic{order:2}
+  .step .txt{max-width:440px}
+  .step:nth-child(odd) .txt{justify-self:start}
+  .step:nth-child(even) .txt{justify-self:end;text-align:right}
+  .step .date{font:400 clamp(32px,3vw,44px)/1 var(--display);margin-bottom:12px;font-variant-numeric:lining-nums}
+  .step h3{font:700 18px var(--sans);margin-bottom:12px}
+  .step p{color:var(--ink-2);font-size:16px}
+  .step p+p{margin-top:6px}
+  .step.solo{grid-template-columns:1fr;text-align:center;padding:56px 0}
+  .step.solo .txt{justify-self:center;text-align:center;background:var(--bg);padding:24px 32px;position:relative;z-index:1;max-width:520px}
+  .step.solo::before{display:none}
+
+  /* Récoltes : les trois carrés noirs */
+  .recoltes{padding:80px 0 128px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:var(--black);color:#fff;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+  .tile .head{padding:32px 32px 0;text-align:center}
+  .tile .when{font:400 clamp(30px,2.8vw,40px)/1.05 var(--display)}
+  .tile hr{width:40px;border:0;border-top:1px solid rgba(255,255,255,.45);margin:18px auto}
+  .tile h3{font:700 17px var(--sans)}
+  .tile p{font-size:14px;color:rgba(255,255,255,.6);margin-top:4px}
+  .tile img{width:100%;aspect-ratio:1;object-fit:cover;margin-top:auto}
+
+  /* E-boutique */
+  .boutique{background:var(--soft);padding:120px 0}
+  .shop{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:stretch}
+  .shop-intro{position:relative;border-radius:4px;overflow:hidden;min-height:520px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+  .shop-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .shop-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 50%)}
+  .shop-intro *{position:relative;z-index:1}
+  .shop-intro h2{font-size:clamp(36px,3.6vw,52px);margin-bottom:8px}
+  .shop-intro p{font-size:15px;opacity:.9;max-width:34ch}
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1040px;margin:0 auto}
+  .product{background:var(--bg);border-radius:4px;padding:16px;display:flex;flex-direction:column}
+  .product .ph{aspect-ratio:1;border-radius:2px;overflow:hidden;background:#fff}
+  .product .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .product:hover .ph img{transform:scale(1.02)}
+  .product h3{font:400 22px/1.15 var(--display);margin:16px 4px 4px}
+  .product .meta{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 16px;font-size:14px;color:var(--ink-3)}
+  .product .price{font:700 17px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+  .product .btn{margin-top:auto}
+
+  /* Contact */
+  .contact{padding:120px 0;text-align:center}
+  .contact address{font:400 clamp(26px,2.8vw,36px)/1.3 var(--display);font-style:normal;margin:8px 0 20px}
+  .contact .mail{border-bottom:1px solid var(--ink);padding-bottom:2px}
+  .contact .links{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .btn-line{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)} .btn-line:hover{background:var(--soft)}
+  .contact .btn-black{width:auto}
+
+  footer{background:var(--black);color:rgba(255,255,255,.6);padding:56px 0 40px;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;max-width:1360px}
+  footer img{width:110px;height:auto;margin-bottom:16px}
+  footer ul{display:flex;gap:24px;list-style:none}
+  footer a:hover{color:#fff}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;font-size:14px;transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none;z-index:30}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .pbar{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:rgba(28,26,22,.88);backdrop-filter:blur(10px);font:500 13px/1 "Hanken Grotesk",system-ui,sans-serif;color:#efe8da;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+  .pbar a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;color:rgba(239,232,218,.7);text-decoration:none;transition:background-color .2s,color .2s}
+  .pbar a:hover{color:#efe8da;background:rgba(239,232,218,.08)}
+  .pbar a[aria-current]{background:#efe8da;color:#1c1a16}
+  .pbar .sep{width:1px;height:16px;background:rgba(239,232,218,.2);margin:0 4px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    nav,.tools .acc{display:none}
+    .hero-foot .wrap{flex-direction:column;align-items:flex-start}
+    .opening{padding:80px 0}
+    .histoire{padding:88px 0 24px}
+    .sec-title{margin-bottom:48px}
+    .timeline::before{left:4px}
+    .step,.step.solo{grid-template-columns:1fr;gap:20px;padding:32px 0 32px 32px;text-align:left}
+    .step::before{left:4px;top:40px}
+    .step.solo::before{display:block}
+    .step:nth-child(even) .pic{order:0}
+    .step .txt,.step:nth-child(even) .txt,.step.solo .txt{justify-self:start;text-align:left;padding:0;background:none}
+    .tiles,.shop,.products{grid-template-columns:1fr}
+    .shop-intro{min-height:360px}
+    .boutique,.contact{padding:88px 0}
+  }
+  @media (max-width:600px){.pbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.pbar .lbl{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="/img/Le-Domaine-des-Sens-1.png" alt="Le Domaine des Sens"></a>
+    <nav><ul>
+      <li><a href="#top">Accueil</a></li>
+      <li><a href="#histoire">Histoire</a></li>
+      <li><a href="#boutique">E-boutique</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <div class="tools">
+      <a class="acc" href="#">Se connecter</a>
+      <a class="cart" href="#boutique">Panier <b id="count">0</b></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="/img/eygalieres.jpg" alt="Eygalières et les Alpilles au coucher du soleil">
+    <div class="seal"><img src="/img/DDS_Logotype-blanc-small.png" alt="Le Domaine des Sens, depuis 2020, Eygalières"></div>
+    <div class="hero-foot"><div class="wrap">
+      <p>Oliviers, amandiers et vignes au pied des Alpilles</p>
+      <div class="links">
+        <a class="btn btn-white" href="#boutique">E-boutique</a>
+        <a class="btn btn-glass" href="#histoire">Notre histoire</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="opening" id="histoire">
+    <div class="date">Août 2017</div>
+    <hr>
+    <h2>Découverte des Alpilles</h2>
+    <p>Premier séjour familial à Eygalières</p>
+  </section>
+
+  <section class="histoire">
+    <div class="wrap">
+      <div class="sec-title"><small>Histoire</small><h2>La naissance du domaine</h2></div>
+      <ol class="timeline">
+        <li class="step">
+          <div class="pic"><img src="/img/249b1258-fb8a-495f-b7dd-62ab31fa986e-2048x1901.jpg" alt="La bergerie du domaine" loading="lazy"></div>
+          <div class="txt"><div class="date">Juillet 2020</div><h3>Le coup de cœur</h3><p>Week-end post-confinement dans les Alpilles et visite d'une bergerie entourée de 6 hectares de terres agricoles.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/IMG_7651-scaled.jpg" alt="Les terres du domaine" loading="lazy"></div>
+          <div class="txt"><div class="date">Décembre 2020</div><h3>L'acquisition du domaine</h3><p>Étude des sols et choix des cultures : amandiers, oliviers et vignes.</p></div>
+        </li>
+        <li class="step solo">
+          <div class="txt"><div class="date">Janvier 2021</div><h3>L'apprentissage</h3><p>Formation de Laure et Guillaume, « La conduite d'un verger en amandiers », à la Chambre d'agriculture du Vaucluse, à Avignon.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/scions.jpg" alt="Les scions d'amandiers avant plantation" loading="lazy"></div>
+          <div class="txt"><div class="date">Avril 2021</div><h3>L'immersion</h3><p>Achat de 1 100 scions d'amandiers. L'aventure se concrétise.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/9110b5ec-966b-4cea-8888-afd0d970410a-scaled.jpg" alt="Le verger au coucher du soleil" loading="lazy"></div>
+          <div class="txt"><div class="date">Août 2021</div><h3>La préparation</h3><p>Recrutement du chef des cultures. Étude d'irrigation et demande de droit d'eau.</p><p>Organisation des cultures et définition des haies de protection contre les vents et le feu. Validation des plans, travaux et matériaux pour la bergerie.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic duo"><img src="/img/olives-recolte.jpg" alt="Récolte des olives au peigne" loading="lazy"><img src="/img/olives-filets.jpg" alt="Filets de récolte sous les oliviers" loading="lazy"></div>
+          <div class="txt"><div class="date">Hiver 2021 – 2022</div><h3>La mise en œuvre et la première récolte</h3><p>Première récolte d'olives et pressage au moulin. Débroussaillage, arrachage, déplantation et replantation des oliviers. Préparation des sols pour les amandiers.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/panneau.jpg" alt="Le panneau du Domaine des Sens" loading="lazy"></div>
+          <div class="txt"><div class="date">Mars 2022</div><h3>La plantation</h3><p>Plantation de 1 100 amandiers, implantation et mise en route de la ferti-irrigation.</p><p>Réflexion sur le nom de la propriété : le Domaine des Sens est né.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/IMG_7281-scaled.jpg" alt="Fleurs d'amandier" loading="lazy"></div>
+          <div class="txt"><div class="date">2022 – 2023</div><h3>L'expansion</h3><p>Acquisition de 24 hectares de terres agricoles supplémentaires, portant l'exploitation à 30 hectares.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/trio.jpg" alt="Les huiles d'olive du domaine" loading="lazy"></div>
+          <div class="txt"><div class="date">Novembre 2023</div><h3>La commercialisation</h3><p>Deuxième récolte d'olives, en AOP bio. Mise en bouteille et vente des produits.</p></div>
+        </li>
+        <li class="step solo">
+          <div class="txt"><div class="date">Mars 2024</div><h3>Les nouveaux amandiers</h3><p>Plantation de 400 amandiers supplémentaires.</p></div>
+        </li>
+        <li class="step">
+          <div class="pic"><img src="/img/vignes.jpg" alt="Les vignes" loading="lazy"></div>
+          <div class="txt"><div class="date">Septembre 2024</div><h3>La mise en bouteille du vin</h3><p>Première récolte des vignes.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="recoltes">
+    <div class="wrap">
+      <div class="sec-title"><small>Nos cultures</small><h2>Trois premières récoltes</h2></div>
+      <div class="tiles">
+        <article class="tile"><div class="head"><div class="when">Novembre 2023</div><hr><h3>L'olive</h3><p>2e récolte</p></div><img src="/img/Olive_NB.jpg" alt="Gravure d'un rameau d'olivier" loading="lazy"></article>
+        <article class="tile"><div class="head"><div class="when">Août 2024</div><hr><h3>La vigne</h3><p>1re récolte</p></div><img src="/img/Vigne_NB.jpg" alt="Gravure d'un pied de vigne" loading="lazy"></article>
+        <article class="tile"><div class="head"><div class="when">Septembre 2025</div><hr><h3>L'amande</h3><p>1re récolte</p></div><img src="/img/Amande_NB.jpg" alt="Gravure de branches d'amandier" loading="lazy"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="boutique" id="boutique">
+    <div class="wrap">
+      <div class="sec-title"><small>E-boutique</small><h2>L'huile d'olive du domaine</h2></div>
+      <div class="products">
+        <article class="product">
+          <div class="ph"><img src="/img/bidon-grand-768x768.jpg" alt="Bidon d'huile d'olive 2 L" loading="lazy"></div>
+          <h3>Bidon d'huile d'olive</h3>
+          <div class="meta"><span>2 L</span><span class="price">69 €</span></div>
+          <button class="btn btn-black" type="button" data-add>Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <div class="ph"><img src="/img/bouteille-grande-768x768.jpg" alt="Bouteille d'huile d'olive 50 cl" loading="lazy"></div>
+          <h3>Huile d'olive</h3>
+          <div class="meta"><span>50 cl</span><span class="price">20 €</span></div>
+          <button class="btn btn-black" type="button" data-add>Ajouter au panier</button>
+        </article>
+        <article class="product">
+          <div class="ph"><img src="/img/bouteille-petite-768x768.jpg" alt="Bouteille d'huile d'olive 25 cl" loading="lazy"></div>
+          <h3>Huile d'olive</h3>
+          <div class="meta"><span>25 cl</span><span class="price">11 €</span></div>
+          <button class="btn btn-black" type="button" data-add>Ajouter au panier</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-title" style="margin-bottom:0"><small>Contact</small></div>
+      <address>433 chemin de Tourredon<br>13810 Eygalières</address>
+      <a class="mail" href="mailto:l.demontalier@ledomainedessens.fr">l.demontalier@ledomainedessens.fr</a>
+      <div class="links">
+        <a class="btn btn-black" href="mailto:l.demontalier@ledomainedessens.fr">Nous écrire</a>
+        <a class="btn btn-line" href="https://maps.google.com/?q=433+Chemin+de+Tourredon+13810+Eygalieres" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="/img/DDS_Logotype-blanc-small.png" alt="Le Domaine des Sens"><p>© 2026 Le Domaine des Sens · Eygalières</p></div>
+    <ul><li><a href="#boutique">E-boutique</a></li><li><a href="#">Mentions légales</a></li><li><a href="#">CGV</a></li></ul>
+  </div>
+</footer>
+
+<script>if(self!==top)document.write("<style>.pbar{display:none}</style>")</script>
+<nav class="pbar" aria-label="Propositions"><a href="/">Les propositions</a><span class="sep"></span><a href="/a/">A<span class="lbl">&nbsp;· Photo</span></a><a href="/b/">B<span class="lbl">&nbsp;· Étiquette</span></a><a href="/c/">C<span class="lbl">&nbsp;· Nuit</span></a><a href="/d/" aria-current="page">D<span class="lbl">&nbsp;· Fidèle</span></a></nav>
+<div class="toast" id="toast" role="status">Ajouté au panier</div>
+<script>
+  let n=0;const c=document.getElementById('count'),t=document.getElementById('toast');let h;
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{c.textContent=++n;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1600)}));
+</script>
+</body>
+</html>
