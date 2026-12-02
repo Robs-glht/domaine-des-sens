@@ -567,8 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('[data-next]').forEach(b => b.addEventListener('click', () => { dismissHint(); next(1); }));
 
     const clip = $('#homeClip'), himg = $('#homeImg');
-    const fast = location.search.includes('nointro') || sessionStorage.getItem('dds-e-intro');
-    sessionStorage.setItem('dds-e-intro', '1');
+    const fast = location.search.includes('nointro');
     const ready = () => { introDone = true; body.classList.remove('intro-on'); busy = false; };
     const finishIntro = () => {
       if (introDone) return; introDone = true;
