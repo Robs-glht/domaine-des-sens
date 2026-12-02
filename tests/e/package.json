@@ -1,0 +1,13 @@
+{
+  "name": "domaine-des-sens-version-e-tests",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test:unit": "node --test cart.test.cjs static.test.cjs",
+    "test:integration": "node integration.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.2"
+  }
+}
