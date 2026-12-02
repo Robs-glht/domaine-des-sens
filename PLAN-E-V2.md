@@ -20,6 +20,15 @@
 - ⚠️ **Push résolu** : fork créé sur le compte de Julien → `origin` = `TDL-133/domaine-des-sens` (push OK), `upstream` = `Robs-glht/domaine-des-sens` (lecture). Branche `e-v2` poussée sur origin.
 - Les `tests/` non commités sont rangés dans un stash `tests E avant e-v2` sur `fix/version-e-audit`.
 
+## État au 02/12/2026 ~18 h 45
+- Phases 1-6 faites : benchmark, inventaire, design, assets (DeepSeek), 6 pages (Kimi+Qwen), tests 61/61 + intégration 8/8.
+- Revues : croisée Qwen (0 bloquant), Sol (3 défauts → corrigés), fidélité DeepSeek 64 OK.
+- UX : scroll molette/tactile/clavier sur l'accueil (bug inertie trackpad corrigé, vérif orchestrateur par rafales).
+- Passe LUXE (GO Julien) : pages intérieures faites (Qwen) ; accueil en cours (Kimi) : intro ≤1,2 s skippable (elle durait 6,1 s), boutons signature, header 64 px, retenue.
+- Audit Estoublon réel livré (`reports/estoublon-audit.md`).
+- Reste : livraison accueil luxe → tests finaux + relecture → verdict → GO Julien pour déploiement.
+- Client : `inventory/photos-manquantes.md` (14 visuels + amande provisoire), infos légales, CGV plus tard, confirmer prix/dates/e-mail (contact@ vs l.demontalier@).
+
 ## Phases
 | Phase | Quoi | Qui | État |
 |---|---|---|---|
