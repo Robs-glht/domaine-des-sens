@@ -35,6 +35,7 @@
   .intro .tree{width:72px;margin-bottom:28px;filter:invert(1);opacity:.85}
 
   .props{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 24px;padding-bottom:120px}
+  .prop.wide{grid-column:1/-1}
   .prop{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:12px;transition:background-color .2s var(--ease)}
   .prop:hover{background:#fff}
   .frame{position:relative;aspect-ratio:1440/900;border-radius:8px;overflow:hidden;background:var(--raised)}
@@ -99,12 +100,21 @@
   <section class="wrap intro">
     <div>
       <img class="tree" src="/img/DDS_Logotype-blanc-small.png" alt="">
-      <h1>Quatre directions pour le nouveau site</h1>
+      <h1>Cinq directions pour le nouveau site</h1>
     </div>
-    <p>Les trois premières versions gardent votre logo, vos photos et vos gravures, et changent l'ambiance. La version D reste au plus près du site actuel, en noir et blanc, avec la même frise, en plus clair. Cliquez sur une version pour la parcourir comme un vrai site.</p>
+    <p>Les trois premières versions gardent votre logo, vos photos et vos gravures, et changent l'ambiance. La version D reste au plus près du site actuel, en noir et blanc, avec la même frise, en plus clair. La version E, la plus récente, pousse l'expérience le plus loin : animations au scroll, logo qui pousse, choix de la bouteille interactif. Cliquez sur une version pour la parcourir comme un vrai site.</p>
   </section>
 
   <section class="wrap props">
+    <a class="prop wide" href="/e/">
+      <div class="frame"><iframe src="/e/" title="Aperçu de la version E" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <div class="top"><h2>Immersion</h2><span class="letter">Version E · nouvelle</span></div>
+        <p>La plus vivante. Le logo pousse comme l'arbre, puis Eygalières s'ouvre autour de lui. Le récit s'allume mot à mot, la frise défile à l'horizontale, les cultures s'ouvrent au survol et la bouteille se choisit format par format avant de voler dans le panier.</p>
+        <div class="spec"><span>Cormorant Garamond · Manrope</span><span class="sw"><i style="background:#0c0b09"></i><i style="background:#efe9dd"></i><i style="background:#f7f3ec"></i><i style="background:#171511"></i></span></div>
+        <span class="go">Voir la version E</span>
+      </div>
+    </a>
     <a class="prop" href="/a/">
       <div class="frame"><iframe src="/a/" title="Aperçu de la version A" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
       <div class="body">

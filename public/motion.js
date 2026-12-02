@@ -17,13 +17,9 @@
   .mo-veil{position:fixed;inset:0;z-index:9999;background:${veilColor};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;cursor:pointer;
     clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
   .mo-veil.out{clip-path:inset(0 0 100% 0)}
-  .mo-veil img{width:min(200px,44vw);height:auto;clip-path:inset(100% 0 0 0);animation:moLogo 1.3s .2s cubic-bezier(.2,.7,.2,1) forwards}
-  .mo-veil p{font:400 12px/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:moFade .9s .9s ease forwards}
-  .mo-veil i{position:absolute;left:50%;bottom:48px;width:120px;height:1px;margin-left:-60px;background:rgba(255,255,255,.18);overflow:hidden}
-  .mo-veil i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:moBar 1.7s .1s cubic-bezier(.6,0,.2,1) forwards}
-  @keyframes moLogo{to{clip-path:inset(0 0 0 0)}}
-  @keyframes moFade{to{opacity:.75}}
-  @keyframes moBar{to{transform:scaleX(1)}}
+  .mo-logo{width:min(240px,52vw);color:#fff;transform-origin:center}
+  .mo-logo svg{display:block;width:100%;height:auto}
+  .mo-skip{position:absolute;right:24px;bottom:20px;font:400 12px/1 system-ui,sans-serif;color:rgba(255,255,255,.45);letter-spacing:.04em}
   .mo-hero{transform:scale(1.14);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
   .mo-hero.go{transform:scale(1)}
   `;
@@ -64,22 +60,42 @@
     }, { passive: true });
   }
 
-  /* Intro d'ouverture : une fois par version et par session, jamais dans les aperçus */
+  /* Intro d'ouverture : le logo animé, une fois par version et par session, jamais dans les aperçus */
   const key = 'dds-intro:' + location.pathname;
-  if (framed || sessionStorage.getItem(key)) { start(); return; }
+  if (framed || sessionStorage.getItem(key) || location.search.includes('nointro')) { start(); return; }
   sessionStorage.setItem(key, '1');
   const veil = document.createElement('div');
   veil.className = 'mo-veil'; veil.setAttribute('aria-hidden', 'true');
-  veil.innerHTML = '<img src="/img/DDS_Logotype-blanc-small.png" alt=""><p>Eygalières · Alpilles</p><i></i>';
+  veil.innerHTML = '<div class="mo-logo"></div><span class="mo-skip">Passer</span>';
   document.body.appendChild(veil);
   d.style.overflow = 'hidden';
   let done = false;
+  const land = me?.dataset.land ? document.querySelector(me.dataset.land) : null;
   const open = () => {
     if (done) return; done = true;
-    veil.classList.add('out'); d.style.overflow = '';
-    setTimeout(start, 250);
-    setTimeout(() => veil.remove(), 1200);
+    d.style.overflow = '';
+    const logo = veil.querySelector('.mo-logo');
+    if (land && land.getBoundingClientRect().width) {
+      // le logo vient se poser à sa place dans la page pendant que le noir s'efface
+      const a = logo.getBoundingClientRect(), b = land.getBoundingClientRect();
+      const s = b.width / a.width, dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      land.style.opacity = 0;
+      logo.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${s})` }], { duration: 1100, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+      veil.animate([{ backgroundColor: getComputedStyle(veil).backgroundColor }, { backgroundColor: 'transparent' }], { duration: 900, delay: 250, easing: 'ease', fill: 'forwards' });
+      setTimeout(start, 300);
+      setTimeout(() => { land.style.transition = 'none'; land.style.opacity = 1; veil.remove(); }, 1150);
+    } else {
+      veil.classList.add('out');
+      setTimeout(start, 250);
+      setTimeout(() => veil.remove(), 1200);
+    }
   };
   veil.addEventListener('click', open);
-  setTimeout(open, 1900);
+  const boot = () => {
+    if (!window.DDSLogo) { setTimeout(open, 1200); return; }
+    DDSLogo.mount(veil.querySelector('.mo-logo')).then(L => L.play()).then(() => setTimeout(open, 350), () => open());
+  };
+  if (window.DDSLogo) boot();
+  else { const sc = document.createElement('script'); sc.src = '/logo-anim.js'; sc.onload = boot; sc.onerror = () => open(); document.head.appendChild(sc); }
+  setTimeout(open, 6000);
 })();

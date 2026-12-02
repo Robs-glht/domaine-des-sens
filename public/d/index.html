@@ -417,7 +417,7 @@
 </footer>
 
 <script>if(self!==top)document.write("<style>.pbar{display:none}</style>")</script>
-<nav class="pbar" aria-label="Propositions"><a href="/">Les propositions</a><span class="sep"></span><a href="/a/">A<span class="lbl">&nbsp;· Photo</span></a><a href="/b/">B<span class="lbl">&nbsp;· Étiquette</span></a><a href="/c/">C<span class="lbl">&nbsp;· Nuit</span></a><a href="/d/" aria-current="page">D<span class="lbl">&nbsp;· Fidèle</span></a></nav>
+<nav class="pbar" aria-label="Propositions"><a href="/">Les propositions</a><span class="sep"></span><a href="/a/">A<span class="lbl">&nbsp;· Photo</span></a><a href="/b/">B<span class="lbl">&nbsp;· Étiquette</span></a><a href="/c/">C<span class="lbl">&nbsp;· Nuit</span></a><a href="/d/" aria-current="page">D<span class="lbl">&nbsp;· Fidèle</span></a><a href="/e/">E<span class="lbl">&nbsp;· Immersion</span></a></nav>
 <div class="scrim" data-close-cart></div>
 <aside class="cart-drawer" aria-label="Panier">
   <header><h2>Votre panier</h2><button class="x" type="button" data-close-cart>Fermer</button></header>
@@ -452,6 +452,6 @@
   const onScroll=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));tl.style.setProperty('--p',p);steps.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top+s.offsetHeight/2<mid))};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
-<script src="/motion.js" data-veil="#0d0d0d" data-hero=".hero>img" defer></script>
+<script src="/motion.js" data-veil="#0d0d0d" data-hero=".hero>img" data-land=".seal img" defer></script>
 </body>
 </html>
