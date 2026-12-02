@@ -1,0 +1,234 @@
+/* Design tokens — Le Domaine des Sens / maquette E
+   Import après les @font-face locaux. Aucune dépendance réseau. */
+:root {
+  /* Palette source */
+  --black: #0c0b09;
+  --bone: #efe9dd;
+  --paper: #f4efe6;
+  --ink: #171511;
+  --ink-2: #5a544a;
+  --ink-3: #8f887b;
+  --white: #fff;
+  --black-pure: #000;
+  --veil: #0d0d0d;
+  --d2: rgba(239, 233, 221, .72);
+  --d3: rgba(239, 233, 221, .48);
+  --line: rgba(23, 21, 17, .12);
+  --line-d: rgba(239, 233, 221, .16);
+
+  /* Familles et graisses : WOFF2 latin auto-hébergés, jamais Google Fonts */
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --font-body: var(--sans);
+  --font-display: var(--serif);
+  --text-body: 1rem;
+  --text-scene: 1.0625rem;
+  --text-small: .8125rem;
+  --text-ui: .875rem;
+  --text-nav: .75rem;
+  --text-brand: 1.25rem;
+  --text-product-title: clamp(2.5rem, 4vw, 3.75rem);
+  --text-domain-title: clamp(3rem, 6vw, 6rem);
+  --text-culture-title: clamp(4.5rem, 9vw, 9.375rem);
+  --text-year: clamp(4.5rem, 8vw, 8.5rem);
+  --text-giant: clamp(6.875rem, 19vw, 20rem);
+  --leading-display: 1;
+  --leading-body: 1.6;
+  --leading-year: .9;
+  --leading-giant: .8;
+  --measure-text: 44ch;
+  --measure-culture: 36ch;
+
+  /* Échelle d’espacement */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-2-5: .625rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-18: 4.5rem;
+  --space-22: 5.5rem;
+  --space-24: 6rem;
+  --space-30: 7.5rem;
+  --gap-product: 5vw;
+  --gap-visit: var(--space-10);
+  --gutter: 8vw;
+  --gutter-end: 7vw;
+  --gutter-product-end: 9vw;
+  --gutter-giant: 4vw;
+  --header-padding-block: var(--space-6);
+  --header-padding-inline: var(--space-8);
+
+  /* Dimensions et grilles */
+  --reading-max: 38.75rem;
+  --panel-max: 30rem;
+  --culture-text-max: 27.5rem;
+  --stage-max: 35rem;
+  --drawer-max: 27.5rem;
+  --logo-home-max: 15.625rem;
+  --logo-footer: 5.25rem;
+  --chapter-label-max: 8.75rem;
+  --control-height: 2.75rem;
+  --control-height-lg: 3.375rem;
+  --qty-height: 3.25rem;
+  --qty-width: 2.5rem;
+  --drawer-header: 4.75rem;
+  --cart-thumb: 4.5rem;
+  --counter-width: var(--space-30);
+  --scene-min-flat: 40rem;
+  --history-media-mobile: 42%;
+  --product-columns: 1fr 1fr;
+  --visit-columns: repeat(3, 1fr);
+  --format-columns: repeat(3, 1fr);
+  --cart-line-columns: var(--cart-thumb) 1fr auto;
+  --stage-perspective: 75rem;
+  --breakpoint-tablet: 900px; /* repère documentaire ; utiliser la media query */
+  --breakpoint-phone: 600px;  /* les custom properties ne fonctionnent pas dans @media */
+
+  /* Rayons */
+  --radius-xs: .25rem;
+  --radius-sm: .375rem;
+  --radius-md: .5rem;
+  --radius-lg: .75rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 62.4375rem;
+
+  /* Verre liquide et surfaces */
+  --glass-bg: rgba(255, 255, 255, .08);
+  --glass-line: rgba(255, 255, 255, .2);
+  --glass-bg-hover: rgba(255, 255, 255, .16);
+  --glass-bg-light: rgba(23, 21, 17, .05);
+  --glass-line-light: rgba(23, 21, 17, .12);
+  --glass-blur: 18px;
+  --glass-saturate: 150%;
+  --glass-header-blur: 20px;
+  --glass-header-saturate: 170%;
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, .28);
+  --glass-lowlight: inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+  --glass-header-line: inset 0 -1px 0 rgba(255, 255, 255, .08);
+  --stage-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+  --scrim-bg: rgba(0, 0, 0, .45);
+  --format-border-hover: rgba(255, 255, 255, .4);
+  --format-border-active: rgba(255, 255, 255, .85);
+  --format-bg-active: rgba(255, 255, 255, .1);
+  --home-shade: radial-gradient(ellipse at 50% 46%, rgba(12, 11, 9, .1), rgba(12, 11, 9, .5) 78%);
+  --domain-shade: linear-gradient(90deg, rgba(12, 11, 9, .8), rgba(12, 11, 9, .35) 55%, rgba(12, 11, 9, .1));
+  --domain-shade-mobile: linear-gradient(0deg, rgba(12, 11, 9, .88), rgba(12, 11, 9, .2) 75%);
+  --product-image-filter: blur(6px) brightness(.42);
+  --product-sheen: linear-gradient(115deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .16) 50%, rgba(255, 255, 255, 0) 60%);
+
+  /* Barre de prototypes : extraite pour fidélité, à ne pas livrer en production */
+  --pbar-bg: rgba(28, 26, 22, .88);
+  --pbar-bg-motion: rgba(28, 26, 22, .55);
+  --pbar-text: #efe8da;
+  --pbar-ink: #1c1a16;
+  --pbar-muted: rgba(239, 232, 218, .7);
+  --pbar-hover: rgba(239, 232, 218, .08);
+  --pbar-separator: rgba(239, 232, 218, .2);
+  --pbar-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+
+  /* Courbes et durées */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --io: cubic-bezier(.76, 0, .24, 1);
+  --ease-pop: cubic-bezier(.34, 1.5, .64, 1);
+  --ease-grow: cubic-bezier(.6, 0, .2, 1);
+  --duration-instant: .2s;
+  --duration-fast: .3s;
+  --duration-ui: .4s;
+  --duration-base: .5s;
+  --duration-leave: .55s;
+  --duration-drawer: .7s;
+  --duration-fade: .8s;
+  --duration-reveal: .9s;
+  --duration-enter: 1.1s;
+  --duration-image: 1.3s;
+  --duration-zoom: 1.4s;
+  --duration-scene: 1.3s;
+  --duration-hero: 2.6s;
+  --stagger-word: 50ms;
+  --stagger-item: 90ms;
+  --stagger-rv: 110ms;
+  --dl: 0ms; /* motion.js : délai d’apparition calculé, maximum 660 ms */
+  --dl-max: 660ms;
+  --toast-duration: 2.2s;
+  --intro-timeout: 6s;
+  --logo-breathe-min: 2.6s;
+  --logo-breathe-max: 4.4s;
+
+  /* Transformations */
+  --reveal-y: 28px;
+  --hero-scale: 1.14;
+  --image-hover-scale: 1.035;
+  --image-hover-saturate: 1.06;
+  --parallax-ratio: .22;
+  --tilt-max: 12deg;
+  --sh: -70%; /* position du reflet du produit */
+
+  /* Couches */
+  --z-corners: 40;
+  --z-chapters: 41;
+  --z-pbar: 50;
+  --z-scrim: 60;
+  --z-drawer: 61;
+  --z-fly: 80;
+  --z-cursor: 90;
+  --z-toast: 95;
+  --z-veil: 9999;
+
+  /* Accessibilité */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --touch-swipe-min: 40px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: 1.5rem;
+    --gutter-end: 3rem;
+    --header-padding-block: 1.125rem;
+    --header-padding-inline: var(--space-5);
+    --product-columns: 1fr;
+    --visit-columns: 1fr;
+    --gap-product: var(--space-4);
+    --gap-visit: var(--space-5);
+    --text-scene: .9375rem;
+    --text-giant: 24vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dl: 0ms;
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-ui: 0ms;
+    --duration-base: 0ms;
+    --duration-leave: 0ms;
+    --duration-drawer: 0ms;
+    --duration-fade: 0ms;
+    --duration-reveal: 0ms;
+    --duration-enter: 0ms;
+    --duration-image: 0ms;
+    --duration-zoom: 0ms;
+    --duration-scene: 0ms;
+    --duration-hero: 0ms;
+    --stagger-word: 0ms;
+    --stagger-item: 0ms;
+    --stagger-rv: 0ms;
+    --hero-scale: 1;
+    --image-hover-scale: 1;
+    --parallax-ratio: 0;
+  }
+}
