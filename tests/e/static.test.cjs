@@ -1,11 +1,122 @@
+/* Tests statiques E-v2 multipage — contrat design/SPEC-E-V2.md.
+   Chaque page de la SPEC : head, nav, h1 unique, assets locaux, alt, tiroir panier accessible.
+   Les pages de Kimi (index, domaine, cultures, mentions) et les assets de DeepSeek (vendor,
+   fonts, img, favicon) sont vérifiés ici mais ne sont PAS du ressort de Qwen : un échec sur
+   ces fichiers est attribué dans reports/qwen-build.md, pas corrigé par Qwen. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const html = fs.readFileSync(path.join(__dirname, '../../public/e/index.html'), 'utf8');
+const ROOT = path.join(__dirname, '../../public/e');
+const read = rel => {
+  const p = path.join(ROOT, rel);
+  assert.ok(fs.existsSync(p), `${rel} absent (page pas encore livrée par sa lane)`);
+  return fs.readFileSync(p, 'utf8');
+};
+
+/* Pages de la SPEC, avec le lien de nav qui doit porter aria-current="page".
+   mentions-legales n'est pas dans la nav principale : pas d'aria-current exigé. */
+const PAGES = [
+  { rel: 'index.html', url: '/e/', active: '/e/', lane: 'Kimi' },
+  { rel: 'domaine/index.html', url: '/e/domaine/', active: '/e/domaine/', lane: 'Kimi' },
+  { rel: 'cultures/index.html', url: '/e/cultures/', active: '/e/cultures/', lane: 'Kimi' },
+  { rel: 'mentions-legales/index.html', url: '/e/mentions-legales/', active: null, lane: 'Kimi' },
+  { rel: 'boutique/index.html', url: '/e/boutique/', active: '/e/boutique/', lane: 'Qwen' },
+  { rel: 'venir/index.html', url: '/e/venir/', active: '/e/venir/', lane: 'Qwen' },
+];
+
+for (const { rel, url, active, lane } of PAGES) {
+  test(`${url} — head complet (lang, title, description, favicon, robots) [${lane}]`, () => {
+    const html = read(rel);
+    assert.match(html, /<html lang="fr">/);
+    assert.match(html, /<title>[^<]+<\/title>/);
+    assert.match(html, /<meta name="description" content="[^"]+">/);
+    assert.match(html, /<link rel="icon" href="\/e\/favicon\.svg"/);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
+  });
+
+  test(`${url} — un seul h1 [${lane}]`, () => {
+    const html = read(rel);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  });
+
+  test(`${url} — nav multipage + compteur panier + aria-current [${lane}]`, () => {
+    const html = read(rel);
+    const header = html.match(/<header[\s\S]*?<\/header>/);
+    assert.ok(header, 'pas de <header>');
+    const nav = header[0];
+    for (const href of ['/e/', '/e/domaine/', '/e/cultures/', '/e/boutique/', '/e/venir/']) {
+      assert.ok(nav.includes(`href="${href}"`), `lien de nav manquant : ${href}`);
+    }
+    assert.match(nav, /data-open-cart[^>]*aria-controls="cart-drawer"[^>]*aria-expanded="false"|aria-controls="cart-drawer"[^>]*data-open-cart[^>]*aria-expanded="false"|aria-expanded="false"[^>]*aria-controls="cart-drawer"[^>]*data-open-cart|data-open-cart[^>]*aria-expanded="false"[^>]*aria-controls="cart-drawer"|aria-controls="cart-drawer"[^>]*aria-expanded="false"[^>]*data-open-cart|aria-expanded="false"[^>]*data-open-cart[^>]*aria-controls="cart-drawer"/);
+    assert.match(nav, /id="count"/);
+    if (active) {
+      const current = nav.match(/<a[^>]*aria-current="page"[^>]*>/g) || [];
+      assert.equal(current.length, 1, 'un seul aria-current="page" dans la nav');
+      assert.ok(current[0].includes(`href="${active}"`), `aria-current sur le lien actif ${active}`);
+    }
+  });
+
+  test(`${url} — assets 100 % locaux (vendor, fonts, webp), aucun CDN [${lane}]`, () => {
+    const html = read(rel);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/);
+    assert.match(html, /\/e\/vendor\/gsap\.min\.js/);
+    assert.match(html, /\/e\/vendor\/ScrollTrigger\.min\.js/);
+    assert.match(html, /\/e\/vendor\/lenis\.min\.js/);
+    assert.match(html, /\/e\/fonts\/cormorant-garamond-latin\.woff2/);
+    assert.match(html, /\/e\/fonts\/manrope-latin\.woff2/);
+    assert.match(html, /font-display:\s*swap/);
+    assert.doesNotMatch(html, /src="\/img\/[^"]+\.(?:jpg|png)"/);
+  });
+
+  test(`${url} — toutes les images en webp local avec alt [${lane}]`, () => {
+    /* markup uniquement : les <img> générés en JS sont vérifiés à l'exécution (axe, intégration) */
+    const html = read(rel).replace(/<script[\s\S]*?<\/script>/g, '');
+    const imgs = html.match(/<img\b[^>]*>/g) || [];
+    for (const img of imgs) {
+      const src = (img.match(/src="([^"]+)"/) || [])[1];
+      assert.ok(src && src.startsWith('/e/img/') && src.endsWith('.webp'), `image non webp locale : ${img.slice(0, 120)}`);
+      assert.match(img, /alt="[^"]*"/);
+      const alt = (img.match(/alt="([^"]*)"/) || [])[1];
+      if (alt === '') assert.match(img, /aria-hidden="true"|role="presentation"/, `alt vide sans rôle décoratif : ${img.slice(0, 120)}`);
+    }
+  });
+
+  test(`${url} — pied avec adresse, contact@ et mentions légales [${lane}]`, () => {
+    const html = read(rel);
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/);
+    assert.ok(footer, 'pas de <footer>');
+    assert.match(footer[0], /433 chemin de Tourredon/i);
+    assert.match(footer[0], /13810 Eygalières/);
+    assert.match(footer[0], /mailto:contact@ledomainedessens\.fr/);
+    assert.match(footer[0], /href="\/e\/mentions-legales\/"/);
+  });
+
+  test(`${url} — tiroir panier dialog accessible et initialement inerte [${lane}]`, () => {
+    const html = read(rel);
+    /* <div> ou <aside> : axe (aria-allowed-role) interdit role=dialog sur <aside> → <div> recommandé */
+    assert.match(html, /<(?:div|aside)[^>]+id="cart-drawer"[^>]+role="dialog"[^>]+aria-modal="true"[^>]+aria-hidden="true"[^>]+inert/);
+    assert.match(html, /id="gift"/);
+    assert.match(html, /<label[^>]+for="gift-message"[^>]*>/);
+    assert.match(html, /id="gift-message"/);
+    assert.match(html, /id="checkout"/);
+    assert.match(html, /id="toast"[^>]*role="status"|role="status"[^>]*id="toast"/);
+    assert.match(html, /id="total"/);
+    assert.match(html, /\/e\/cart\.js/);
+  });
+
+  test(`${url} — prefers-reduced-motion couvert en CSS [${lane}]`, () => {
+    const html = read(rel);
+    assert.match(html, /@media \(prefers-reduced-motion:\s*reduce\)/);
+  });
+}
+
+/* ---------- Contrat accueil (Kimi) : tests restaurés, inchangés dans l'esprit ---------- */
 
 test('version E has document metadata, one H1 and a local favicon', () => {
+  const html = read('index.html');
   assert.match(html, /<meta name="description" content="[^"]+">/);
   assert.match(html, /<link rel="icon" href="\/e\/favicon\.svg"/);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
@@ -13,6 +124,7 @@ test('version E has document metadata, one H1 and a local favicon', () => {
 });
 
 test('version E uses self-hosted fonts, GSAP and WebP assets', () => {
+  const html = read('index.html');
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/);
   assert.match(html, /\/e\/vendor\/gsap\.min\.js/);
   assert.match(html, /\/e\/fonts\/cormorant-garamond-latin\.woff2/);
@@ -22,13 +134,15 @@ test('version E uses self-hosted fonts, GSAP and WebP assets', () => {
 });
 
 test('the cart is an accessible, initially inert dialog', () => {
-  assert.match(html, /<aside[^>]+id="cart-drawer"[^>]+role="dialog"[^>]+aria-modal="true"[^>]+aria-hidden="true"[^>]+inert/);
+  const html = read('index.html');
+  assert.match(html, /<(?:div|aside)[^>]+id="cart-drawer"[^>]+role="dialog"[^>]+aria-modal="true"[^>]+aria-hidden="true"[^>]+inert/);
   assert.match(html, /aria-controls="cart-drawer"/);
   assert.match(html, /aria-expanded="false"/);
   assert.match(html, /<label[^>]+for="gift-message"[^>]*>/);
 });
 
 test('format radios implement roving tabindex and the quantity is announced', () => {
+  const html = read('index.html');
   const radios = [...html.matchAll(/<button class="fmt"[^>]+role="radio"[^>]*>/g)].map(m => m[0]);
   assert.equal(radios.length, 3);
   assert.equal(radios.filter(r => /tabindex="0"/.test(r)).length, 1);
@@ -37,7 +151,58 @@ test('format radios implement roving tabindex and the quantity is announced', ()
 });
 
 test('reduced motion uses instant navigation and disables decorative breathing', () => {
+  const html = read('index.html');
   assert.match(html, /behavior:\s*reduce\s*\?\s*'auto'\s*:\s*'smooth'/);
   assert.match(html, /if\s*\(!reduce\)\s*L\.breathe\(\)/);
   assert.match(html, /@media \(prefers-reduced-motion:reduce\)/);
+});
+
+/* ---------- Boutique (Qwen) ---------- */
+
+test('boutique — 3 produits aux prix du site actuel, configurateur roving tabindex', () => {
+  const html = read('boutique/index.html');
+  const radios = [...html.matchAll(/<button class="fmt"[^>]*>/g)].map(m => m[0]);
+  assert.equal(radios.length, 3);
+  assert.equal(radios.filter(r => /role="radio"/.test(r)).length, 3);
+  assert.equal(radios.filter(r => /tabindex="0"/.test(r)).length, 1);
+  assert.equal(radios.filter(r => /tabindex="-1"/.test(r)).length, 2);
+  assert.match(html, /data-price="20"/);
+  assert.match(html, /data-price="11"/);
+  assert.match(html, /data-price="69"/);
+  assert.match(html, /50 cl/);
+  assert.match(html, /25 cl/);
+  assert.match(html, /2 L/);
+  assert.match(html, /id="q" aria-live="polite"/);
+  for (const id of ['qm', 'qp', 'add', 'pr', 'use', 'lines']) assert.match(html, new RegExp(`id="${id}"`));
+});
+
+test('boutique — checkout non connecté : toast + mailto, aucune promesse de paiement', () => {
+  const html = read('boutique/index.html');
+  assert.match(html, /mailto:contact@ledomainedessens\.fr/);
+  assert.match(html, /La commande en ligne arrive bientôt/);
+  assert.doesNotMatch(html, /Paiement sécurisé/);
+  assert.doesNotMatch(html, /action="mailto:/);
+});
+
+/* ---------- Venir (Qwen) ---------- */
+
+test('venir — adresse, itinéraire sécurisé, formulaire mailto fiable sans backend', () => {
+  const html = read('venir/index.html');
+  assert.match(html, /433 chemin de Tourredon/i);
+  assert.match(html, /13810 Eygalières/);
+  assert.match(html, /Eygalières/);
+  const maps = html.match(/<a[^>]+href="https:\/\/maps\.google\.com\/[^"]*"[^>]*>/);
+  assert.ok(maps, 'lien Google Maps absent');
+  assert.match(maps[0], /rel="noopener"/);
+  assert.match(html, /<form[^>]+id="contact-form"/);
+  assert.doesNotMatch(html, /action="mailto:/);
+  assert.match(html, /mailto:contact@ledomainedessens\.fr/);
+  assert.match(html, /id="mailto-fallback"/);
+  for (const id of ['contact-name', 'contact-email', 'contact-message']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+    assert.match(html, new RegExp(`<label[^>]+for="${id}"`));
+  }
+  assert.match(html, /type="submit"/);
+  /* pas d'horaires inventés : aucun créneau chiffré de type « 9h-18h » */
+  assert.doesNotMatch(html, /\d{1,2}\s*h\s*[-–à]\s*\d{1,2}\s*h/);
 });
