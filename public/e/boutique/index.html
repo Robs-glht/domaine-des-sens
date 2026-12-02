@@ -416,6 +416,7 @@ main{padding-top:64px}
   .foot-cols{grid-template-columns:1fr;gap:24px}
 }
 </style>
+<link rel="stylesheet" href="/e/mobile.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -480,7 +481,7 @@ main{padding-top:64px}
       </div>
       <div class="panel rv">
         <h2>Composer votre commande</h2>
-        <p class="lead">Choisissez un format et une quantité, le panier s'ouvre à droite.</p>
+        <p class="lead">Choisissez un format et une quantité, puis ajoutez au panier.</p>
         <div class="formats" role="radiogroup" aria-label="Format">
           <button class="fmt" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="0" data-name="Huile d'olive · 25 cl" data-price="11" data-use="Pour goûter, ou pour offrir" data-img="/e/img/bouteille-petite-768x768.webp"><b>25 cl</b><span>11 €</span></button>
           <button class="fmt" type="button" role="radio" aria-checked="true" tabindex="0" data-i="1" data-name="Huile d'olive · 50 cl" data-price="20" data-use="Pour la table, en filet au moment de servir" data-img="/e/img/bouteille-grande-768x768.webp"><b>50 cl</b><span>20 €</span></button>
@@ -683,5 +684,6 @@ document.addEventListener('DOMContentLoaded', () => {
   render();
 });
 </script>
+<script src="/e/mobile.js" defer></script>
 </body>
 </html>

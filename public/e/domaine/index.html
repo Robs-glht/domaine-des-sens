@@ -186,6 +186,7 @@ main{padding-top:0}
   .foot-cols{grid-template-columns:1fr;gap:24px}
 }
 </style>
+<link rel="stylesheet" href="/e/mobile.css">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -218,7 +219,7 @@ main{padding-top:0}
       <li class="event"><figure class="event-media rv-img"><img src="/e/img/vignes.webp" alt="Les vignes du domaine" loading="lazy"></figure><div class="event-copy rv"><span class="year">2024</span><h3>Le premier vin</h3><p>400 amandiers de plus au printemps, et la première récolte des vignes en septembre.</p></div></li>
     </ol>
   </section>
-  <nav class="prolongements" aria-label="Prolongements"><a class="u-line" href="/e/cultures/">Les cultures</a><a class="u-line" href="/e/boutique/">La boutique</a><a class="u-line" href="/e/venir/">Venir au domaine</a></nav>
+  <nav class="prolongements" aria-label="Prolongements"><a class="u-line" href="/e/cultures/">Les cultures</a><a class="u-line" href="/e/boutique/">La boutique</a><a class="u-line" href="/e/venir/">Contact et accès</a></nav>
 </main>
 <footer class="foot">
   <div class="foot-top">
@@ -279,5 +280,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.rv, .rv-img').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 92%', onEnter: () => el.classList.add('in') }));
 });
 </script>
+<script src="/e/mobile.js" defer></script>
 </body>
 </html>

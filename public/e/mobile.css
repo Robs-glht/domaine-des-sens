@@ -1,0 +1,39 @@
+/* Version mobile commune aux pages intérieures : même en-tête que l'accueil (nom, Menu, Panier). */
+.menu-toggle{display:none}
+@media (max-width:900px){
+  .corners{flex-wrap:nowrap!important;height:60px!important;min-height:60px;padding:0 16px!important;gap:16px!important}
+  .corners .brand{margin-right:auto;font-size:18px}
+  .brand-full{display:inline!important}.brand-short{display:none!important}
+  .corners .main-nav{display:none!important}
+  .corners .menu-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:inherit}
+  .corners .cart-btn{min-height:44px;padding:0 4px;font-size:13px}
+  .corners .cart-lbl{display:inline!important}
+  body.menu-open .corners{background:var(--paper)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+  body.menu-open .corners .main-nav{display:flex!important;flex-direction:column;position:fixed;top:60px;left:0;right:0;width:auto;gap:0;padding:8px 16px 20px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(23,21,17,.08);overflow:visible}
+  body.menu-open .corners .main-nav a{display:flex;align-items:center;min-height:52px;padding:0;font:500 24px/1 var(--serif);color:var(--ink)!important;border-bottom:1px solid var(--line)}
+  body.menu-open .corners .main-nav a:last-child{border-bottom:0}
+  body.menu-open .corners .main-nav a::after{display:none}
+  body.menu-open .corners .main-nav a[aria-current="page"]{font-style:normal;color:var(--olive,var(--ink))!important}
+}
+@media (max-width:340px){.brand-full{display:none!important}.brand-short{display:inline!important}}
+@media (max-width:900px){
+  .facts b{white-space:nowrap}
+}
+/* Boutique : sur téléphone, les trois huiles en lignes compactes (photo à gauche, achat à droite) */
+@media (max-width:600px){
+  .grid .card{display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto auto 1fr auto;column-gap:16px;row-gap:4px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .grid .card figure{grid-row:1/5;margin:0;aspect-ratio:3/4}
+  .grid .card-head{flex-direction:column;gap:2px}
+  .grid .card .use{font-size:13px;margin:0}
+  .grid .card-buy{flex-direction:column;align-items:stretch;gap:8px}
+  .grid .card-buy .qty{align-self:flex-start}
+  .grid .card-buy .qty button{width:40px;height:40px}
+  .grid .card-buy .add{height:44px;min-height:44px;padding:0 14px}
+}
+/* Commande : moins d'air en haut sur téléphone, étapes sur une ligne */
+@media (max-width:600px){
+  .co{padding-top:40px!important}
+  .co-head{margin-bottom:32px}
+  .co-steps{gap:12px;font-size:12px;flex-wrap:wrap}
+  .recap{padding:20px}
+}
