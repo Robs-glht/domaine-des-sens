@@ -23,7 +23,38 @@
   .mo-hero{transform:scale(1.14);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
   .mo-hero.go{transform:scale(1)}
   `;
-  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  /* Détails demandés par Julien : survols très fins et un peu de verre liquide */
+  const touch = `
+  .mo .pbar{background:rgba(28,26,22,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.18)}
+  .mo .mo-zoom{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+  .mo :is(a,figure,.product,.tile,article):hover > .mo-zoom,.mo :is(a,figure,.product,.tile,article):hover .mo-zoom{transform:scale(1.035);filter:saturate(1.06)}
+  .mo .mo-ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+  .mo .mo-ul:hover{background-size:100% 1px}
+  .mo .mo-lift{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,background-color .3s,color .3s}
+  .mo .mo-lift:hover{transform:translateY(-1px)}
+  .mo .mo-lift:active{transform:translateY(0) scale(.98)}
+  .mo-glass header{transition:background-color .5s,backdrop-filter .5s,box-shadow .5s}
+  .mo-glass.mo-scrolled header{backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+  `;
+  const st = document.createElement('style'); st.textContent = css + touch; document.head.appendChild(st);
+  const ready = () => {
+    // images : zoom lent seulement là où le cadre les coupe déjà
+    document.querySelectorAll('main :is(a,figure,.product,.tile,article) img').forEach(im => {
+      if (getComputedStyle(im.parentElement).overflow === 'hidden') im.classList.add('mo-zoom');
+    });
+    // liens texte sans soulignement : un trait qui glisse au survol
+    document.querySelectorAll('main p a, footer a, header nav a').forEach(a => {
+      if (!a.querySelector('img,svg') && getComputedStyle(a).textDecorationLine === 'none' && getComputedStyle(a).display.startsWith('inline')) a.classList.add('mo-ul');
+    });
+    document.querySelectorAll('main :is(.btn,button), header .btn').forEach(b => b.classList.add('mo-lift'));
+    if (me?.dataset.glass !== undefined) {
+      d.classList.add('mo-glass');
+      const f = () => d.classList.toggle('mo-scrolled', scrollY > 40); f();
+      addEventListener('scroll', f, { passive: true });
+    }
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', ready) : ready();
 
   /* Visuel d'entrée : léger dézoom à l'ouverture, puis parallaxe */
   const hero = heroSel ? document.querySelector(heroSel) : null;
@@ -40,7 +71,7 @@
   const io = new IntersectionObserver(entries => {
     const hits = entries.filter(e => e.isIntersecting).map(e => e.target)
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-    hits.forEach((el, i) => { el.style.setProperty('--dl', Math.min(i * 80, 480) + 'ms'); el.classList.add('in'); io.unobserve(el); });
+    hits.forEach((el, i) => { el.style.setProperty('--dl', Math.min(i * 110, 660) + 'ms'); el.classList.add('in'); io.unobserve(el); });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   const start = () => {
     if (started) return; started = true;

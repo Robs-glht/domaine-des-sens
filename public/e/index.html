@@ -10,201 +10,193 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --black:#0c0b09; --night:#151410; --bone:#efe9dd; --bone-2:#e4dccd; --paper:#f7f3ec;
-    --ink:#171511; --ink-2:#5a544a; --ink-3:#8f887b;
-    --on-dark:#efe9dd; --on-dark-2:rgba(239,233,221,.62); --on-dark-3:rgba(239,233,221,.38);
-    --line:rgba(23,21,17,.12); --line-d:rgba(239,233,221,.14);
-    --olive:#6d6f3c;
+    --black:#0c0b09; --bone:#efe9dd; --paper:#f4efe6; --ink:#171511; --ink-2:#5a544a; --ink-3:#8f887b;
+    --d2:rgba(239,233,221,.72); --d3:rgba(239,233,221,.48);
+    --line:rgba(23,21,17,.12); --line-d:rgba(239,233,221,.16);
     --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
     --ease:cubic-bezier(.2,.7,.2,1); --io:cubic-bezier(.76,0,.24,1);
+    --glass-bg:rgba(255,255,255,.08); --glass-line:rgba(255,255,255,.2);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html.lenis,html.lenis body{height:auto}
-  .lenis.lenis-smooth{scroll-behavior:auto!important}
-  body{background:var(--black);color:var(--on-dark);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-  body.locked{overflow:hidden}
+  html,body{height:100%}
+  body{background:var(--black);color:var(--bone);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1}
   :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-  .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
-  .small{font-size:12px;letter-spacing:.08em;text-transform:none}
 
-  /* Coins de l'écran */
-  .corners{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:24px 32px;pointer-events:none;mix-blend-mode:difference;color:#fff}
+  /* Verre liquide : flou, reflet en haut, filet clair */
+  .glass{background:var(--glass-bg);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04),0 8px 32px rgba(0,0,0,.18)}
+
+  /* Mots masqués : chaque mot monte dans sa fenêtre */
+  .m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+  .m>.i{display:inline-block;will-change:transform}
+
+  /* Coins */
+  .corners{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:24px 32px;color:#fff;mix-blend-mode:difference;pointer-events:none}
   .corners>*{pointer-events:auto}
-  .corners .brand{font:500 20px/1 var(--serif);letter-spacing:.02em}
-  .corners nav{display:flex;gap:28px;font-size:13px}
-  .corners nav a{opacity:.75;transition:opacity .2s}
-  .corners nav a:hover{opacity:1}
+  .brand{font:500 20px/1 var(--serif)}
   .cart-btn{font-size:13px;display:inline-flex;gap:6px;align-items:center}
   .cart-btn b{font-weight:600;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .3s var(--ease)}
-  .cart-btn.bump b{transform:scale(1.6)}
-  .intro-on .corners,.intro-on .hero-corner,.intro-on .pbar{opacity:0}
-  .corners,.hero-corner,.pbar{transition:opacity .8s var(--ease)}
+  .cart-btn.bump b{transform:scale(1.7)}
+  .u-line{position:relative}
+  .u-line::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+  .u-line:hover::after{transform:scaleX(1);transform-origin:left}
 
-  /* Ouverture */
-  .hero{position:relative;height:100svh;overflow:hidden;background:var(--black)}
-  .hero-media{position:absolute;inset:0;clip-path:inset(0 0 0 0);will-change:clip-path}
-  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;transform:scale(1.08);will-change:transform}
-  .hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(12,11,9,.15),rgba(12,11,9,.55) 75%);pointer-events:none}
-  .hero-dark{position:absolute;inset:0;background:var(--black);opacity:0;pointer-events:none}
-  .hero-logo{position:absolute;left:50%;top:46%;width:min(250px,48vw);transform:translate(-50%,-50%);color:#fff}
-  .hero-logo svg{width:100%;height:auto;display:block}
-  .manifesto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 40px;pointer-events:none}
-  .manifesto p{max-width:980px;text-align:center;font:500 clamp(30px,4.2vw,60px)/1.12 var(--serif);color:var(--bone)}
-  .manifesto .w{opacity:0;transition:none}
-  .hero-corner{position:absolute;bottom:28px;font-size:13px;color:#fff;opacity:.85}
-  .hero-corner.l{left:32px}.hero-corner.r{right:32px;display:flex;align-items:center;gap:10px}
-  .hero-corner.r i{display:block;width:1px;height:28px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
-  .hero-corner.r i::after{content:"";position:absolute;left:0;top:-100%;width:1px;height:100%;background:#fff;animation:drip 1.8s var(--io) infinite}
+  /* Chapitres */
+  .chapters{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:41;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:20px;transition:opacity .8s var(--ease),background-color .6s,border-color .6s}
+  .chapters button{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:32px;padding:0 10px;border-radius:12px;font-size:12px;color:rgba(255,255,255,.62);transition:color .3s,background-color .3s}
+  .chapters button span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .5s var(--ease),opacity .3s}
+  .chapters:hover button span{max-width:140px;opacity:1}
+  .chapters button i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease)}
+  .chapters button:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .chapters button[aria-current]{color:#fff}
+  .chapters button[aria-current] i{transform:scale(1.6)}
+  .on-light .chapters{--glass-bg:rgba(23,21,17,.05);--glass-line:rgba(23,21,17,.12)}
+  .on-light .chapters button{color:rgba(23,21,17,.5)}
+  .on-light .chapters button[aria-current],.on-light .chapters button:hover{color:var(--ink)}
+  .corners,.pbar,.hint{transition:opacity .8s var(--ease)}
+  .intro-on .chapters,.intro-on .corners,.intro-on .pbar,.intro-on .hint{opacity:0;pointer-events:none}
+
+  /* Scènes */
+  .scene{position:fixed;inset:0;overflow:hidden;visibility:hidden}
+  .scene.cur{visibility:visible}
+  .bg{position:absolute;inset:0}
+  .bg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .shade{position:absolute;inset:0;pointer-events:none}
+  .kick{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--d2);margin-bottom:24px}
+  .kick b{font-weight:500;font-variant-numeric:tabular-nums}
+  .kick i{width:32px;height:1px;background:currentColor;opacity:.5}
+
+  /* 0 · Accueil */
+  .s-home .bg img{object-position:50% 68%}
+  .s-home .shade{background:radial-gradient(ellipse at 50% 46%,rgba(12,11,9,.1),rgba(12,11,9,.5) 78%)}
+  .s-home .clip{position:absolute;inset:0;will-change:clip-path}
+  .home-logo{position:absolute;left:50%;top:46%;width:min(250px,48vw);transform:translate(-50%,-50%);color:#fff}
+  .home-logo svg,.foot-logo svg{width:100%;height:auto;display:block}
+  .hint{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;border-radius:999px;font-size:13px;color:#fff}
+  .hint:hover{--glass-bg:rgba(255,255,255,.16)}
+  .hint i{width:1px;height:16px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
+  .hint i::after{content:"";position:absolute;left:0;top:-100%;width:1px;height:100%;background:#fff;animation:drip 1.8s var(--io) infinite}
   @keyframes drip{to{top:100%}}
+  .home-place{position:absolute;left:32px;bottom:36px;font-size:13px;color:#fff;opacity:.85}
 
-  /* Chiffres */
-  .facts{background:var(--black);padding:120px 0}
-  .facts .grid{display:grid;grid-template-columns:repeat(4,1fr)}
-  .fact{padding:8px 32px;border-left:1px solid var(--line-d)}
-  .fact:first-child{border-left:0;padding-left:0}
-  .fact b{display:block;font:500 clamp(56px,6.4vw,104px)/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--bone)}
-  .fact span{display:block;margin-top:16px;color:var(--on-dark-2);font-size:15px;max-width:22ch}
+  /* 1 · Le domaine */
+  .s-dom .shade{background:linear-gradient(90deg,rgba(12,11,9,.8),rgba(12,11,9,.35) 55%,rgba(12,11,9,.1))}
+  .s-dom .txt{position:absolute;left:8vw;top:50%;transform:translateY(-50%);max-width:620px}
+  .s-dom h2{font-size:clamp(48px,6vw,96px);margin-bottom:28px}
+  .s-dom p{font-size:17px;color:var(--d2);max-width:44ch}
+  .facts{display:flex;gap:40px;margin-top:48px}
+  .facts div b{display:block;font:500 44px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+  .facts div span{font-size:13px;color:var(--d3)}
 
-  /* Frise horizontale */
-  .hist{position:relative;background:var(--paper);color:var(--ink);overflow:hidden}
-  .hist-head{position:absolute;top:96px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
-  .hist-head h2{font-size:clamp(40px,4.4vw,68px)}
-  .hist-head .now{font:500 15px var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .track{display:flex;gap:56px;height:100svh;align-items:center;padding:150px 40px 90px;width:max-content}
-  .card{flex:0 0 auto;width:min(420px,78vw);display:flex;flex-direction:column;gap:20px}
-  .card.big{width:min(560px,84vw)}
-  .card .ph{height:min(44vh,400px);overflow:hidden;border-radius:2px;background:var(--bone-2)}
-  .card{width:min(44vh*1.3,520px)}.card.big{width:min(44vh*1.6,640px)}.card.tall{width:min(44vh*.8,320px)}
-  .card .ph img{width:115%;max-width:none;height:100%;object-fit:cover;will-change:transform}
-  .card .yr{font:500 clamp(44px,4vw,64px)/.95 var(--serif)}
-  .card h3{font:600 15px var(--sans);letter-spacing:.01em}
-  .card p{color:var(--ink-2);font-size:15px;max-width:44ch}
-  .card.text{width:min(360px,78vw);padding-top:12vh}
-  .card.text .yr{font-size:clamp(64px,6vw,96px)}
-  .card.first{width:min(380px,80vw);justify-content:center}
-  .card.first p{font:500 clamp(26px,2.4vw,34px)/1.2 var(--serif);color:var(--ink)}
-  .progress{position:absolute;left:40px;right:40px;bottom:40px;height:1px;background:var(--line)}
-  .progress i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+  /* Scènes à étapes */
+  .step{position:absolute;inset:0;visibility:hidden}
+  .step.on{visibility:visible}
+  .counter{position:absolute;z-index:3;display:flex;align-items:center;gap:16px;font-size:13px;font-variant-numeric:tabular-nums}
+  .counter .bar{width:120px;height:1px;position:relative}
+  .counter .bar::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.22}
+  .counter .bar i{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0)}
 
-  /* Cultures */
-  .cult{background:var(--black);padding:140px 0 120px}
-  .sec-k{font-size:13px;color:var(--on-dark-3);margin-bottom:20px}
-  .cult h2{font-size:clamp(40px,4.4vw,68px);margin-bottom:56px;color:var(--bone)}
-  .panels{display:flex;gap:12px;height:min(72vh,640px)}
-  .panel{position:relative;flex:1;overflow:hidden;border-radius:2px;background:#000;transition:flex .9s var(--io);cursor:pointer}
-  .panel.on{flex:2.4}
-  .panel img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:.55;transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  .panel.on img{opacity:1}
-  .panel .meta{position:absolute;left:28px;right:28px;bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-  .panel h3{font-size:clamp(32px,3.2vw,52px);color:var(--bone);white-space:nowrap}
-  .panel:not(.on) .when{opacity:0}
-  .panel .when{transition:opacity .5s}
-  .panel .when{font-size:13px;color:var(--on-dark-2);text-align:right;white-space:nowrap}
-  .panel .desc{position:absolute;left:20px;top:20px;max-width:32ch;padding:12px 16px;border-radius:2px;background:rgba(12,11,9,.82);font-size:15px;color:var(--on-dark);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease) .2s,transform .6s var(--ease) .2s}
-  .panel.on .desc{opacity:1;transform:none}
+  /* 2 · L'histoire */
+  .s-hist{background:var(--paper);color:var(--ink)}
+  .s-hist .kick{color:var(--ink-3);position:absolute;left:50%;top:14vh;margin-left:56px;z-index:3}
+  .s-hist .ph{position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden}
+  .s-hist .ph img{width:100%;height:100%;object-fit:cover}
+  .s-hist .tx{position:absolute;left:50%;right:7vw;top:50%;transform:translateY(-50%);padding-left:56px}
+  .s-hist .yr{font:500 clamp(72px,8vw,136px)/.9 var(--serif);display:block;margin-bottom:28px}
+  .s-hist h3{font:600 17px var(--sans);margin-bottom:12px}
+  .s-hist p{color:var(--ink-2);font-size:17px;max-width:42ch}
+  .s-hist .counter{left:50%;margin-left:56px;bottom:10vh;color:var(--ink)}
 
-  /* Boutique : configurateur */
-  .shop{background:var(--bone);color:var(--ink);padding:140px 0}
-  .shop .grid{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center}
-  .stage{position:relative;aspect-ratio:1;border-radius:2px;background:var(--paper);perspective:1200px;overflow:hidden}
-  .stage .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--ease)}
-  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.1s var(--ease)}
-  .stage img.on{opacity:1;transform:none}
-  .stage .badge{position:absolute;left:20px;top:20px;font-size:12px;color:var(--ink-2);background:rgba(247,243,236,.9);padding:8px 12px;border-radius:999px}
-  .shop .k{font-size:13px;color:var(--ink-3);margin-bottom:16px}
-  .shop h2{font-size:clamp(44px,4.6vw,72px);margin-bottom:20px}
-  .shop .lead{color:var(--ink-2);max-width:40ch;margin-bottom:36px}
-  .formats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
-  .fmt{border:1px solid var(--line);border-radius:4px;padding:14px 12px;text-align:left;transition:border-color .2s,background-color .2s}
+  /* 3 · Les cultures */
+  .s-cult{background:#000}
+  .s-cult .art{position:absolute;right:5vw;top:50%;height:min(80vh,740px);aspect-ratio:732/675;transform:translateY(-50%)}
+  .s-cult .art img{width:100%;height:100%;object-fit:contain}
+  .s-cult .tx{position:absolute;left:8vw;top:50%;transform:translateY(-50%);max-width:440px;z-index:2}
+  .s-cult h2{font-size:clamp(72px,9vw,150px);margin-bottom:28px}
+  .s-cult p{color:var(--d2);font-size:17px;max-width:36ch}
+  .s-cult .when{display:block;margin-top:24px;font-size:13px;color:var(--d3)}
+  .s-cult .kick{position:absolute;left:8vw;top:14vh;z-index:3}
+  .s-cult .counter{left:8vw;bottom:10vh;color:var(--bone)}
+
+  /* 4 · L'huile */
+  .s-shop .bg img{filter:blur(6px) brightness(.42)}
+  .s-shop .wrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:96px 9vw 72px 8vw}
+  .stage{position:relative;aspect-ratio:1;justify-self:end;width:min(100%,68vh,560px);perspective:1200px}
+  .tilt{position:absolute;inset:0;border-radius:6px;overflow:hidden;transition:transform .7s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .tilt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+  .tilt img.on{opacity:1;transform:none}
+  .tilt::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 60%);transform:translateX(var(--sh,-70%));transition:transform .8s var(--ease);pointer-events:none}
+  .panel{max-width:480px;padding:40px;border-radius:20px}
+  .panel h2{font-size:clamp(40px,4vw,60px);margin-bottom:16px}
+  .panel .lead{color:var(--d2);margin-bottom:28px}
+  .formats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .fmt{border:1px solid var(--line-d);border-radius:12px;padding:12px 14px;text-align:left;transition:border-color .3s,background-color .3s,transform .4s var(--ease)}
   .fmt b{display:block;font-weight:600;font-size:15px}
-  .fmt span{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .fmt:hover{border-color:rgba(23,21,17,.35)}
-  .fmt[aria-checked="true"]{border-color:var(--ink);background:var(--paper)}
-  .use{font-size:15px;color:var(--ink-2);min-height:24px;margin-bottom:28px}
-  .buy{display:flex;gap:12px;align-items:stretch}
-  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px}
-  .qty button{width:44px;height:52px;font-size:18px}
-  .qty span{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
-  .add{flex:1;height:54px;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;transition:background-color .2s}
-  .add:hover{background:#2c2822}
-  .add:active{transform:scale(.99)}
+  .fmt span{font-size:13px;color:var(--d3);font-variant-numeric:tabular-nums}
+  .fmt:hover{border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+  .fmt[aria-checked="true"]{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.1)}
+  .use{font-size:15px;color:var(--d2);min-height:24px;margin-bottom:24px}
+  .buy{display:flex;gap:10px}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line-d);border-radius:12px}
+  .qty button{width:40px;height:52px;font-size:18px;opacity:.8;transition:opacity .2s}
+  .qty button:hover{opacity:1}
+  .qty span{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+  .add{position:relative;overflow:hidden;flex:1;height:54px;border-radius:12px;background:var(--bone);color:var(--ink);font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+  .add::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .5s var(--ease)}
+  .add:hover::before{transform:none}
+  .add span{position:relative}
   .add .pr{font-variant-numeric:tabular-nums}
-  .assur{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--ink-3)}
-  .fly{position:fixed;z-index:80;border-radius:4px;object-fit:cover;pointer-events:none}
+  .assur{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--d3)}
+  .fly{position:fixed;z-index:80;border-radius:6px;object-fit:cover;pointer-events:none}
 
-  /* Galerie */
-  .gal{background:var(--paper);color:var(--ink);padding:120px 0;overflow:hidden}
-  .gal .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
-  .gal h2{font-size:clamp(40px,4.4vw,68px)}
-  .gal .head p{color:var(--ink-2);max-width:36ch}
-  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-  .col{display:grid;gap:16px}
-  .col:nth-child(2){margin-top:120px}
-  .col figure{overflow:hidden;border-radius:2px;background:var(--bone-2)}
-  .col img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
-  .col figure:hover img{transform:scale(1.04)}
-
-  /* Avis */
-  .avis{background:var(--black);padding:120px 0}
-  .avis h2{font-size:clamp(36px,3.6vw,56px);color:var(--bone);margin-bottom:48px}
-  .avis .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .avis article{border:1px dashed var(--line-d);border-radius:2px;padding:28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
-  .avis .st{letter-spacing:4px;color:var(--on-dark-3)}
-  .avis article p{color:var(--on-dark-3);font-size:15px}
-  .avis .hint{margin-top:24px;font-size:13px;color:var(--on-dark-3)}
-
-  /* Venir */
-  .venir{background:var(--black);padding:40px 0 0;overflow:hidden}
-  .giant{font:500 clamp(120px,22vw,360px)/.8 var(--serif);color:var(--bone);white-space:nowrap;will-change:transform}
-  .venir .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding:72px 0 96px;border-bottom:1px solid var(--line-d)}
-  .venir address{font:500 28px/1.25 var(--serif);font-style:normal;color:var(--bone)}
-  .venir .lbl{font-size:13px;color:var(--on-dark-3);margin-bottom:12px}
-  .venir a.u{border-bottom:1px solid var(--on-dark-3);padding-bottom:2px;transition:border-color .2s}
-  .venir a.u:hover{border-color:var(--bone)}
-  .btn-l{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:4px;background:var(--bone);color:var(--ink);font-weight:600;font-size:14px;margin-top:16px;transition:background-color .2s}
-  .btn-l:hover{background:#fff}
-  footer{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:56px 0 48px;color:var(--on-dark-3);font-size:13px}
-  .foot-logo{width:120px;color:var(--bone)}
-  .foot-logo svg{width:100%;height:auto;display:block}
-  footer ul{display:flex;gap:24px;list-style:none}
-  footer a:hover{color:var(--bone)}
+  /* 5 · Venir */
+  .s-come{display:flex;flex-direction:column;justify-content:flex-end}
+  .giant{font:500 clamp(110px,19vw,320px)/.8 var(--serif);text-align:center;padding:0 4vw;white-space:nowrap}
+  .giant .m{padding-bottom:.14em;margin-bottom:-.14em}
+  .come-row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:56px 8vw 48px;border-top:1px solid var(--line-d);margin-top:48px}
+  .come-row .lbl{font-size:13px;color:var(--d3);margin-bottom:10px}
+  .come-row address{font:500 26px/1.25 var(--serif);font-style:normal}
+  .come-row p.n{color:var(--d2)}
+  .btn-glass{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-size:14px;margin-top:14px}
+  .btn-glass:hover{--glass-bg:rgba(255,255,255,.16)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 8vw 88px;font-size:13px;color:var(--d3)}
+  .foot-logo{width:84px;color:var(--bone)}
+  .foot ul{display:flex;gap:20px;list-style:none}
+  .foot a:hover{color:var(--bone)}
 
   /* Curseur */
-  .cursor{position:fixed;left:0;top:0;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s}
-  .cursor span{font:600 11px var(--sans);color:#000;opacity:0;transition:opacity .2s}
-  .cursor.big{width:84px;height:84px;margin:-42px 0 0 -42px}
-  .cursor.big span{opacity:1}
+  .cursor{position:fixed;left:0;top:0;z-index:90;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease)}
+  .cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px}
   @media (hover:none),(pointer:coarse){.cursor{display:none}}
 
   /* Panier */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:60}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);color:var(--ink);z-index:61;transform:translateX(100%);transition:transform .6s var(--io);display:flex;flex-direction:column}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);color:var(--ink);z-index:61;transform:translateX(100%);transition:transform .7s var(--io);display:flex;flex-direction:column}
   body.cart-open .scrim{opacity:1;pointer-events:auto}
   body.cart-open .drawer{transform:none}
   .drawer .top{display:flex;justify-content:space-between;align-items:center;height:76px;padding:0 28px;border-bottom:1px solid var(--line)}
   .drawer h2{font-size:30px}
   .drawer .x{font-size:14px;color:var(--ink-2)}
   .lines{flex:1;overflow:auto;padding:8px 28px}
-  .line{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-  .line img{width:76px;height:76px;object-fit:cover;border-radius:2px}
+  .line{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .line img{width:72px;height:72px;object-fit:cover;border-radius:4px}
   .line b{display:block;font-weight:600;font-size:15px}
   .line small{color:var(--ink-3);font-size:13px}
-  .line .qty{margin-top:8px}.line .qty button{width:30px;height:30px;font-size:15px}
+  .line .qty{margin-top:8px;border-color:var(--line)}.line .qty button{width:30px;height:30px;font-size:15px}
   .line .p{font-weight:600;font-variant-numeric:tabular-nums}
   .empty{padding:56px 0;text-align:center;color:var(--ink-3)}
-  .foot{padding:24px 28px;border-top:1px solid var(--line);display:grid;gap:16px}
+  .dfoot{padding:24px 28px;border-top:1px solid var(--line);display:grid;gap:16px}
   .gift{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);cursor:pointer}
   .gift input{margin-top:3px;accent-color:var(--ink)}
-  .gift-msg{display:none;width:100%;min-height:76px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:400 14px var(--sans);background:#fff;resize:vertical}
+  .gift-msg{display:none;width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 14px var(--sans);background:#fff;resize:vertical}
   .gift-on .gift-msg{display:block}
   .total{display:flex;justify-content:space-between;font-size:17px}
   .total b{font-variant-numeric:tabular-nums}
-  .checkout{height:54px;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:4px;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none;z-index:95}
+  .checkout{height:54px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:600}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:8px;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none;z-index:95}
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   .pbar{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:rgba(28,26,22,.88);backdrop-filter:blur(10px);font:500 13px/1 "Manrope",system-ui,sans-serif;color:#efe8da;box-shadow:0 4px 16px rgba(0,0,0,.18)}
@@ -213,333 +205,373 @@
   .pbar a[aria-current]{background:#efe8da;color:#1c1a16}
   .pbar .sep{width:1px;height:16px;background:rgba(239,232,218,.2);margin:0 4px}
 
-  /* Apparitions */
-  .rv{opacity:0;transform:translateY(32px)}
-  .no-js .rv,.reduce .rv{opacity:1;transform:none}
+  /* Sans moteur (aperçu, mouvement réduit, pas de JS) : les scènes s'empilent */
+  body.flat{overflow:auto}
+  .flat .scene{position:relative;visibility:visible;height:100vh;min-height:640px}
+  .flat .s-hist,.flat .s-cult{height:auto}
+  .flat .step{position:relative;height:100vh;min-height:640px;visibility:visible}
+  .flat .s-hist>.kick,.flat .s-cult>.kick,.flat .chapters,.flat .counter{display:none}
 
   @media (max-width:900px){
-    .wrap{padding:0 20px}
     .corners{padding:18px 20px}
-    .corners nav{display:none}
-    .facts{padding:88px 0}
-    .facts .grid{grid-template-columns:1fr 1fr;gap:40px 0}
-    .fact:nth-child(3){border-left:0;padding-left:0}
-    .hist-head{top:72px;left:20px;right:20px}.hist-head .now{display:none}.hist-head h2{font-size:34px}.track{height:auto;min-height:0;padding:140px 20px 96px;align-items:flex-start}.card.first,.card.text{padding-top:0;width:70vw}.panel:not(.on) .when{opacity:1}
-    .track{padding:140px 20px 80px;gap:32px}
-    .card.text{padding-top:0}
-    .card,.card.big,.card.tall{width:80vw}.card .ph{height:46vh}
-    .cult{padding:96px 0}
-    .panels{flex-direction:column;height:auto}
-    .panel,.panel.on{flex:none;height:300px}
-    .panel .desc{opacity:1;transform:none}
-    .shop{padding:96px 0}
-    .shop .grid{grid-template-columns:1fr;gap:40px}
-    .gal{padding:88px 0}
-    .gal .head{flex-direction:column;align-items:flex-start;gap:16px}
-    .cols{grid-template-columns:1fr 1fr}
-    .col:nth-child(2){margin-top:64px}
-    .col:nth-child(3){display:none}
-    .avis .cards{grid-template-columns:1fr}
-    .venir .row{grid-template-columns:1fr;gap:32px}
-    footer{flex-direction:column;align-items:flex-start}
+    .chapters{display:none}
+    .add{font-size:14px;padding:0 16px;white-space:nowrap;gap:12px}
+    .home-place{display:none}
+    .hint{bottom:76px}
+    .s-dom .txt{left:24px;right:48px;top:auto;bottom:96px;transform:none}
+    .s-dom .shade{background:linear-gradient(0deg,rgba(12,11,9,.88),rgba(12,11,9,.2) 75%)}
+    .s-dom h2{font-size:48px;margin-bottom:20px}
+    .facts{gap:24px;margin-top:28px}.facts div b{font-size:34px}
+    .s-hist .ph{width:100%;height:42%;bottom:auto}
+    .s-hist .kick{left:24px;margin:0;top:calc(42% + 24px)}
+    .s-hist .tx{left:24px;right:48px;top:calc(42% + 60px);transform:none;padding:0}
+    .s-hist .yr{font-size:64px;margin-bottom:16px}
+    .s-hist p,.s-dom p,.s-cult p{font-size:15px}
+    .s-hist .counter{left:24px;margin:0;bottom:76px}
+    .s-cult .art{right:-12vw;top:12vh;height:44vh;transform:none}
+    .s-cult .tx{left:24px;right:48px;top:auto;bottom:124px;transform:none}
+    .s-cult h2{font-size:72px;margin-bottom:16px}
+    .s-cult .kick{left:24px;top:76px}
+    .s-cult .counter{left:24px;bottom:76px}
+    .s-shop .wrap{grid-template-columns:1fr;gap:16px;padding:68px 20px 64px;align-content:center}
+    .stage{justify-self:center;width:min(36vh,100%)}
+    .panel{padding:20px;max-width:none}
+    .panel .lead,.assur{display:none}
+    .panel h2{font-size:32px;margin-bottom:12px}
+    .s-shop .kick{margin-bottom:8px}
+    .giant{font-size:24vw}
+    .come-row{grid-template-columns:1fr;gap:20px;padding:32px 24px;margin-top:24px}
+    .come-row address{font-size:22px}
+    .foot{padding:0 24px 72px}.foot ul{display:none}
   }
-  @media (max-width:600px){.drawer{left:0;width:auto}.pbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.pbar .lbl{display:none}.formats{grid-template-columns:1fr 1fr 1fr}.fmt{padding:12px 10px}.fact b{font-size:52px}}
+  @media (max-width:600px){.drawer{left:0;width:auto}.pbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.pbar .lbl{display:none}}
 </style>
 </head>
 <body class="intro-on">
 
 <header class="corners">
-  <a class="brand" href="#top" data-scroll>Le Domaine des Sens</a>
-  <nav aria-label="Navigation"><a href="#histoire" data-scroll>Histoire</a><a href="#cultures" data-scroll>Cultures</a><a href="#boutique" data-scroll>Boutique</a><a href="#venir" data-scroll>Venir au domaine</a></nav>
-  <button class="cart-btn" type="button" data-open-cart>Panier <b id="count">0</b></button>
+  <button class="brand" type="button" data-go="0">Le Domaine des Sens</button>
+  <button class="cart-btn u-line" type="button" data-open-cart>Panier <b id="count">0</b></button>
 </header>
 
-<main>
-  <section class="hero" id="top">
-    <div class="hero-media" id="heroMedia"><img src="/img/eygalieres.jpg" alt="Eygalières et les Alpilles au coucher du soleil"></div>
-    <div class="hero-shade"></div>
-    <div class="hero-dark" id="heroDark"></div>
-    <div class="hero-logo" id="heroLogo"></div>
-    <div class="manifesto"><p id="manifesto">En juillet 2020, un week-end dans les Alpilles, une bergerie entourée de six hectares de terres. Aujourd'hui, trente hectares d'oliviers, d'amandiers et de vignes, et une huile d'olive AOP bio pressée au moulin.</p></div>
-    <div class="hero-corner l">Eygalières, Alpilles</div>
-    <div class="hero-corner r">Défiler <i></i></div>
+<nav class="chapters glass" id="chapters" aria-label="Chapitres">
+  <button type="button" data-go="0"><span>Accueil</span><i></i></button>
+  <button type="button" data-go="1"><span>Le domaine</span><i></i></button>
+  <button type="button" data-go="2"><span>L'histoire</span><i></i></button>
+  <button type="button" data-go="3"><span>Les cultures</span><i></i></button>
+  <button type="button" data-go="4"><span>L'huile</span><i></i></button>
+  <button type="button" data-go="5"><span>Venir au domaine</span><i></i></button>
+</nav>
+
+<main id="scenes">
+  <section class="scene s-home cur" aria-label="Accueil">
+    <div class="clip" id="homeClip"><div class="bg"><img id="homeImg" src="/img/eygalieres.jpg" alt="Eygalières et les Alpilles au coucher du soleil"></div><div class="shade"></div></div>
+    <div class="home-logo" id="homeLogo"></div>
+    <span class="home-place">Eygalières, Alpilles</span>
+    <button class="hint glass" type="button" data-next>Découvrir le domaine <i></i></button>
   </section>
 
-  <section class="facts">
-    <div class="wrap grid">
-      <div class="fact rv"><b data-count="30">30</b><span>hectares de terres agricoles</span></div>
-      <div class="fact rv"><b data-count="1500">1 500</b><span>amandiers plantés depuis 2022</span></div>
-      <div class="fact rv"><b data-count="1100">1 100</b><span>scions achetés en avril 2021</span></div>
-      <div class="fact rv"><b data-count="2020">2020</b><span>l'année du coup de cœur</span></div>
+  <section class="scene s-dom" aria-label="Le domaine">
+    <div class="bg"><img src="/img/249b1258-fb8a-495f-b7dd-62ab31fa986e-2048x1901.jpg" alt="La bergerie du domaine"></div>
+    <div class="shade"></div>
+    <div class="txt">
+      <p class="kick a"><b>01</b><i></i>Le domaine</p>
+      <h2 class="sp">Trente hectares au pied des Alpilles</h2>
+      <p class="a">Une bergerie entourée d'oliviers, d'amandiers et de vignes, à Eygalières. Un coup de cœur de 2020, devenu une ferme familiale.</p>
+      <div class="facts a"><div><b>30</b><span>hectares</span></div><div><b>1 500</b><span>amandiers</span></div><div><b>3</b><span>cultures</span></div></div>
     </div>
   </section>
 
-  <section class="hist" id="histoire">
-    <div class="hist-head"><h2>La naissance du domaine</h2><span class="now" id="now">Août 2017</span></div>
-    <div class="track" id="track">
-      <div class="card first" data-y="Août 2017"><p>Août 2017. Premier séjour familial à Eygalières, et la découverte des Alpilles.</p></div>
-      <div class="card big" data-y="Juillet 2020"><div class="ph"><img src="/img/249b1258-fb8a-495f-b7dd-62ab31fa986e-2048x1901.jpg" alt="La bergerie du domaine"></div><div class="yr">Juillet 2020</div><h3>Le coup de cœur</h3><p>Week-end post-confinement dans les Alpilles et visite d'une bergerie entourée de 6 hectares de terres agricoles.</p></div>
-      <div class="card" data-y="Décembre 2020"><div class="ph"><img src="/img/IMG_7651-scaled.jpg" alt="Les terres du domaine"></div><div class="yr">Décembre 2020</div><h3>L'acquisition du domaine</h3><p>Étude des sols et choix des cultures : amandiers, oliviers et vignes.</p></div>
-      <div class="card text" data-y="Janvier 2021"><div class="yr">Janvier 2021</div><h3>L'apprentissage</h3><p>Formation de Laure et Guillaume, « La conduite d'un verger en amandiers », à la Chambre d'agriculture du Vaucluse, à Avignon.</p></div>
-      <div class="card tall" data-y="Avril 2021"><div class="ph"><img src="/img/scions.jpg" alt="Les scions d'amandiers"></div><div class="yr">Avril 2021</div><h3>L'immersion</h3><p>Achat de 1 100 scions d'amandiers. L'aventure se concrétise.</p></div>
-      <div class="card big" data-y="Août 2021"><div class="ph"><img src="/img/9110b5ec-966b-4cea-8888-afd0d970410a-scaled.jpg" alt="Le verger au coucher du soleil"></div><div class="yr">Août 2021</div><h3>La préparation</h3><p>Recrutement du chef des cultures, étude d'irrigation et demande de droit d'eau, haies contre le vent et le feu, plans de la bergerie.</p></div>
-      <div class="card" data-y="Hiver 2021"><div class="ph"><img src="/img/olives-recolte.jpg" alt="Récolte des olives au peigne"></div><div class="yr">Hiver 2021</div><h3>La première récolte</h3><p>Première récolte d'olives et pressage au moulin. Replantation des oliviers, préparation des sols pour les amandiers.</p></div>
-      <div class="card tall" data-y="Mars 2022"><div class="ph"><img src="/img/panneau.jpg" alt="Le panneau du Domaine des Sens"></div><div class="yr">Mars 2022</div><h3>La plantation</h3><p>Plantation de 1 100 amandiers et mise en route de la ferti-irrigation. Le Domaine des Sens est né.</p></div>
-      <div class="card" data-y="2022 – 2023"><div class="ph"><img src="/img/IMG_7281-scaled.jpg" alt="Fleurs d'amandier"></div><div class="yr">2022 – 2023</div><h3>L'expansion</h3><p>24 hectares de terres en plus : l'exploitation passe à 30 hectares.</p></div>
-      <div class="card big" data-y="Novembre 2023"><div class="ph"><img src="/img/trio.jpg" alt="Les huiles d'olive du domaine"></div><div class="yr">Novembre 2023</div><h3>La commercialisation</h3><p>Deuxième récolte d'olives, en AOP bio. Mise en bouteille et vente.</p></div>
-      <div class="card text" data-y="Mars 2024"><div class="yr">Mars 2024</div><h3>Les nouveaux amandiers</h3><p>Plantation de 400 amandiers supplémentaires.</p></div>
-      <div class="card" data-y="Septembre 2024"><div class="ph"><img src="/img/vignes.jpg" alt="Les vignes du domaine"></div><div class="yr">Septembre 2024</div><h3>La mise en bouteille du vin</h3><p>Première récolte des vignes.</p></div>
-    </div>
-    <div class="progress"><i id="prog"></i></div>
+  <section class="scene s-hist" aria-label="L'histoire">
+    <p class="kick"><b>02</b><i></i>L'histoire du domaine</p>
+    <div class="step"><div class="ph"><img src="/img/eygalieres.jpg" alt="Eygalières"></div><div class="tx"><span class="yr sp">2017</span><h3 class="a">La découverte</h3><p class="a">Août 2017. Premier séjour familial à Eygalières, et la découverte des Alpilles.</p></div></div>
+    <div class="step"><div class="ph"><img src="/img/249b1258-fb8a-495f-b7dd-62ab31fa986e-2048x1901.jpg" alt="La bergerie"></div><div class="tx"><span class="yr sp">2020</span><h3 class="a">Le coup de cœur</h3><p class="a">Un week-end dans les Alpilles, la visite d'une bergerie entourée de 6 hectares de terres. En décembre, le domaine est acquis.</p></div></div>
+    <div class="step"><div class="ph"><img src="/img/scions.jpg" alt="Scions d'amandiers"></div><div class="tx"><span class="yr sp">2021</span><h3 class="a">L'apprentissage</h3><p class="a">Formation à la conduite d'un verger d'amandiers, achat de 1 100 scions, puis la première récolte d'olives pressée au moulin.</p></div></div>
+    <div class="step"><div class="ph"><img src="/img/panneau.jpg" alt="Le panneau du domaine"></div><div class="tx"><span class="yr sp">2022</span><h3 class="a">Le Domaine des Sens est né</h3><p class="a">Plantation de 1 100 amandiers. Puis 24 hectares de plus : l'exploitation passe à 30 hectares.</p></div></div>
+    <div class="step"><div class="ph"><img src="/img/trio.jpg" alt="Les huiles du domaine"></div><div class="tx"><span class="yr sp">2023</span><h3 class="a">La première huile en bouteille</h3><p class="a">Deuxième récolte d'olives, en AOP bio. Mise en bouteille et premières ventes.</p></div></div>
+    <div class="step"><div class="ph"><img src="/img/vignes.jpg" alt="Les vignes"></div><div class="tx"><span class="yr sp">2024</span><h3 class="a">Le premier vin</h3><p class="a">400 amandiers de plus au printemps, et la première récolte des vignes en septembre.</p></div></div>
+    <div class="counter"><span class="cn">01</span><span class="bar"><i></i></span><span>06</span></div>
   </section>
 
-  <section class="cult" id="cultures">
+  <section class="scene s-cult" aria-label="Les cultures">
+    <p class="kick"><b>03</b><i></i>Les cultures</p>
+    <div class="step"><div class="art"><img src="/img/Olive_NB.jpg" alt="Gravure d'un rameau d'olivier"></div><div class="tx"><h2 class="sp">L'olive</h2><p class="a">Récoltée au peigne dans les oliviers du domaine, pressée au moulin. L'huile est AOP bio.</p><span class="when a">En bouteille depuis novembre 2023</span></div></div>
+    <div class="step"><div class="art"><img src="/img/Vigne_NB.jpg" alt="Gravure d'un pied de vigne"></div><div class="tx"><h2 class="sp">La vigne</h2><p class="a">Les vignes ont donné leur première récolte, et le premier vin du domaine est en bouteille.</p><span class="when a">Première récolte en 2024</span></div></div>
+    <div class="step"><div class="art"><img src="/img/Amande_NB.jpg" alt="Gravure de branches d'amandier"></div><div class="tx"><h2 class="sp">L'amande</h2><p class="a">1 500 amandiers plantés depuis 2022, pour une première récolte d'amandes.</p><span class="when a">Première récolte en 2025</span></div></div>
+    <div class="counter"><span class="cn">01</span><span class="bar"><i></i></span><span>03</span></div>
+  </section>
+
+  <section class="scene s-shop" aria-label="L'huile">
+    <div class="bg"><img src="/img/9110b5ec-966b-4cea-8888-afd0d970410a-scaled.jpg" alt=""></div>
     <div class="wrap">
-      <p class="sec-k rv">Nos cultures</p>
-      <h2 class="rv">Trois récoltes, une terre</h2>
-      <div class="panels rv" id="panels">
-        <article class="panel on" data-cursor="Voir"><img src="/img/Olive_NB.jpg" alt="Gravure d'un rameau d'olivier"><p class="desc">Les oliviers du domaine, récoltés au peigne et pressés au moulin. L'huile est AOP bio.</p><div class="meta"><h3>L'olive</h3><span class="when">Novembre 2023</span></div></article>
-        <article class="panel" data-cursor="Voir"><img src="/img/Vigne_NB.jpg" alt="Gravure d'un pied de vigne"><p class="desc">Les vignes ont donné leur première récolte, et le premier vin du domaine est en bouteille.</p><div class="meta"><h3>La vigne</h3><span class="when">Août 2024</span></div></article>
-        <article class="panel" data-cursor="Voir"><img src="/img/Amande_NB.jpg" alt="Gravure de branches d'amandier"><p class="desc">1 500 amandiers plantés depuis 2022, pour une première récolte d'amandes.</p><div class="meta"><h3>L'amande</h3><span class="when">Septembre 2025</span></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="shop" id="boutique">
-    <div class="wrap grid">
-      <div class="stage rv" id="stage" data-cursor="Tourner">
+      <div class="stage a" id="stage">
         <div class="tilt" id="tilt">
           <img class="on" data-f="0" src="/img/bouteille-grande-768x768.jpg" alt="Bouteille d'huile d'olive, 50 cl">
           <img data-f="1" src="/img/bouteille-petite-768x768.jpg" alt="Bouteille d'huile d'olive, 25 cl">
           <img data-f="2" src="/img/bidon-grand-768x768.jpg" alt="Bidon d'huile d'olive, 2 L">
         </div>
-        <span class="badge">AOP bio · récolte du domaine</span>
       </div>
-      <div>
-        <p class="k rv">E-boutique</p>
-        <h2 class="rv">Huile d'olive du domaine</h2>
-        <p class="lead rv">Récoltée sur nos terres d'Eygalières et pressée au moulin. Choisissez votre format.</p>
-        <div class="formats rv" role="radiogroup" aria-label="Format">
+      <div class="panel glass a">
+        <p class="kick"><b>04</b><i></i>L'huile</p>
+        <h2>Huile d'olive du domaine</h2>
+        <p class="lead">AOP bio, récoltée sur nos terres d'Eygalières et pressée au moulin.</p>
+        <div class="formats" role="radiogroup" aria-label="Format">
           <button class="fmt" type="button" role="radio" aria-checked="true" data-i="0" data-name="Huile d'olive · 50 cl" data-price="20" data-use="Pour la table, en filet au moment de servir" data-img="/img/bouteille-grande-768x768.jpg"><b>50 cl</b><span>20 €</span></button>
           <button class="fmt" type="button" role="radio" aria-checked="false" data-i="1" data-name="Huile d'olive · 25 cl" data-price="11" data-use="Pour goûter, ou pour offrir" data-img="/img/bouteille-petite-768x768.jpg"><b>25 cl</b><span>11 €</span></button>
           <button class="fmt" type="button" role="radio" aria-checked="false" data-i="2" data-name="Bidon d'huile d'olive · 2 L" data-price="69" data-use="Pour cuisiner tous les jours" data-img="/img/bidon-grand-768x768.jpg"><b>2 L</b><span>69 €</span></button>
         </div>
-        <p class="use rv" id="use">Pour la table, en filet au moment de servir</p>
-        <div class="buy rv">
+        <p class="use" id="use">Pour la table, en filet au moment de servir</p>
+        <div class="buy">
           <div class="qty"><button type="button" id="qm" aria-label="Retirer un">−</button><span id="q">1</span><button type="button" id="qp" aria-label="Ajouter un">+</button></div>
           <button class="add" type="button" id="add"><span>Ajouter au panier</span><span class="pr" id="pr">20 €</span></button>
         </div>
-        <div class="assur rv"><span>Option cadeau avec un mot écrit à la main</span><span>Paiement sécurisé</span></div>
+        <div class="assur"><span>Option cadeau avec un mot écrit à la main</span><span>Paiement sécurisé</span></div>
       </div>
     </div>
   </section>
 
-  <section class="gal">
-    <div class="wrap">
-      <div class="head"><h2 class="rv">Le domaine en images</h2><p class="rv">La bergerie, les vergers, la récolte des olives et les vignes, à Eygalières.</p></div>
-      <div class="cols">
-        <div class="col" data-speed="-60"><figure><img src="/img/olives-filets.jpg" alt="Filets de récolte sous les oliviers" loading="lazy"></figure><figure><img src="/img/IMG_7281-scaled.jpg" alt="Fleur d'amandier" loading="lazy"></figure></div>
-        <div class="col" data-speed="40"><figure><img src="/img/249b1258-fb8a-495f-b7dd-62ab31fa986e-2048x1901.jpg" alt="La bergerie" loading="lazy"></figure><figure><img src="/img/vignes.jpg" alt="Les vignes" loading="lazy"></figure></div>
-        <div class="col" data-speed="-100"><figure><img src="/img/panneau.jpg" alt="Le panneau du domaine" loading="lazy"></figure><figure><img src="/img/scions.jpg" alt="Scions d'amandiers" loading="lazy"></figure></div>
-      </div>
+  <section class="scene s-come" aria-label="Venir au domaine">
+    <div class="giant" id="giant">Eygalières</div>
+    <div class="come-row">
+      <div class="a"><p class="lbl">Le domaine</p><address>433 chemin de Tourredon<br>13810 Eygalières</address></div>
+      <div class="a"><p class="lbl">Écrire au domaine</p><a class="u-line" href="mailto:l.demontalier@ledomainedessens.fr">l.demontalier@ledomainedessens.fr</a></div>
+      <div class="a"><p class="lbl">Venir</p><p class="n">Au pied des Alpilles, entre Saint-Rémy-de-Provence et Orgon.</p><a class="btn-glass glass" href="https://maps.google.com/?q=433+Chemin+de+Tourredon+13810+Eygalieres" target="_blank" rel="noopener">Itinéraire</a></div>
     </div>
-  </section>
-
-  <section class="avis">
-    <div class="wrap">
-      <p class="sec-k rv">Avis clients</p>
-      <h2 class="rv">Ce qu'en disent nos clients</h2>
-      <div class="cards">
-        <article class="rv"><span class="st">★★★★★</span><p>Emplacement d'un avis client vérifié</p></article>
-        <article class="rv"><span class="st">★★★★★</span><p>Emplacement d'un avis client vérifié</p></article>
-        <article class="rv"><span class="st">★★★★★</span><p>Emplacement d'un avis client vérifié</p></article>
-      </div>
-      <p class="hint rv">Maquette : les vrais avis Google et ceux laissés après achat s'afficheront ici.</p>
-    </div>
-  </section>
-
-  <section class="venir" id="venir">
-    <div class="giant" id="giant">Eygalières · Alpilles · Eygalières</div>
-    <div class="wrap">
-      <div class="row">
-        <div class="rv"><p class="lbl">Adresse</p><address>433 chemin de Tourredon<br>13810 Eygalières</address></div>
-        <div class="rv"><p class="lbl">Écrire au domaine</p><a class="u" href="mailto:l.demontalier@ledomainedessens.fr">l.demontalier@ledomainedessens.fr</a></div>
-        <div class="rv"><p class="lbl">Venir</p><p style="color:var(--on-dark-2)">Au pied des Alpilles, entre Saint-Rémy-de-Provence et Orgon.</p><a class="btn-l" href="https://maps.google.com/?q=433+Chemin+de+Tourredon+13810+Eygalieres" target="_blank" rel="noopener">Itinéraire</a></div>
-      </div>
-      <footer>
-        <div class="foot-logo" id="footLogo"></div>
-        <p>© 2026 Le Domaine des Sens</p>
-        <ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGV</a></li></ul>
-      </footer>
-    </div>
+    <div class="foot a"><div class="foot-logo" id="footLogo"></div><span>© 2026 Le Domaine des Sens</span><ul><li><a class="u-line" href="#">Mentions légales</a></li><li><a class="u-line" href="#">CGV</a></li></ul></div>
   </section>
 </main>
 
 <div class="scrim" data-close-cart></div>
 <aside class="drawer" aria-label="Panier">
-  <div class="top"><h2>Votre panier</h2><button class="x" type="button" data-close-cart>Fermer</button></div>
+  <div class="top"><h2>Votre panier</h2><button class="x u-line" type="button" data-close-cart>Fermer</button></div>
   <div class="lines" id="lines"><p class="empty">Votre panier est vide</p></div>
-  <div class="foot" id="foot">
+  <div class="dfoot" id="dfoot">
     <label class="gift"><input type="checkbox" id="gift"> C'est un cadeau : ajouter un mot écrit à la main dans le colis</label>
     <textarea class="gift-msg" placeholder="Votre message"></textarea>
     <div class="total"><span>Total</span><b id="total">0 €</b></div>
     <button class="checkout" type="button" id="checkout">Commander</button>
   </div>
 </aside>
-<div class="cursor" id="cursor"><span></span></div>
+<div class="cursor" id="cursor"></div>
 <div class="toast" id="toast" role="status">Maquette : le paiement n'est pas encore branché</div>
 
 <script>if(self!==top)document.write("<style>.pbar{display:none}</style>")</script>
 <nav class="pbar" aria-label="Propositions"><a href="/">Les propositions</a><span class="sep"></span><a href="/a/">A<span class="lbl">&nbsp;· Photo</span></a><a href="/b/">B<span class="lbl">&nbsp;· Étiquette</span></a><a href="/c/">C<span class="lbl">&nbsp;· Nuit</span></a><a href="/d/">D<span class="lbl">&nbsp;· Fidèle</span></a><a href="/e/" aria-current="page">E<span class="lbl">&nbsp;· Immersion</span></a></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="/logo-anim.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const body = document.body;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const framed = self !== top;
   const fmt = n => n.toLocaleString('fr-FR') + ' €';
-  const body = document.body;
-  if (!window.gsap) { body.classList.add('no-js'); body.classList.remove('intro-on'); return; }
-  gsap.registerPlugin(ScrollTrigger);
+  const flat = !window.gsap || framed || reduce;
 
-  /* Défilement doux */
-  let lenis = null;
-  if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-  const go = (target) => lenis ? lenis.scrollTo(target, { offset: 0, duration: 1.6 }) : document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
-  $$('[data-scroll]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.getAttribute('href')); }));
+  /* Titres découpés en mots masqués, le grand mot en lettres */
+  $$('.sp').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="m"><span class="i">${w}</span></span>`).join(' '); });
+  const giant = $('#giant'); giant.innerHTML = [...giant.textContent.trim()].map(c => `<span class="m"><span class="i">${c}</span></span>`).join('');
 
-  /* Manifeste : un mot par span */
-  const man = $('#manifesto');
-  man.innerHTML = man.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
-  const words = $$('.w', man);
-
-  /* Ouverture : le logo pousse, puis Eygalières s'ouvre autour de lui */
-  const media = $('#heroMedia'), heroImg = $('#heroMedia img');
-  const startPage = () => { body.classList.remove('intro-on'); body.classList.remove('locked'); lenis && lenis.start(); setupScroll(); };
-  DDSLogo.mount($('#heroLogo')).then(L => {
-    if (reduce || framed || location.search.includes('nointro')) { L.breathe(); startPage(); return; }
-    body.classList.add('locked'); lenis && lenis.stop();
-    gsap.set(media, { clipPath: 'inset(50% 50% 50% 50%)' });
-    gsap.set(heroImg, { scale: 1.3 });
-    L.hideAll();
-    L.play().then(() => {
-      L.breathe();
-      const tl = gsap.timeline({ onComplete: startPage });
-      tl.to(media, { clipPath: 'inset(36% 40% 30% 40%)', duration: .9, ease: 'power3.inOut' })
-        .to(media, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, '+=.1')
-        .to(heroImg, { scale: 1.08, duration: 2.4, ease: 'expo.out' }, '<-.2');
-    });
-  });
   DDSLogo.mount($('#footLogo')).then(L => L.breathe());
+  const scenes = $$('.scene');
+  const chapBtns = $$('#chapters button');
 
-  let scrollReady = false;
-  function setupScroll() {
-    if (scrollReady) return; scrollReady = true;
-    if (reduce) { words.forEach(w => w.style.opacity = 1); $$('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
-
-    /* Ouverture épinglée : le logo s'efface, la photo s'enfonce, le texte s'allume mot à mot */
-    const ht = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=220%', pin: true, scrub: .6 } });
-    ht.to('#heroLogo', { yPercent: -30, opacity: 0, scale: .8, duration: .25, ease: 'none' }, 0)
-      .to('.hero-corner', { opacity: 0, duration: .1 }, 0)
-      .to(heroImg, { scale: 1.35, duration: 1, ease: 'none' }, 0)
-      .to('#heroDark', { opacity: .72, duration: .3, ease: 'none' }, .12)
-      .to(words, { opacity: 1, stagger: .02, duration: .06, ease: 'none' }, .3);
-
-    /* Apparitions */
-    ScrollTrigger.batch('.rv', { start: 'top 88%', onEnter: els => gsap.to(els, { opacity: 1, y: 0, stagger: .08, duration: 1.1, ease: 'expo.out' }) });
-
-    /* Chiffres */
-    $$('[data-count]').forEach(el => {
-      const to = +el.dataset.count, from = to >= 2000 ? to - 40 : 0, o = { v: from };
-      ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.8, ease: 'power3.out', onUpdate: () => el.textContent = to >= 2000 ? Math.round(o.v) : Math.round(o.v).toLocaleString('fr-FR') }) });
-    });
-
-    /* Frise horizontale */
-    const track = $('#track'), cards = $$('.card', track), now = $('#now');
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', () => {
-      const dist = () => track.scrollWidth - innerWidth;
-      const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hist', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true,
-        onUpdate: s => { $('#prog').style.transform = `scaleX(${s.progress})`; const mid = innerWidth * .5; let cur = cards[0]; cards.forEach(c => { if (c.getBoundingClientRect().left < mid) cur = c; }); if (now.textContent !== cur.dataset.y) now.textContent = cur.dataset.y; } } });
-      $$('.card .ph img', track).forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.card'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-      cards.forEach(c => gsap.from(c, { opacity: 0, y: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left 85%' } }));
-    });
-    mm.add('(max-width: 900px)', () => {
-      track.style.overflowX = 'auto'; track.style.width = '100%'; track.style.scrollSnapType = 'x mandatory';
-      cards.forEach(c => c.style.scrollSnapAlign = 'center');
-      track.addEventListener('scroll', () => { const p = track.scrollLeft / (track.scrollWidth - track.clientWidth); $('#prog').style.transform = `scaleX(${p})`; }, { passive: true });
-    });
-
-    /* Galerie en colonnes à vitesses différentes */
-    $$('.col').forEach(c => gsap.to(c, { y: +c.dataset.speed, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } }));
-    /* Le grand mot qui glisse */
-    gsap.fromTo('#giant', { xPercent: 4 }, { xPercent: -38, ease: 'none', scrollTrigger: { trigger: '.venir', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-    ScrollTrigger.refresh();
+  if (flat) {
+    body.classList.add('flat'); body.classList.remove('intro-on');
+    DDSLogo.mount($('#homeLogo')).then(L => L.breathe());
+    $$('[data-go]').forEach(b => b.addEventListener('click', () => scenes[+b.dataset.go].scrollIntoView({ behavior: 'smooth' })));
+    $$('[data-next]').forEach(b => b.addEventListener('click', () => scenes[1].scrollIntoView({ behavior: 'smooth' })));
   }
 
-  /* Cultures : le panneau survolé s'ouvre, la gravure suit la souris */
-  $$('.panel').forEach(p => {
-    const on = () => { $$('.panel').forEach(x => x.classList.toggle('on', x === p)); };
-    p.addEventListener('mouseenter', on); p.addEventListener('click', on);
-    p.addEventListener('mousemove', e => { const r = p.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.querySelector('img').style.transform = `translate(${x * -18}px,${y * -18}px) scale(1.04)`; });
-    p.addEventListener('mouseleave', () => p.querySelector('img').style.transform = '');
-  });
+  /* ---------- Une scène à la fois, chacune avec son temps ---------- */
+  let cur = 0, busy = true;
+  const stepsOf = s => $$(':scope > .step', s);
+  const stepIdx = scenes.map(() => 0);
+  const words = el => $$('.m > .i', el);
+  const items = el => $$('.a', el);
 
-  /* Configurateur */
-  let cur = $('.fmt[aria-checked="true"]'), q = 1;
+  function enter(el, dir = 1) {
+    const tl = gsap.timeline();
+    const w = words(el), it = items(el);
+    if (w.length) tl.fromTo(w, { yPercent: 110 * dir }, { yPercent: 0, duration: 1.1, stagger: .05, ease: 'expo.out' }, 0);
+    if (it.length) tl.fromTo(it, { y: 28 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .09, ease: 'expo.out' }, .25);
+    return tl;
+  }
+  function leave(el, dir = 1) {
+    const tl = gsap.timeline();
+    const w = words(el), it = items(el);
+    if (w.length) tl.to(w, { yPercent: -110 * dir, duration: .55, stagger: .02, ease: 'power3.in' }, 0);
+    if (it.length) tl.to(it, { y: -20 * dir, opacity: 0, duration: .45, stagger: .03, ease: 'power2.in' }, 0);
+    return tl;
+  }
+  function counter(scene, k) {
+    const n = stepsOf(scene).length; if (!n) return;
+    $('.cn', scene).textContent = String(k + 1).padStart(2, '0');
+    gsap.to($('.counter .bar i', scene), { scaleX: (k + 1) / n, duration: .9, ease: 'expo.out' });
+  }
+  function showStep(scene, k, dir) {
+    const st = stepsOf(scene), prev = st.find(s => s.classList.contains('on')), nxt = st[k];
+    const tl = gsap.timeline(), swap = prev && prev !== nxt, at = swap ? .5 : 0;
+    if (swap) {
+      const pimg = $('.ph img, .art img', prev);
+      tl.add(leave(prev, dir), 0).to(pimg, { opacity: 0, duration: .55, ease: 'power2.in' }, 0)
+        .add(() => { prev.classList.remove('on'); gsap.set(pimg, { opacity: 1 }); }, .6);
+    }
+    tl.add(() => nxt.classList.add('on'), at);
+    const box = $('.ph, .art', nxt), img = $('img', box);
+    if (scene.classList.contains('s-cult')) {
+      tl.fromTo(box, { clipPath: dir > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.7, ease: 'power2.inOut' }, at)
+        .fromTo(img, { scale: 1.08 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, at);
+    } else {
+      tl.fromTo(box, { clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: 1.2, ease: 'expo.inOut' }, at)
+        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.9, ease: 'expo.out' }, at);
+    }
+    tl.add(enter(nxt, dir), at + .35);
+    stepIdx[scenes.indexOf(scene)] = k; counter(scene, k);
+    return tl;
+  }
+  function setChrome(i) {
+    chapBtns.forEach((b, j) => b.toggleAttribute('aria-current', j === i));
+    body.classList.toggle('on-light', scenes[i].classList.contains('s-hist'));
+  }
+  function goScene(i, dir) {
+    if (i === cur || i < 0 || i >= scenes.length) return;
+    busy = true;
+    const out = scenes[cur], inn = scenes[i];
+    dir = dir || (i > cur ? 1 : -1);
+    const st = stepsOf(inn), k = dir > 0 ? 0 : st.length - 1;
+    const outImg = $(':scope > .bg img', out), inImg = $(':scope > .bg img', inn), kick = $(':scope > .kick', inn);
+    const tl = gsap.timeline({ onComplete: () => {
+      out.classList.remove('cur'); gsap.set(out, { clearProps: 'zIndex,clipPath' }); if (outImg) gsap.set(outImg, { clearProps: 'transform' });
+      busy = false;
+    } });
+    tl.add(leave(out, dir), 0);
+    gsap.set(out, { zIndex: 1 });
+    gsap.set(inn, { zIndex: 2, clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' });
+    inn.classList.add('cur'); st.forEach(s => s.classList.remove('on'));
+    tl.to(inn, { clipPath: 'inset(0% 0 0% 0)', duration: 1.3, ease: 'expo.inOut' }, .25);
+    if (outImg) tl.to(outImg, { yPercent: -8 * dir, duration: 1.3, ease: 'expo.inOut' }, .25);
+    if (inImg) tl.fromTo(inImg, { scale: 1.18 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, .3);
+    if (kick) tl.fromTo(kick, { opacity: 0, y: 16 * dir }, { opacity: 1, y: 0, duration: .9, ease: 'expo.out' }, .8);
+    if (st.length) tl.add(showStep(inn, k, dir), .75);
+    else tl.add(enter(inn, dir), .8);
+    if (inn === scenes[5]) tl.fromTo(words(giant), { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: .045, ease: 'expo.out' }, .6);
+    cur = i; setChrome(i);
+  }
+  function next(dir) {
+    if (busy) return;
+    const s = scenes[cur], n = stepsOf(s).length, k = stepIdx[cur];
+    if (n && k + dir >= 0 && k + dir < n) { busy = true; showStep(s, k + dir, dir).eventCallback('onComplete', () => busy = false); return; }
+    goScene(cur + dir, dir);
+  }
+
+  if (!flat) {
+    /* Molette : une impulsion = un pas, l'inertie du pavé tactile est ignorée */
+    let last = 0, tail = false;
+    addEventListener('wheel', e => {
+      if (body.classList.contains('cart-open')) return;
+      e.preventDefault();
+      const now = performance.now(), gap = now - last; last = now;
+      if (busy || (tail && gap < 220)) { tail = true; return; }
+      if (Math.abs(e.deltaY) < 6) return;
+      tail = true; next(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+    let ty = null;
+    addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', e => { if (!body.classList.contains('cart-open')) e.preventDefault(); }, { passive: false });
+    addEventListener('touchend', e => { if (ty === null || body.classList.contains('cart-open')) return; const d = ty - e.changedTouches[0].clientY; ty = null; if (Math.abs(d) > 40) next(d > 0 ? 1 : -1); });
+    addEventListener('keydown', e => {
+      if (e.target.closest?.('input,textarea') || body.classList.contains('cart-open')) return;
+      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(1); }
+      if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); next(-1); }
+    });
+    $$('[data-go]').forEach(b => b.addEventListener('click', () => { if (!busy) goScene(+b.dataset.go); }));
+    $$('[data-next]').forEach(b => b.addEventListener('click', () => next(1)));
+
+    /* Ouverture : le logo pousse sur le noir, puis Eygalières s'ouvre autour de lui */
+    setChrome(0);
+    const clip = $('#homeClip'), himg = $('#homeImg');
+    gsap.set(clip, { clipPath: 'inset(50% 50% 50% 50%)' });
+    gsap.set(himg, { scale: 1.35 });
+    const ready = () => { body.classList.remove('intro-on'); busy = false; };
+    DDSLogo.mount($('#homeLogo')).then(L => {
+      const fast = location.search.includes('nointro') || sessionStorage.getItem('dds-e-intro');
+      sessionStorage.setItem('dds-e-intro', '1');
+      if (fast) { L.breathe(); gsap.set(clip, { clipPath: 'inset(0% 0% 0% 0%)' }); gsap.set(himg, { scale: 1 }); ready(); return; }
+      L.hideAll();
+      L.play().then(() => {
+        L.breathe();
+        gsap.timeline({ onComplete: ready })
+          .to(clip, { clipPath: 'inset(34% 40% 30% 40%)', duration: .9, ease: 'power3.inOut' })
+          .to(clip, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, '+=.1')
+          .to(himg, { scale: 1, duration: 2.6, ease: 'expo.out' }, '<-.1');
+      });
+    });
+  }
+
+  /* ---------- Configurateur ---------- */
+  let fmtCur = $('.fmt[aria-checked="true"]'), q = 1;
   const imgs = $$('#tilt img'), price = $('#pr'), use = $('#use');
-  const showPrice = () => { const o = { v: parseFloat(price.textContent) || 0 }; gsap.to(o, { v: +cur.dataset.price * q, duration: .5, ease: 'power2.out', onUpdate: () => price.textContent = fmt(Math.round(o.v)) }); };
+  const showPrice = () => {
+    const to = +fmtCur.dataset.price * q;
+    if (!window.gsap) { price.textContent = fmt(to); return; }
+    const o = { v: parseFloat(price.textContent.replace(/\s/g, '')) || 0 };
+    gsap.to(o, { v: to, duration: .5, ease: 'power2.out', onUpdate: () => price.textContent = fmt(Math.round(o.v)) });
+  };
   $$('.fmt').forEach(b => b.addEventListener('click', () => {
-    cur.setAttribute('aria-checked', 'false'); b.setAttribute('aria-checked', 'true'); cur = b;
+    fmtCur.setAttribute('aria-checked', 'false'); b.setAttribute('aria-checked', 'true'); fmtCur = b;
     imgs.forEach(i => i.classList.toggle('on', i.dataset.f === b.dataset.i));
-    gsap.fromTo(use, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out', onStart: () => use.textContent = b.dataset.use });
+    use.textContent = b.dataset.use;
+    window.gsap && gsap.fromTo(use, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' });
     showPrice();
   }));
   $('#qm').addEventListener('click', () => { if (q > 1) { q--; $('#q').textContent = q; showPrice(); } });
   $('#qp').addEventListener('click', () => { q++; $('#q').textContent = q; showPrice(); });
   const stage = $('#stage'), tilt = $('#tilt');
-  stage.addEventListener('mousemove', e => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`; });
-  stage.addEventListener('mouseleave', () => tilt.style.transform = '');
+  stage.addEventListener('mousemove', e => {
+    const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    tilt.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`; tilt.style.setProperty('--sh', `${x * 120}%`);
+  });
+  stage.addEventListener('mouseleave', () => { tilt.style.transform = ''; tilt.style.setProperty('--sh', '-70%'); });
 
-  /* Panier */
+  /* ---------- Panier ---------- */
   const cart = {};
   const render = () => {
-    const items = Object.values(cart).filter(i => i.q > 0); let n = 0, t = 0;
-    $('#lines').innerHTML = items.length ? items.map(i => { n += i.q; t += i.q * i.p; return `<div class="line"><img src="${i.img}" alt=""><div><b>${i.name}</b><small>${fmt(i.p)} l'unité</small><div class="qty"><button type="button" data-d="${i.name}" aria-label="Retirer un">−</button><span>${i.q}</span><button type="button" data-i="${i.name}" aria-label="Ajouter un">+</button></div></div><span class="p">${fmt(i.q * i.p)}</span></div>`; }).join('') : '<p class="empty">Votre panier est vide</p>';
+    const list = Object.values(cart).filter(i => i.q > 0); let n = 0, t = 0;
+    $('#lines').innerHTML = list.length ? list.map(i => { n += i.q; t += i.q * i.p; return `<div class="line"><img src="${i.img}" alt=""><div><b>${i.name}</b><small>${fmt(i.p)} l'unité</small><div class="qty"><button type="button" data-d="${i.name}" aria-label="Retirer un">−</button><span>${i.q}</span><button type="button" data-i="${i.name}" aria-label="Ajouter un">+</button></div></div><span class="p">${fmt(i.q * i.p)}</span></div>`; }).join('') : '<p class="empty">Votre panier est vide</p>';
     $('#count').textContent = n; $('#total').textContent = fmt(t);
   };
-  const open = () => { body.classList.add('cart-open'); lenis && lenis.stop(); };
-  const close = () => { body.classList.remove('cart-open'); lenis && lenis.start(); };
+  const open = () => body.classList.add('cart-open');
+  const close = () => body.classList.remove('cart-open');
   $('#add').addEventListener('click', () => {
-    const k = cur.dataset.name; cart[k] = cart[k] || { name: k, img: cur.dataset.img, p: +cur.dataset.price, q: 0 }; cart[k].q += q; render();
+    const k = fmtCur.dataset.name; cart[k] = cart[k] || { name: k, img: fmtCur.dataset.img, p: +fmtCur.dataset.price, q: 0 }; cart[k].q += q; render();
+    if (!window.gsap || reduce) { open(); return; }
     const src = $('#tilt img.on').getBoundingClientRect(), dst = $('.cart-btn b').getBoundingClientRect();
-    const fly = document.createElement('img'); fly.src = cur.dataset.img; fly.className = 'fly'; document.body.appendChild(fly);
-    const size = 120;
-    gsap.set(fly, { left: src.left + src.width / 2 - size / 2, top: src.top + src.height / 2 - size / 2, width: size, height: size });
-    gsap.to(fly, { left: dst.left - 6, top: dst.top - 6, width: 20, height: 20, opacity: .3, duration: reduce ? 0 : .9, ease: 'power3.in', onComplete: () => { fly.remove(); const c = $('.cart-btn'); c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 300); setTimeout(open, 200); } });
+    const fly = document.createElement('img'); fly.src = fmtCur.dataset.img; fly.className = 'fly'; document.body.appendChild(fly);
+    gsap.set(fly, { left: src.left, top: src.top, width: src.width, height: src.height });
+    gsap.timeline({ onComplete: () => { fly.remove(); const c = $('.cart-btn'); c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 320); setTimeout(open, 250); } })
+      .to(fly, { width: src.width * .45, height: src.height * .45, left: src.left + src.width * .275, top: src.top + src.height * .2, duration: .35, ease: 'power2.out' })
+      .to(fly, { left: dst.left - 4, top: dst.top - 4, width: 18, height: 18, opacity: .2, borderRadius: 9, duration: .75, ease: 'power3.in' });
   });
-  $('#lines').addEventListener('click', e => { const k = e.target.dataset.i || e.target.dataset.d; if (!k) return; cart[k].q += e.target.dataset.i ? 1 : -1; render(); });
+  $('#lines').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.i || b.dataset.d; cart[k].q += b.dataset.i ? 1 : -1; render(); });
   $$('[data-open-cart]').forEach(a => a.addEventListener('click', open));
   $$('[data-close-cart]').forEach(a => a.addEventListener('click', close));
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  $('#gift').addEventListener('change', e => $('#foot').classList.toggle('gift-on', e.target.checked));
+  $('#gift').addEventListener('change', e => $('#dfoot').classList.toggle('gift-on', e.target.checked));
   let th; $('#checkout').addEventListener('click', () => { const t = $('#toast'); t.classList.add('on'); clearTimeout(th); th = setTimeout(() => t.classList.remove('on'), 2200); });
 
-  /* Curseur */
+  /* ---------- Curseur discret, boutons aimantés ---------- */
   const cursor = $('#cursor');
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
-    const xTo = gsap.quickTo(cursor, 'x', { duration: .35, ease: 'power3' }), yTo = gsap.quickTo(cursor, 'y', { duration: .35, ease: 'power3' });
+  if (window.gsap && matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce && !framed) {
+    const xTo = gsap.quickTo(cursor, 'x', { duration: .3, ease: 'power3' }), yTo = gsap.quickTo(cursor, 'y', { duration: .3, ease: 'power3' });
     addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
-    $$('[data-cursor]').forEach(el => { el.addEventListener('mouseenter', () => { cursor.classList.add('big'); cursor.firstChild.textContent = el.dataset.cursor; }); el.addEventListener('mouseleave', () => cursor.classList.remove('big')); });
+    $$('button, a').forEach(el => { el.addEventListener('mouseenter', () => cursor.classList.add('big')); el.addEventListener('mouseleave', () => cursor.classList.remove('big')); });
+    $$('.hint, .add, .btn-glass').forEach(el => {
+      const base = el.classList.contains('hint') ? -50 : 0;
+      el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .25, xPercent: base, duration: .4, ease: 'power3.out' }); });
+      el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, xPercent: base, duration: .6, ease: 'elastic.out(1,.5)' }));
+    });
   } else cursor.remove();
 })();
 </script>

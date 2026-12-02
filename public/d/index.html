@@ -452,6 +452,6 @@
   const onScroll=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));tl.style.setProperty('--p',p);steps.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top+s.offsetHeight/2<mid))};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
-<script src="/motion.js" data-veil="#0d0d0d" data-hero=".hero>img" data-land=".seal img" defer></script>
+<script src="/motion.js" data-glass data-veil="#0d0d0d" data-hero=".hero>img" data-land=".seal img" defer></script>
 </body>
 </html>
