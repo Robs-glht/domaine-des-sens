@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 675" role="img" aria-labelledby="title desc">
+  <title id="title">Gravure botanique provisoire d'un rameau d'amandier</title>
+  <desc id="desc">Rameau, feuilles et amandes dessinés au trait clair sur fond noir.</desc>
+  <defs>
+    <g id="leaf" fill="none" stroke="#efe9dd" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 C30-48 91-57 137-17 C105 23 45 34 0 0Z" stroke-width="3"/>
+      <path d="M2 0 C47-5 91-11 134-17 M37-5 L52-28 M58-8 L78-37 M80-11 L103-39 M48-5 L64 14 M71-9 L91 11 M94-13 L112 3" stroke-width="1.5" opacity=".82"/>
+    </g>
+    <g id="almond" fill="none" stroke="#efe9dd" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0-69 C44-42 53 10 1 73 C-46 25-48-35 0-69Z" stroke-width="3.2"/>
+      <path d="M0-56 C-17-21-18 25 1 59 M-5-43 C-27-29-31-8-26 9 M-24 20 C-19 35-11 45-2 52 M8-48 C25-26 30-2 22 20 M20 29 C16 39 11 47 4 54" stroke-width="1.5" opacity=".78"/>
+      <path d="M-12-23 l5-3 M10-14 l5 2 M-15 4 l5 1 M9 14 l5-1 M-7 33 l4 3" stroke-width="2" opacity=".7"/>
+    </g>
+  </defs>
+  <rect width="732" height="675" fill="#0c0b09"/>
+  <g fill="none" stroke="#efe9dd" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 579 C225 501 335 397 419 292 C485 210 535 153 616 91" stroke-width="6"/>
+    <path d="M127 573 C241 486 325 402 410 293 C483 199 546 139 615 92" stroke-width="1.6" opacity=".75"/>
+    <path d="M249 475 C221 427 183 396 139 376 M332 390 C308 337 272 299 230 270 M414 296 C390 247 360 209 326 181 M484 212 C477 172 459 139 435 111 M352 366 C401 366 450 377 495 399 M437 267 C487 267 533 282 574 307 M527 164 C566 166 600 180 632 202" stroke-width="3"/>
+    <path d="M297 434 C280 396 268 365 265 335 M390 323 C375 287 369 254 372 224 M464 236 C450 205 447 180 451 155" stroke-width="2.4"/>
+  </g>
+  <use href="#leaf" transform="translate(139 376) rotate(202) scale(.86)"/>
+  <use href="#leaf" transform="translate(230 270) rotate(206) scale(.92)"/>
+  <use href="#leaf" transform="translate(326 181) rotate(211) scale(.82)"/>
+  <use href="#leaf" transform="translate(435 111) rotate(218) scale(.7)"/>
+  <use href="#leaf" transform="translate(495 399) rotate(25) scale(.84)"/>
+  <use href="#leaf" transform="translate(574 307) rotate(24) scale(.8)"/>
+  <use href="#leaf" transform="translate(632 202) rotate(26) scale(.66)"/>
+  <use href="#leaf" transform="translate(602 101) rotate(-42) scale(.76)"/>
+  <use href="#almond" transform="translate(265 337) rotate(9) scale(.9)"/>
+  <use href="#almond" transform="translate(373 229) rotate(-7) scale(.86)"/>
+  <use href="#almond" transform="translate(452 160) rotate(13) scale(.72)"/>
+  <g fill="none" stroke="#efe9dd" stroke-linecap="round">
+    <path d="M113 581 C104 590 94 594 82 594 M120 579 C112 567 106 558 104 546" stroke-width="2" opacity=".8"/>
+    <path d="M86 609 C249 626 449 616 643 578" stroke-width="1" opacity=".2"/>
+  </g>
+</svg>
