@@ -10,8 +10,6 @@
 <link rel="preload" href="/e/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/e/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/e/vendor/gsap.min.js" defer></script>
-<script src="/e/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/e/vendor/lenis.min.js" defer></script>
 <script src="/logo-anim.js" defer></script>
 <script src="/e/cart.js" defer></script>
 <style>
@@ -130,16 +128,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:var(--leading-disp
 .u-line{position:relative}
 .u-line::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .2s var(--ease)}
 .u-line:hover::after,.u-line:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.chapters{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:var(--z-chapters);display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:20px;transition:opacity var(--duration-fade) var(--ease),background-color .6s,border-color .6s}
-.chapters button{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:32px;padding:0 10px;border-radius:12px;font-size:13px;color:rgba(255,255,255,.72);transition:color .2s,background-color .2s}
-.chapters button span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width var(--duration-base) var(--ease),opacity .3s}
-.chapters:hover button span,.chapters:focus-within button span{max-width:var(--chapter-label-max);opacity:1}
+.chapters{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:var(--z-chapters);display:flex;flex-direction:column;gap:4px;transition:opacity var(--duration-fade) var(--ease)}
+.chapters button{display:grid;place-items:center;width:24px;height:24px;color:rgba(255,255,255,.55);transition:color .2s}
+.chapters button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .chapters button i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform var(--duration-ui) var(--ease)}
-.chapters button:hover{color:#fff;background:rgba(255,255,255,.08)}
-.chapters button[aria-current]{color:#fff}
-.chapters button[aria-current] i{transform:scale(1.6)}
-.on-light .chapters{--glass-bg:var(--glass-bg-light);--glass-line:var(--glass-line-light)}
-.on-light .chapters button{color:var(--ink-2)}
+.chapters button:hover,.chapters button[aria-current]{color:#fff}
+.chapters button[aria-current] i{transform:scale(1.5)}
+.on-light .chapters button{color:rgba(23,21,17,.35)}
 .on-light .chapters button[aria-current],.on-light .chapters button:hover{color:var(--ink)}
 .hint{transition:opacity var(--duration-fade) var(--ease)}
 .intro-on .chapters,.intro-on .corners,.intro-on .hint{opacity:0;pointer-events:none}
@@ -231,7 +226,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:var(--leading-disp
 .add span{position:relative}
 .add .pr{font-variant-numeric:tabular-nums;white-space:nowrap}
 .assur{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--d2)}
-.s-come{display:flex;flex-direction:column;justify-content:flex-end}
+.s-come{background:var(--black);display:flex;flex-direction:column;justify-content:flex-end}
 .giant{display:block;font:500 var(--text-giant)/var(--leading-giant) var(--serif);text-align:center;padding:0 var(--gutter-giant);white-space:nowrap}
 .giant .m{padding-bottom:.14em;margin-bottom:-.14em}
 .come-row{display:grid;grid-template-columns:var(--visit-columns);gap:var(--gap-visit);padding:56px var(--gutter) 48px;border-top:1px solid var(--line-d);margin-top:48px}
@@ -256,8 +251,8 @@ body.cart-open .drawer{transform:none}
 .line{display:grid;grid-template-columns:var(--cart-line-columns);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .line img{width:var(--cart-thumb);height:var(--cart-thumb);object-fit:cover;border-radius:4px}
 .line b{display:block;font-weight:600;font-size:15px}
-.line small{color:var(--ink-2);font-size:13px}
-.line .qty{margin-top:8px;border-color:var(--line)}
+.line small{display:block;color:var(--ink-2);font-size:13px}
+.line .qty{margin-top:12px;border-color:var(--line)}
 .line .qty button{width:30px;height:30px;font-size:15px}
 .line .p{font-weight:600;font-variant-numeric:tabular-nums}
 .empty{padding:56px 0;text-align:center;color:var(--ink-2)}
@@ -333,18 +328,18 @@ body.flat{overflow:auto}
     <a class="u-line" href="/e/domaine/">Domaine</a>
     <a class="u-line" href="/e/cultures/">Cultures</a>
     <a class="u-line" href="/e/boutique/">Boutique</a>
-    <a class="u-line" href="/e/venir/">Venir</a>
+    <a class="u-line" href="/e/venir/">Contact</a>
   </nav>
   <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
   <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier <b id="count" aria-live="polite">0</b></button>
 </header>
-<nav class="chapters glass" id="chapters" aria-label="Chapitres">
+<nav class="chapters" id="chapters" aria-label="Chapitres">
   <button type="button" data-go="0" aria-current="step"><span>Accueil</span><i aria-hidden="true"></i></button>
   <button type="button" data-go="1"><span>Le domaine</span><i aria-hidden="true"></i></button>
   <button type="button" data-go="2"><span>L'histoire</span><i aria-hidden="true"></i></button>
   <button type="button" data-go="3"><span>Les cultures</span><i aria-hidden="true"></i></button>
   <button type="button" data-go="4"><span>L'huile</span><i aria-hidden="true"></i></button>
-  <button type="button" data-go="5"><span>Venir au domaine</span><i aria-hidden="true"></i></button>
+  <button type="button" data-go="5"><span>Contact et accès</span><i aria-hidden="true"></i></button>
 </nav>
 <main id="scenes">
   <section class="scene s-home cur" aria-label="Accueil">
@@ -389,8 +384,8 @@ body.flat{overflow:auto}
     <div class="wrap">
       <div class="stage a" id="stage">
         <div class="tilt" id="tilt">
-          <img class="on" data-f="0" src="/e/img/bouteille-grande-768x768.webp" alt="Bouteille d'huile d'olive, 50 cl" loading="lazy">
-          <img data-f="1" src="/e/img/bouteille-petite-768x768.webp" alt="Bouteille d'huile d'olive, 25 cl" loading="lazy">
+          <img class="on" data-f="1" src="/e/img/bouteille-grande-768x768.webp" alt="Bouteille d'huile d'olive, 50 cl" loading="lazy">
+          <img data-f="0" src="/e/img/bouteille-petite-768x768.webp" alt="Bouteille d'huile d'olive, 25 cl" loading="lazy">
           <img data-f="2" src="/e/img/bidon-grand-768x768.webp" alt="Bidon d'huile d'olive, 2 L" loading="lazy">
         </div>
       </div>
@@ -399,8 +394,8 @@ body.flat{overflow:auto}
         <h2>Huile d'olive du domaine</h2>
         <p class="lead">AOP bio, récoltée sur nos terres d'Eygalières et pressée au moulin.</p>
         <div class="formats" role="radiogroup" aria-label="Format">
-          <button class="fmt" type="button" role="radio" aria-checked="true" tabindex="0" data-i="0" data-name="Huile d'olive · 50 cl" data-price="20" data-use="Pour la table, en filet au moment de servir" data-img="/e/img/bouteille-grande-768x768.webp"><b>50 cl</b><span>20 €</span></button>
-          <button class="fmt" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="1" data-name="Huile d'olive · 25 cl" data-price="11" data-use="Pour goûter, ou pour offrir" data-img="/e/img/bouteille-petite-768x768.webp"><b>25 cl</b><span>11 €</span></button>
+          <button class="fmt" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="0" data-name="Huile d'olive · 25 cl" data-price="11" data-use="Pour goûter, ou pour offrir" data-img="/e/img/bouteille-petite-768x768.webp"><b>25 cl</b><span>11 €</span></button>
+          <button class="fmt" type="button" role="radio" aria-checked="true" tabindex="0" data-i="1" data-name="Huile d'olive · 50 cl" data-price="20" data-use="Pour la table, en filet au moment de servir" data-img="/e/img/bouteille-grande-768x768.webp"><b>50 cl</b><span>20 €</span></button>
           <button class="fmt" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="2" data-name="Bidon d'huile d'olive · 2 L" data-price="69" data-use="Pour cuisiner tous les jours" data-img="/e/img/bidon-grand-768x768.webp"><b>2 L</b><span>69 €</span></button>
         </div>
         <p class="use" id="use">Pour la table, en filet au moment de servir</p>
@@ -408,16 +403,16 @@ body.flat{overflow:auto}
           <div class="qty"><button type="button" id="qm" aria-label="Retirer un" disabled>−</button><span id="q" aria-live="polite">1</span><button type="button" id="qp" aria-label="Ajouter un">+</button></div>
           <button class="add" type="button" id="add"><span>Ajouter au panier</span><span class="pr" id="pr">20 €</span></button>
         </div>
-        <div class="assur"><span>Option cadeau avec un mot écrit à la main</span><span>Commande par e-mail — la commande en ligne arrive bientôt</span></div>
+        <div class="assur"><span>Option cadeau avec un mot écrit à la main</span></div>
       </div>
     </div>
   </section>
-  <section class="scene s-come" aria-label="Venir au domaine">
+  <section class="scene s-come" aria-label="Contact et accès">
     <a class="giant" id="giant" href="/e/venir/">Eygalières</a>
     <div class="come-row">
       <div class="a"><p class="lbl">Le domaine</p><address>433 chemin de Tourredon<br>13810 Eygalières</address></div>
       <div class="a"><p class="lbl">Écrire au domaine</p><a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a></div>
-      <div class="a"><p class="lbl">Venir</p><p class="n">Au pied des Alpilles, entre Saint-Rémy-de-Provence et Orgon.</p><a class="btn-glass glass" href="https://maps.google.com/?q=433+Chemin+de+Tourredon+13810+Eygalieres" target="_blank" rel="noopener">Itinéraire</a></div>
+      <div class="a"><p class="lbl">Accès</p><p class="n">Au pied des Alpilles, entre Saint-Rémy-de-Provence et Orgon.</p><a class="btn-glass glass" href="https://maps.google.com/?q=433+Chemin+de+Tourredon+13810+Eygalieres" target="_blank" rel="noopener">Itinéraire</a></div>
     </div>
     <footer class="foot a"><div class="foot-logo" id="footLogo" aria-hidden="true"></div><span>© 2026 Le Domaine des Sens</span><address class="foot-address">433 chemin de Tourredon, 13810 Eygalières</address><a class="foot-mail u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a><ul><li><a class="u-line" href="/e/mentions-legales/">Mentions légales</a></li></ul></footer>
   </section>
@@ -488,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prev && prev !== nxt) prev.classList.remove('on');
     nxt.classList.add('on');
     const box = $('.ph, .art', nxt), tl = gsap.timeline();
-    tl.fromTo(box, { clipPath: dir > 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: .8, ease: 'power2.inOut' }, 0);
+    tl.fromTo(box, { clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: .8, ease: 'power2.inOut' }, 0);
     stepIdx[scenes.indexOf(scene)] = k; counter(scene, k);
     return tl;
   }
@@ -609,6 +604,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
     setChrome(0);
+    /* Les scènes cachées décodent leurs images tout de suite : plus d'image en retard pendant une transition. */
+    const warm = () => $$('.scene img[loading="lazy"]').forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); });
+    (window.requestIdleCallback || (f => setTimeout(f, 800)))(warm);
   }
 
   /* Configurateur : radios roving tabindex, quantité et prix. */
@@ -690,7 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('[data-open-cart]').forEach(b => b.addEventListener('click', openCart));
   $$('[data-close-cart]').forEach(b => b.addEventListener('click', closeCart));
   $('#gift').addEventListener('change', e => $('#dfoot').classList.toggle('gift-on', e.target.checked));
-  $('#checkout').addEventListener('click', showToast);
+  $('#checkout').addEventListener('click', () => { if (Cart && Cart.totals(cart).count) location.href = '/e/commande/'; });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeCart(); return; }
     if (e.key !== 'Tab' || !body.classList.contains('cart-open')) return;

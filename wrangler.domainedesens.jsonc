@@ -1,0 +1,7 @@
+{
+  "name": "domainedesens",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist-domainedesens" },
+  "workers_dev": false,
+  "routes": [{ "pattern": "domainedesens.everbase.fr", "custom_domain": true }]
+}

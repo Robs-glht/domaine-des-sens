@@ -63,7 +63,7 @@ for (const { rel, url, active, lane } of PAGES) {
     const html = read(rel);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/);
     assert.match(html, /\/e\/vendor\/gsap\.min\.js/);
-    assert.match(html, /\/e\/vendor\/ScrollTrigger\.min\.js/);
+    if (rel !== 'index.html') assert.match(html, /\/e\/vendor\/ScrollTrigger\.min\.js/); /* l'accueil en scènes n'utilise pas ScrollTrigger */
     if (['domaine/index.html', 'cultures/index.html', 'mentions-legales/index.html'].includes(rel)) assert.doesNotMatch(html, /\/e\/vendor\/lenis\.min\.js/);
     assert.match(html, /\/e\/fonts\/cormorant-garamond-latin\.woff2/);
     assert.match(html, /\/e\/fonts\/manrope-latin\.woff2/);
