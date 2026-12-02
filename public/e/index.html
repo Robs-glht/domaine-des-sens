@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stepsOf = s => $$(':scope > .step', s);
   const stepIdx = scenes.map(() => 0);
   const words = el => $$('.m > .i', el), items = el => $$('.a', el);
-  let cur = 0, busy = !flat, introDone = false, currentLogo = null;
+  let cur = 0, busy = !flat, introDone = false, currentLogo = null, wheelLockUntil = 0;
 
   $$('.sp').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="m"><span class="i">${w}</span></span>`).join(' '); });
   const giant = $('#giant');
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const st = stepsOf(inn), k = dir > 0 ? 0 : st.length - 1;
     const outImg = $(':scope > .bg img', out), inImg = $(':scope > .bg img', inn), kick = $(':scope > .kick', inn);
     const tl = gsap.timeline({ onComplete: () => {
-      out.classList.remove('cur'); gsap.set(out, { clearProps: 'zIndex,clipPath' }); if (outImg) gsap.set(outImg, { clearProps: 'transform' }); busy = false;
+      out.classList.remove('cur'); gsap.set(out, { clearProps: 'zIndex,clipPath' }); if (outImg) gsap.set(outImg, { clearProps: 'transform' }); busy = false; wheelLockUntil = performance.now() + 150;
     } });
     tl.add(leave(out, dir), 0); gsap.set(out, { zIndex: 1 });
     gsap.set(inn, { zIndex: 2, clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' });
@@ -537,7 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function next(dir) {
     if (busy) return;
     const s = scenes[cur], n = stepsOf(s).length, k = stepIdx[cur];
-    if (n && k + dir >= 0 && k + dir < n) { busy = true; showStep(s, k + dir, dir).eventCallback('onComplete', () => busy = false); return; }
+    if (n && k + dir >= 0 && k + dir < n) { busy = true; showStep(s, k + dir, dir).eventCallback('onComplete', () => { busy = false; wheelLockUntil = performance.now() + 150; }); return; }
     goScene(cur + dir, dir);
   }
 
@@ -546,15 +546,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const dismissHint = () => body.classList.add('hint-used');
     const isFormControl = target => target.closest?.('input,textarea,select,[contenteditable="true"],.fmt,.qty,.drawer');
     const blocksWheel = target => target.closest?.('.panel,.drawer,button,a,input,textarea,select,[contenteditable="true"]');
-    let wheelLockUntil = 0;
+    let wheelAccum = 0, lastWheelAt = 0, wheelResetTimer = null;
     addEventListener('wheel', e => {
       if (body.classList.contains('cart-open') || blocksWheel(e.target)) return;
-      if (Math.abs(e.deltaY) < 6 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); return; }
       e.preventDefault();
+      if (body.classList.contains('intro-on') || busy) return;
       const now = performance.now();
-      if (busy || now < wheelLockUntil) { wheelLockUntil = now + 1000; return; }
-      if ((cur === scenes.length - 1 && e.deltaY > 0) || (cur === 0 && e.deltaY < 0)) return;
-      wheelLockUntil = now + 1000; dismissHint(); next(e.deltaY > 0 ? 1 : -1);
+      if (now < wheelLockUntil) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (now - lastWheelAt > 250) wheelAccum = 0;
+      lastWheelAt = now;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => { wheelAccum = 0; lastWheelAt = 0; }, 250);
+      wheelAccum += e.deltaY;
+      if (Math.abs(e.deltaY) < 40 && Math.abs(wheelAccum) < 40) return;
+      const impulse = Math.abs(e.deltaY) >= 40 ? e.deltaY : wheelAccum;
+      wheelAccum = 0; lastWheelAt = 0; clearTimeout(wheelResetTimer);
+      if ((cur === scenes.length - 1 && impulse > 0) || (cur === 0 && impulse < 0)) return;
+      dismissHint(); next(impulse > 0 ? 1 : -1);
     }, { passive: false });
     let ty = null;
     addEventListener('touchstart', e => {

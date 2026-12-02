@@ -183,7 +183,7 @@ async function trapMailto(page) {
         assert.equal(await page.evaluate(() => document.activeElement.id), 'add');
         checks.push('cart totals, gift field, focus trap, checkout notice and Escape restoration work');
 
-        await page.locator('[data-open-cart]').click();
+        await page.locator('.corners [data-open-cart]').click();
         await wait(800);
         await page.locator('#cart-drawer').hover();
         await page.mouse.wheel(0, 400);
@@ -218,6 +218,55 @@ async function trapMailto(page) {
         assert.equal(resources.some(r => /\/img\/.+\.(?:jpg|png)/.test(r.name)), false);
         assert.deepEqual(errors, []);
         checks.push('all assets load without console/HTTP errors or third-party font/GSAP requests');
+      } finally { await context.close(); }
+    });
+
+    /* ---------- Trackpad réel, avec intro (régression Julien) ---------- */
+    await run('trackpad-reel', async checks => {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'fr-FR' });
+      try {
+        const { page, errors } = await openPage(context, `${ORIGIN}/e/`);
+        await page.waitForFunction(() => !document.body.classList.contains('intro-on'), null, { timeout: 15000 });
+        await page.mouse.move(700, 420);
+        await page.evaluate(() => {
+          window.__sceneEntries = [];
+          new MutationObserver(mutations => {
+            for (const mutation of mutations) {
+              if (!mutation.target.classList.contains('scene') || !mutation.target.classList.contains('cur')) continue;
+              if ((mutation.oldValue || '').split(/\s+/).includes('cur')) continue;
+              const label = mutation.target.getAttribute('aria-label');
+              if (label && window.__sceneEntries.at(-1) !== label) window.__sceneEntries.push(label);
+            }
+          }).observe(document.querySelector('#scenes'), { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+        });
+        const waitScene = async label => {
+          await page.waitForFunction(expected => {
+            const current = document.querySelectorAll('.scene.cur');
+            return current.length === 1 && current[0].getAttribute('aria-label') === expected;
+          }, label, { timeout: 8000 });
+          await wait(200);
+        };
+        const burst = async (values, gap = 10) => { for (const value of values) { await page.mouse.wheel(0, value); await wait(gap); } };
+
+        /* 30 petits deltas puis inertie macOS plus longue que la transition. */
+        await burst(Array(30).fill(5));
+        await burst(Array.from({ length: 36 }, (_, i) => i < 8 ? 20 - i * 2 : 1), 90);
+        await waitScene('Le domaine');
+        assert.deepEqual(await page.evaluate(() => window.__sceneEntries), ['Le domaine'], 'la rafale initiale ne doit produire qu’une transition');
+        checks.push('30 small deltas + long inertial tail produce exactly one scene change after the real intro');
+
+        /* Nouvelle rafale immédiate : l’ancienne inertie ne doit plus repousser le verrou. */
+        await burst(Array(30).fill(5));
+        await waitScene("L'histoire");
+        assert.deepEqual(await page.evaluate(() => window.__sceneEntries), ['Le domaine', "L'histoire"], 'une nouvelle rafale doit déclencher la scène suivante');
+        checks.push('a fresh burst immediately after the tail navigates again');
+
+        /* Geste lent : 8 × 5 franchissent le seuil cumulé et avancent la chronologie. */
+        await burst(Array(8).fill(5), 30);
+        await page.waitForFunction(() => document.querySelector('.s-hist .step.on .yr')?.textContent === '2020', null, { timeout: 6000 });
+        assert.equal(await page.evaluate(() => window.__sceneEntries.length), 2, 'le geste lent avance une étape sans double transition de scène');
+        assert.deepEqual(errors, []);
+        checks.push('slow 5px deltas accumulate to advance the history step');
       } finally { await context.close(); }
     });
 
@@ -270,7 +319,7 @@ async function trapMailto(page) {
         await wait(800);
         assert.equal(await page.locator('#cart-drawer').getAttribute('aria-hidden'), 'true');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'add');
-        await page.locator('[data-open-cart]').click();
+        await page.locator('.corners [data-open-cart]').click();
         await wait(800);
         for (let i = 0; i < 12; i++) {
           await page.keyboard.press('Tab');
@@ -300,7 +349,7 @@ async function trapMailto(page) {
         assert.equal(await page.locator('#count').textContent(), '1');
         await page.goto(base, { waitUntil: 'networkidle' });
         assert.equal(await page.locator('#count').textContent(), '1', 'le panier suit la navigation boutique → accueil');
-        await page.locator('[data-open-cart]').click();
+        await page.locator('.corners [data-open-cart]').click();
         assert.equal(await page.locator('#total').textContent(), '69 €');
         assert.deepEqual(errors, []);
         checks.push('cart persists across reload and boutique → accueil navigation; no console/HTTP errors');
@@ -382,7 +431,7 @@ async function trapMailto(page) {
           await checkA11y(page, slug);
           assert.deepEqual(errors, [], `${slug}: aucune erreur HTTP/console (assets 404 ?)`);
           await page.screenshot({ path: path.join(output, `${slug}-desktop.png`), fullPage: true });
-          await page.locator('[data-open-cart]').click();
+          await page.locator('.corners [data-open-cart]').click();
           await page.locator('#checkout').click();
           await page.keyboard.press('Tab');
           const mailLink = page.locator('#toast a[href^="mailto:contact@ledomainedessens.fr"]');
@@ -425,7 +474,7 @@ async function trapMailto(page) {
           await checkA11y(page, `mobile 320 ${slug}`);
           await page.screenshot({ path: path.join(output, `mobile-320-${slug}.png`), fullPage: true });
           /* tiroir utilisable au tactile */
-          await page.locator('[data-open-cart]').click();
+          await page.locator('.corners [data-open-cart]').click();
           await wait(800);
           assert.equal(await page.locator('#cart-drawer').getAttribute('aria-hidden'), 'false');
           await checkA11y(page, `mobile 320 ${slug} cart open`);
@@ -466,7 +515,7 @@ async function trapMailto(page) {
           assert.equal(state.hiddenReveals, 0, `${slug}: contenu caché en reduced-motion`);
           assert.notEqual(state.scrollBehavior, 'smooth', `${slug}: scroll smooth en reduced-motion`);
           /* le panier reste fonctionnel sans animation */
-          await page.locator('[data-open-cart]').click();
+          await page.locator('.corners [data-open-cart]').click();
           await wait(150);
           assert.equal(await page.locator('#cart-drawer').getAttribute('aria-hidden'), 'false');
           await page.screenshot({ path: path.join(output, `reduced-motion-${slug}.png`) });

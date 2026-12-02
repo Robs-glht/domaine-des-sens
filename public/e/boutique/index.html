@@ -9,7 +9,6 @@
 <link rel="icon" href="/e/favicon.svg">
 <link rel="preload" href="/e/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/e/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/e/vendor/lenis.css">
 <style>
   /* @font-face locaux — variables latin, jamais Google Fonts (SPEC E-v2) */
   @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(/e/fonts/cormorant-garamond-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -368,20 +367,69 @@
     .config .buy{flex-wrap:wrap}
     .config .buy .add{flex:1 0 100%}
   }
+/* ===== PASSE LUXE 02/12/2026 — DA pure, contenu inchangé ===== */
+:root{--olive:#55592b;--duration-instant:.2s;--duration-fast:.2s;--duration-ui:.3s;--duration-base:.3s;--duration-leave:.3s;--duration-drawer:.3s;--duration-fade:.3s;--duration-reveal:.3s;--duration-enter:.3s;--duration-image:.3s;--duration-zoom:.2s}
+body{line-height:1.5}
+.u-line::after{background:var(--olive)}
+main{padding-top:64px}
+.corners{height:64px;padding:0 32px;flex-wrap:nowrap;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.corners.scrolled{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.main-nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{white-space:nowrap;padding:15px 0}
+.cart-btn,.brand{padding:15px 0}
+.brand-short{display:none}
+.add,.checkout{height:50px;min-height:50px;border-radius:2px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:0 32px;justify-content:center;gap:12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.add::before{display:none}
+.add:hover,.checkout:hover{background:var(--paper);color:var(--ink)}
+.qty{border-radius:2px}.qty button{width:44px;height:48px}
+.line .qty button{width:44px;height:44px}
+.drawer .x{padding:15px 0}
+.fmt{border-radius:2px;transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
+.card{border-radius:2px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.card figure img{transition:transform .2s var(--ease),filter .2s ease}
+.tilt{transition:none}.tilt::after{display:none}
+.shop-head{padding:64px 0}
+.shop-head h1{font-size:clamp(56px,4.5vw,64px)}
+.card h2{font-size:clamp(42px,3vw,48px)}
+.panel h2{font-size:clamp(42px,3.5vw,48px)}
+.mo .rv{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.foot{display:grid;grid-template-columns:1fr;gap:32px;padding:64px var(--gutter) 48px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 32px}
+.foot-brand .brand{font:500 20px/1.2 var(--serif)}
+.foot address{margin-top:8px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px}
+.foot-cols .lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+.foot-cols ul{list-style:none;display:grid;gap:4px}
+.foot-cols a,.foot-cols button{display:inline-block;padding:12px 0;font-size:14px}
+.foot .copy{border-top:1px solid var(--line);padding-top:24px;font-size:13px}
+@media (max-width:900px){
+  .corners{height:64px;padding:0 20px}
+  .brand{font-size:15px}
+  .brand-full{display:none}.brand-short{display:inline}
+  .cart-lbl{display:none}
+  .main-nav{order:0;width:auto;flex:1;gap:8px;font-size:13px}
+  main{padding-top:64px}
+  .shop-head{padding:64px 0}
+  .shop-head h1{font-size:38px}
+  .card h2{font-size:30px}
+  .panel h2{font-size:30px}
+  .foot-cols{grid-template-columns:1fr;gap:24px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="corners on-light">
-  <a class="brand u-line" href="/e/">Le Domaine des Sens</a>
+  <a class="brand u-line" href="/e/"><span class="brand-full">Le Domaine des Sens</span><span class="brand-short">DDS</span></a>
   <nav class="main-nav" aria-label="Navigation principale">
     <a class="u-line" href="/e/domaine/">Domaine</a>
     <a class="u-line" href="/e/cultures/">Cultures</a>
     <a class="u-line" href="/e/boutique/" aria-current="page">Boutique</a>
     <a class="u-line" href="/e/venir/">Venir</a>
   </nav>
-  <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier <b id="count" aria-live="polite">0</b></button>
+  <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false" aria-label="Panier 0"><span class="cart-lbl">Panier</span> <b id="count" aria-live="polite">0</b></button>
 </header>
 
 <main id="main">
@@ -444,13 +492,19 @@
 </main>
 
 <footer class="foot">
-  <address>Le Domaine des Sens<br>433 chemin de Tourredon, 13810 Eygalières</address>
-  <a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a>
-  <ul>
-    <li><a class="u-line" href="/e/mentions-legales/">Mentions légales</a></li>
-    <li><a class="u-line" href="/e/venir/">Venir au domaine</a></li>
-  </ul>
-  <span>© 2026 Le Domaine des Sens</span>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="brand u-line" href="/e/">Le Domaine des Sens</a>
+      <address>433 chemin de Tourredon<br>13810 Eygalières</address>
+    </div>
+    <a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a>
+  </div>
+  <nav class="foot-cols" aria-label="Plan du site">
+    <div><p class="lbl">Découvrir</p><ul><li><a class="u-line" href="/e/domaine/">Domaine</a></li><li><a class="u-line" href="/e/cultures/">Cultures</a></li><li><a class="u-line" href="/e/venir/">Venir</a></li></ul></div>
+    <div><p class="lbl">Boutique</p><ul><li><a class="u-line" href="/e/boutique/">Boutique</a></li><li><button class="u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier</button></li></ul></div>
+    <div><p class="lbl">Informations</p><ul><li><a class="u-line" href="/e/mentions-legales/">Mentions légales</a></li><li><a class="u-line" href="mailto:contact@ledomainedessens.fr">E-mail</a></li></ul></div>
+  </nav>
+  <p class="copy">© 2026 Le Domaine des Sens</p>
 </footer>
 
 <div class="scrim" data-close-cart></div>
@@ -472,12 +526,14 @@
 
 <script src="/e/vendor/gsap.min.js" defer></script>
 <script src="/e/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/e/vendor/lenis.min.js" defer></script>
 <script src="/e/cart.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const body = document.body;
+  const hd = $('.corners');
+  const onScroll = () => hd.classList.toggle('scrolled', scrollY > 100);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const C = window.DDSCart;
   const KEY = 'dds-e-cart';
@@ -503,6 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = Object.values(cart).filter(i => i.q > 0), t = C.totals(cart);
     $('#lines').innerHTML = list.length ? list.map(i => `<div class="line"><img src="${esc(i.img)}" alt="" aria-hidden="true"><div><b>${esc(i.name)}</b><small>${C.formatPrice(i.p)} l'unité</small><div class="qty"><button type="button" data-dec="${esc(i.name)}" aria-label="Retirer un ${esc(i.name)}">−</button><span>${i.q}</span><button type="button" data-inc="${esc(i.name)}" aria-label="Ajouter un ${esc(i.name)}">+</button></div></div><span class="p">${C.formatPrice(i.q * i.p)}</span></div>`).join('') : '<p class="empty">Votre panier est vide</p>';
     $('#count').textContent = t.count;
+    $$('.cart-btn').forEach(b => b.setAttribute('aria-label', 'Panier ' + t.count));
     $('#total').textContent = C.formatPrice(t.total);
     save();
   }
@@ -546,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = PRODUCTS[cur].p * q;
     if (animate && window.gsap && !reduce) {
       const o = { v: parseFloat(price.textContent.replace(/[^\d]/g, '')) || 0 };
-      gsap.to(o, { v: target, duration: .5, ease: 'power2.out', onUpdate: () => price.textContent = C.formatPrice(Math.round(o.v)) });
+      gsap.to(o, { v: target, duration: .3, ease: 'power2.out', onUpdate: () => price.textContent = C.formatPrice(Math.round(o.v)) });
     } else price.textContent = C.formatPrice(target);
   }
   function select(i, focus) {
@@ -554,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
     radios.forEach((b, j) => { b.setAttribute('aria-checked', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
     imgs.forEach(im => im.classList.toggle('on', im.dataset.f === String(i)));
     use.textContent = PRODUCTS[i].use;
-    if (window.gsap && !reduce) gsap.fromTo(use, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' });
+    if (window.gsap && !reduce) gsap.fromTo(use, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out' });
     refreshPrice(false);
     if (focus) radios[i].focus();
   }
@@ -598,26 +655,11 @@ document.addEventListener('DOMContentLoaded', () => {
   toast.addEventListener('focusin', () => clearTimeout(toastTimer));
   toast.addEventListener('focusout', hideLater);
 
-  /* Inclinaison du visuel : souris fine uniquement, jamais en reduced-motion */
-  const stage = $('#stage'), tilt = $('#tilt');
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
-    stage.addEventListener('mousemove', e => {
-      const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      tilt.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
-      tilt.style.setProperty('--sh', `${x * 120}%`);
-    });
-    stage.addEventListener('mouseleave', () => { tilt.style.transform = ''; tilt.style.setProperty('--sh', '-70%'); });
-  }
-
-  /* Mouvement : Lenis + reveals ScrollTrigger, seulement si permis et chargé */
+  /* Mouvement : reveals ScrollTrigger, seulement si permis et chargé */
   if (!reduce && window.gsap && window.ScrollTrigger) {
     document.documentElement.classList.add('mo');
     gsap.registerPlugin(ScrollTrigger);
     gsap.utils.toArray('.rv').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 92%', onEnter: () => el.classList.add('in') }));
-    if (window.Lenis) {
-      const lenis = new Lenis({ autoRaf: true });
-      lenis.on('scroll', ScrollTrigger.update);
-    }
   }
 
   render();

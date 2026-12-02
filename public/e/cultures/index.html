@@ -125,19 +125,65 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body.c
 }
 @media (max-width:360px){.brand{font-size:17px}.main-nav{font-size:13px;gap:10px}.page-intro h1,.culture h2{font-size:64px}.culture-art{min-height:200px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== PASSE LUXE 02/12/2026 — DA pure, contenu inchangé ===== */
+:root{--olive:#55592b;--duration-instant:.2s;--duration-fast:.2s;--duration-ui:.3s;--duration-base:.3s;--duration-leave:.3s;--duration-drawer:.3s;--duration-fade:.3s;--duration-reveal:.3s;--duration-enter:.3s;--duration-image:.3s;--duration-zoom:.2s}
+body{line-height:1.5}
+.u-line::after{background:var(--olive)}
+main{padding-top:0}
+.corners{height:64px;padding:0 32px;flex-wrap:nowrap;background:linear-gradient(180deg,rgba(12,11,9,.85),rgba(12,11,9,.25));border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--bone);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.corners.scrolled{background:var(--black);color:var(--bone);border-bottom:1px solid var(--line-d)}
+.main-nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{white-space:nowrap;padding:15px 0;color:var(--d2)}
+.main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--bone)}
+.cart-btn,.brand{padding:15px 0}
+.brand-short{display:none}
+.add,.checkout{height:50px;min-height:50px;border-radius:2px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:0 32px;justify-content:center;gap:12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.add::before{display:none}
+.add:hover,.checkout:hover{background:var(--paper);color:var(--ink)}
+.qty{border-radius:2px}.qty button{width:44px;height:48px}
+.line .qty button{width:44px;height:44px}
+.drawer .x{padding:15px 0}
+.fmt{border-radius:2px}
+.page-intro h1{font-size:clamp(56px,4.5vw,64px)}
+.culture h2{font-size:clamp(42px,3.5vw,48px)}
+.mo .rv{opacity:0;transform:translateY(16px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.mo .rv.in{opacity:1;transform:none}
+.mo .rv-img{opacity:0;transition:opacity .3s var(--ease)}
+.mo .rv-img.in{opacity:1}
+.foot{display:grid;grid-template-columns:1fr;gap:32px;padding:64px var(--gutter) 48px}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px 32px}
+.foot-brand .brand{font:500 20px/1.2 var(--serif)}
+.foot address{margin-top:8px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line-d);padding-top:32px}
+.foot-cols .lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--d2);margin-bottom:12px}
+.foot-cols ul{list-style:none;display:grid;gap:4px}
+.foot-cols a,.foot-cols button{display:inline-block;padding:12px 0;font-size:14px}
+.foot .copy{border-top:1px solid var(--line-d);padding-top:24px;font-size:13px}
+@media (max-width:900px){
+  .corners{height:64px;padding:0 20px}
+  .brand{font-size:15px}
+  .brand-full{display:none}.brand-short{display:inline}
+  .cart-lbl{display:none}
+  .main-nav{order:0;width:auto;flex:1;gap:8px;font-size:13px}
+  .page-intro{padding:64px 24px}
+  .page-intro h1{font-size:38px}
+  .culture h2{font-size:32px}
+  .foot-cols{grid-template-columns:1fr;gap:24px}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="corners on-dark">
-  <a class="brand u-line" href="/e/">Le Domaine des Sens</a>
+  <a class="brand u-line" href="/e/"><span class="brand-full">Le Domaine des Sens</span><span class="brand-short">DDS</span></a>
   <nav class="main-nav" aria-label="Navigation principale">
     <a class="u-line" href="/e/domaine/">Domaine</a>
     <a class="u-line" href="/e/cultures/" aria-current="page">Cultures</a>
     <a class="u-line" href="/e/boutique/">Boutique</a>
     <a class="u-line" href="/e/venir/">Venir</a>
   </nav>
-  <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier <b id="count" aria-live="polite">0</b></button>
+  <button class="cart-btn u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false" aria-label="Panier 0"><span class="cart-lbl">Panier</span> <b id="count" aria-live="polite">0</b></button>
 </header>
 <main id="contenu">
   <header class="page-intro"><p class="kick rv"><b>03</b><i aria-hidden="true"></i>Les cultures</p><h1 class="rv">Les cultures</h1></header>
@@ -157,13 +203,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body.c
   <div class="prolongement"><a class="u-line rv" href="/e/boutique/">Découvrir l'huile d'olive du domaine</a></div>
 </main>
 <footer class="foot">
-  <address>Le Domaine des Sens<br>433 chemin de Tourredon, 13810 Eygalières</address>
-  <a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a>
-  <ul>
-    <li><a class="u-line" href="/e/mentions-legales/">Mentions légales</a></li>
-    <li><a class="u-line" href="/e/venir/">Venir au domaine</a></li>
-  </ul>
-  <span>© 2026 Le Domaine des Sens</span>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <a class="brand u-line" href="/e/">Le Domaine des Sens</a>
+      <address>433 chemin de Tourredon<br>13810 Eygalières</address>
+    </div>
+    <a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a>
+  </div>
+  <nav class="foot-cols" aria-label="Plan du site">
+    <div><p class="lbl">Découvrir</p><ul><li><a class="u-line" href="/e/domaine/">Domaine</a></li><li><a class="u-line" href="/e/cultures/">Cultures</a></li><li><a class="u-line" href="/e/venir/">Venir</a></li></ul></div>
+    <div><p class="lbl">Boutique</p><ul><li><a class="u-line" href="/e/boutique/">Boutique</a></li><li><button class="u-line" type="button" data-open-cart aria-controls="cart-drawer" aria-expanded="false">Panier</button></li></ul></div>
+    <div><p class="lbl">Informations</p><ul><li><a class="u-line" href="/e/mentions-legales/">Mentions légales</a></li><li><a class="u-line" href="mailto:contact@ledomainedessens.fr">E-mail</a></li></ul></div>
+  </nav>
+  <p class="copy">© 2026 Le Domaine des Sens</p>
 </footer>
 <div class="scrim" data-close-cart aria-hidden="true"></div>
 <div class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Panier" inert>
@@ -180,12 +232,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}body.c
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const body = document.body, C = window.DDSCart, KEY = 'dds-e-cart';
+  const hd = $('.corners');
+  const onScroll = () => hd.classList.toggle('scrolled', scrollY > 100);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const load = () => { try { const raw = JSON.parse(localStorage.getItem(KEY) || '{}'), ok = {}; for (const l of Object.values(raw)) if (l && typeof l.name === 'string' && l.name && typeof l.p === 'number' && l.p >= 0 && Number.isInteger(l.q) && l.q > 0) ok[l.name] = { name: l.name, img: String(l.img || ''), p: l.p, q: l.q }; return ok; } catch { return {}; } };
   const cart = C ? load() : {}, save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {} };
   const drawer = $('#cart-drawer'), openers = $$('[data-open-cart]');
   let lastFocus = null, toastTimer = null;
-  function render() { if (!C) return; const list = Object.values(cart).filter(i => i.q > 0), t = C.totals(cart); $('#lines').innerHTML = list.length ? list.map(i => `<div class="line"><img src="${esc(i.img)}" alt="" aria-hidden="true"><div><b>${esc(i.name)}</b><small>${C.formatPrice(i.p)} l'unité</small><div class="qty"><button type="button" data-dec="${esc(i.name)}" aria-label="Retirer un ${esc(i.name)}">−</button><span>${i.q}</span><button type="button" data-inc="${esc(i.name)}" aria-label="Ajouter un ${esc(i.name)}">+</button></div></div><span class="p">${C.formatPrice(i.q * i.p)}</span></div>`).join('') : '<p class="empty">Votre panier est vide</p>'; $('#count').textContent = t.count; $('#total').textContent = C.formatPrice(t.total); save(); }
+  function render() { if (!C) return; const list = Object.values(cart).filter(i => i.q > 0), t = C.totals(cart); $('#lines').innerHTML = list.length ? list.map(i => `<div class="line"><img src="${esc(i.img)}" alt="" aria-hidden="true"><div><b>${esc(i.name)}</b><small>${C.formatPrice(i.p)} l'unité</small><div class="qty"><button type="button" data-dec="${esc(i.name)}" aria-label="Retirer un ${esc(i.name)}">−</button><span>${i.q}</span><button type="button" data-inc="${esc(i.name)}" aria-label="Ajouter un ${esc(i.name)}">+</button></div></div><span class="p">${C.formatPrice(i.q * i.p)}</span></div>`).join('') : '<p class="empty">Votre panier est vide</p>'; $('#count').textContent = t.count; $$('.cart-btn').forEach(b => b.setAttribute('aria-label', 'Panier ' + t.count)); $('#total').textContent = C.formatPrice(t.total); save(); }
   const toast = $('#toast');
   const hideToast = () => { clearTimeout(toastTimer); toast.classList.remove('on'); toast.hidden = true; };
   const scheduleToast = () => { clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (!toast.matches(':hover') && !toast.contains(document.activeElement)) hideToast(); }, 2200); };
@@ -200,10 +255,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#gift').addEventListener('change', e => $('#dfoot').classList.toggle('gift-on', e.target.checked));
   $('#checkout').addEventListener('click', () => { clearTimeout(toastTimer); toast.hidden = false; toast.classList.add('on'); scheduleToast(); });
   render();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) return;
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  $$('.rv').forEach(el => gsap.from(el, { y: 28, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: window.ScrollTrigger ? { trigger: el, start: 'top 88%', once: true } : undefined }));
-  $$('.rv-img').forEach(el => gsap.from(el, { clipPath: 'inset(12% 0 0 0)', opacity: 0, duration: 1.3, ease: 'power3.out', scrollTrigger: window.ScrollTrigger ? { trigger: el, start: 'top 88%', once: true } : undefined }));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger) return;
+  document.documentElement.classList.add('mo');
+  gsap.registerPlugin(ScrollTrigger);
+  $$('.rv, .rv-img').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 92%', onEnter: () => el.classList.add('in') }));
 });
 </script>
 </body>
