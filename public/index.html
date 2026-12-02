@@ -72,6 +72,21 @@
     .common li{grid-template-columns:1fr;gap:4px}
     footer .wrap{padding:32px 20px}
   }
+
+  .bench{padding:112px 0}
+  .bench .head{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end;margin-bottom:56px}
+  .bench h2{font-size:clamp(34px,3.6vw,52px)}
+  .bench .head p{color:var(--ink-2)}
+  .bench .sites{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .bench .sites a{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);transition:border-color .2s var(--ease),color .2s var(--ease)}
+  .bench .sites a:hover{border-color:var(--ink);color:var(--ink)}
+  .btable{width:100%;border-collapse:collapse;font-size:15px}
+  .btable th,.btable td{text-align:left;vertical-align:top;padding:20px 24px 20px 0;border-top:1px solid var(--line)}
+  .btable thead th{font:500 13px var(--sans);color:var(--ink-3);border-top:0;padding-top:0}
+  .btable tbody th{font:400 22px/1.2 var(--serif);width:18%}
+  .btable td{color:var(--ink-2);width:41%}
+  .btable td.us{color:var(--ink)}
+  @media (max-width:1000px){.bench .head{grid-template-columns:1fr;gap:24px}.btable thead{display:none}.btable,.btable tbody,.btable tr,.btable th,.btable td{display:block;width:auto}.btable tr{border-top:1px solid var(--line);padding:20px 0}.btable th,.btable td{border:0;padding:4px 0}.btable td::before{content:attr(data-l);display:block;font-size:12px;color:var(--ink-3);margin-top:8px}.bench{padding:80px 0}}
 </style>
 </head>
 <body>
@@ -121,17 +136,27 @@
       <div class="frame"><iframe src="/d/" title="Aperçu de la version D" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
       <div class="body">
         <div class="top"><h2>Fidèle</h2><span class="letter">Version D</span></div>
-        <p>Le site actuel remis au propre : Eygalières en ouverture, la frise de l'histoire étape par étape, les trois récoltes et la boutique.</p>
+        <p>Le site actuel remis au propre et animé : ouverture avec le logo, chiffres clés, frise qui se remplit au scroll, panier en tiroir avec option cadeau.</p>
         <div class="spec"><span>Marcellus · Lato</span><span class="sw"><i style="background:#fbfaf8"></i><i style="background:#f2f0ec"></i><i style="background:#8c8882"></i><i style="background:#0d0d0d"></i></span></div>
         <span class="go">Voir la version D</span>
       </div>
     </a>
   </section>
 
+  <section class="wrap bench">
+    <div class="head">
+      <div><h2>Ce qu'on a regardé chez les concurrents</h2></div>
+      <div><p>Cinq sites d'huile d'olive haut de gamme, dont trois voisins de la Vallée des Baux. Pour chaque point, ce qu'ils font et ce que la version D en reprend.</p>
+      <div class="sites"><a href="https://www.estoublon.com/" target="_blank" rel="noopener">Château d'Estoublon</a><a href="https://www.castelas.com/" target="_blank" rel="noopener">Moulin Castelas</a><a href="https://www.moulin-cornille.com/" target="_blank" rel="noopener">Moulin Cornille</a><a href="https://brightland.co/" target="_blank" rel="noopener">Brightland</a><a href="https://www.graza.co/" target="_blank" rel="noopener">Graza</a></div></div>
+    </div>
+    <table class="btable"><thead><tr><th></th><th>Chez les concurrents</th><th>Dans la version D</th></tr></thead><tbody><tr><th>Ce qui fait rêver</th><td data-l="Chez les concurrents">Estoublon ouvre sur une intro et une vidéo du domaine en plein écran. Castelas montre le moulin et les vergers.</td><td class="us" data-l="Dans la version D">Une ouverture animée avec le logo, puis Eygalières et les Alpilles qui se dévoilent.</td></tr><tr><th>La région, le lieu</th><td data-l="Chez les concurrents">Tous mettent la Vallée des Baux en avant, avec leurs propres photos.</td><td class="us" data-l="Dans la version D">Les vraies photos du domaine, de la bergerie et de la récolte, et l'adresse pour venir.</td></tr><tr><th>Le produit, la qualité</th><td data-l="Chez les concurrents">Cornille et Brightland datent la récolte, citent les variétés et donnent des notes de dégustation.</td><td class="us" data-l="Dans la version D">L'AOP bio, le pressage au moulin et un usage clair par format. Notes de dégustation à fournir par le domaine.</td></tr><tr><th>L'aspect, le luxe</th><td data-l="Chez les concurrents">Estoublon joue le château : grandes images, typographie fine, beaucoup d'espace.</td><td class="us" data-l="Dans la version D">Noir et blanc du site actuel, grandes photos, animations lentes et discrètes.</td></tr><tr><th>La personnalisation</th><td data-l="Chez les concurrents">Coffrets, cadeaux, abonnements et cartes cadeaux chez Brightland et Cornille.</td><td class="us" data-l="Dans la version D">Option cadeau avec un mot écrit à la main dans le panier. Coffrets possibles ensuite.</td></tr><tr><th>Les avis</th><td data-l="Chez les concurrents">Brightland affiche ses témoignages clients. Les domaines provençaux n'en montrent presque pas.</td><td class="us" data-l="Dans la version D">Une place prévue pour les vrais avis Google et après achat. Aucun avis n'est inventé.</td></tr><tr><th>L'achat</th><td data-l="Chez les concurrents">Gammes lisibles par usage (Graza, Castelas), frais de port offerts dès un montant chez Brightland.</td><td class="us" data-l="Dans la version D">Trois formats avec leur usage, panier en tiroir, quantités modifiables sans quitter la page.</td></tr><tr><th>Le bon moment</th><td data-l="Chez les concurrents">Recettes, dégustations et visites du domaine chez Castelas et Cornille.</td><td class="us" data-l="Dans la version D">Une section « En cuisine » et le récit du domaine étape par étape.</td></tr></tbody></table>
+  </section>
+
   <section class="common">
     <div class="wrap grid">
       <h2>Ce qui change, quelle que soit la version</h2>
       <ul>
+        <li><b>Une ouverture animée</b><span>Le logo apparaît, puis le site se dévoile. Les textes et les photos arrivent au fil du scroll.</span></li>
         <li><b>Un menu qui marche</b><span>Chaque lien mène à sa section : domaine, histoire, boutique, contact.</span></li>
         <li><b>La boutique visible</b><span>Accessible dès l'ouverture, avec les formats, les prix et l'ajout au panier.</span></li>
         <li><b>Une histoire plus courte</b><span>La longue frise devient quelques étapes claires, avec les chiffres clés du domaine.</span></li>
@@ -151,5 +176,6 @@
   const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const i=f.querySelector('iframe');i.style.transform='scale('+(f.clientWidth/1440)+')'});
   new ResizeObserver(fit).observe(document.body);fit();
 </script>
+<script src="/motion.js" data-veil="#2a251f" defer></script>
 </body>
 </html>

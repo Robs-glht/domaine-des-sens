@@ -264,5 +264,6 @@
   let n=0;const c=document.getElementById('count'),t=document.getElementById('toast');let h;
   document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{c.textContent=++n;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1600)}));
 </script>
+<script src="/motion.js" data-veil="#000" data-hero=".hero-art img" defer></script>
 </body>
 </html>

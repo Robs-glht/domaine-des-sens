@@ -153,7 +153,84 @@
     .shop-intro{min-height:360px}
     .boutique,.contact{padding:88px 0}
   }
-  @media (max-width:600px){.pbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.pbar .lbl{display:none}}
+  @media (max-width:600px){.cart-drawer{left:0;width:auto}.fact b{font-size:40px}.pbar{left:8px;right:8px;bottom:8px;justify-content:space-between}.pbar .lbl{display:none}}
+
+  /* Chiffres clés */
+  .facts{padding:112px 0 0}
+  .facts .grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fact{padding:40px 24px;text-align:center}
+  .fact+.fact{border-left:1px solid var(--line)}
+  .fact b{display:block;font:400 clamp(44px,4.6vw,68px)/1 var(--display);font-variant-numeric:tabular-nums lining-nums}
+  .fact span{display:block;margin-top:12px;font-size:15px;color:var(--ink-2)}
+  /* Frise : trait qui se remplit au scroll */
+  .timeline .tl-fill{position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--ink);transform-origin:top;transform:scaleY(var(--p,0));z-index:0}
+  .step::before{transition:transform .5s var(--ease),background-color .5s var(--ease);transform:scale(.4);background:var(--ink-3)}
+  .step.lit::before{transform:scale(1.4);background:var(--ink)}
+  .step .pic img{transition:transform 1.2s var(--ease)}
+  .step:hover .pic img{transform:scale(1.04)}
+  /* Récoltes : la gravure s'éclaire au survol */
+  .tile img{transition:transform 1.2s var(--ease),opacity .6s var(--ease);opacity:.82}
+  .tile:hover img{transform:scale(1.05);opacity:1}
+  /* Boutique */
+  .product .use{margin:0 4px 16px;font-size:14px;color:var(--ink-2)}
+  .product{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .product:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+  .shop-note{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--ink-2)}
+  .shop-note span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-right:10px;vertical-align:middle}
+  /* En cuisine */
+  .cuisine{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center;padding:120px 0}
+  .cuisine .pic{border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+  .cuisine .pic img{width:100%;height:100%;object-fit:cover}
+  .cuisine h2{font-size:clamp(34px,3.6vw,50px);margin-bottom:32px}
+  .cuisine ol{list-style:none;counter-reset:c}
+  .cuisine li{counter-increment:c;display:grid;grid-template-columns:48px 1fr;padding:20px 0;border-top:1px solid var(--line)}
+  .cuisine li::before{content:counter(c,decimal-leading-zero);font:400 20px var(--display);color:var(--ink-3)}
+  .cuisine li b{display:block;font-weight:700;margin-bottom:2px}
+  .cuisine li span{color:var(--ink-2);font-size:16px}
+  /* Avis */
+  .avis{background:var(--black);color:#fff;padding:120px 0}
+  .avis .sec-title small{color:rgba(255,255,255,.5)}
+  .avis .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .avis article{border:1px dashed rgba(255,255,255,.25);border-radius:4px;padding:32px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+  .avis .stars{letter-spacing:4px;color:rgba(255,255,255,.35);font-size:18px}
+  .avis article p{color:rgba(255,255,255,.55);font-size:15px}
+  .avis .hint{text-align:center;margin-top:32px;font-size:14px;color:rgba(255,255,255,.5)}
+  /* Panier en tiroir */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);z-index:60}
+  .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:61;transform:translateX(100%);transition:transform .55s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column}
+  body.cart-open .scrim{opacity:1;pointer-events:auto}
+  body.cart-open .cart-drawer{transform:none}
+  .cart-drawer header{position:static;display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 24px;border-bottom:1px solid var(--line);background:none;backdrop-filter:none}
+  .cart-drawer h2{font-size:26px}
+  .x{background:none;border:0;font:400 15px var(--sans);color:var(--ink-2);cursor:pointer}
+  .lines{flex:1;overflow:auto;padding:8px 24px}
+  .line{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .line img{width:72px;height:72px;object-fit:cover;border-radius:2px}
+  .line b{display:block;font-weight:700;font-size:15px}
+  .line small{color:var(--ink-3);font-size:13px}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;margin-top:8px}
+  .qty button{width:28px;height:28px;background:none;border:0;cursor:pointer;font-size:16px;color:var(--ink)}
+  .qty span{min-width:20px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+  .line .p{font-weight:700;font-variant-numeric:tabular-nums}
+  .empty{padding:48px 0;text-align:center;color:var(--ink-3)}
+  .cart-foot{padding:24px;border-top:1px solid var(--line);display:grid;gap:16px}
+  .gift{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);cursor:pointer}
+  .gift input{margin-top:3px;accent-color:var(--ink)}
+  .gift-msg{display:none;width:100%;min-height:72px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:400 14px var(--sans);resize:vertical;background:#fff}
+  .gift-on .gift-msg{display:block}
+  .total{display:flex;justify-content:space-between;font-size:17px}
+  .total b{font-variant-numeric:tabular-nums}
+  .cart b#count{display:inline-block;transition:transform .3s var(--ease)}
+  .cart.bump b#count{transform:scale(1.5)}
+  @media (max-width:900px){
+    .facts .grid{grid-template-columns:1fr 1fr}
+    .fact:nth-child(3){border-left:0}
+    .fact:nth-child(n+3){border-top:1px solid var(--line)}
+    .timeline .tl-fill{left:4px}
+    .cuisine{grid-template-columns:1fr;gap:40px;padding:88px 0}
+    .avis .cards{grid-template-columns:1fr}
+    .avis{padding:88px 0}
+  }
 </style>
 </head>
 <body>
@@ -169,7 +246,7 @@
     </ul></nav>
     <div class="tools">
       <a class="acc" href="#">Se connecter</a>
-      <a class="cart" href="#boutique">Panier <b id="count">0</b></a>
+      <a class="cart" href="#" data-open-cart>Panier <b id="count">0</b></a>
     </div>
   </div>
 </header>
@@ -194,10 +271,19 @@
     <p>Premier séjour familial à Eygalières</p>
   </section>
 
+  <section class="facts">
+    <div class="wrap grid">
+      <div class="fact"><b data-count="30">30</b><span>hectares au pied des Alpilles</span></div>
+      <div class="fact"><b data-count="1500">1 500</b><span>amandiers plantés depuis 2022</span></div>
+      <div class="fact"><b>AOP bio</b><span>pour l'huile d'olive</span></div>
+      <div class="fact"><b data-count="2020">2020</b><span>l'année du coup de cœur</span></div>
+    </div>
+  </section>
+
   <section class="histoire">
     <div class="wrap">
       <div class="sec-title"><small>Histoire</small><h2>La naissance du domaine</h2></div>
-      <ol class="timeline">
+      <ol class="timeline"><span class="tl-fill" aria-hidden="true"></span>
         <li class="step">
           <div class="pic"><img src="/img/249b1258-fb8a-495f-b7dd-62ab31fa986e-2048x1901.jpg" alt="La bergerie du domaine" loading="lazy"></div>
           <div class="txt"><div class="date">Juillet 2020</div><h3>Le coup de cœur</h3><p>Week-end post-confinement dans les Alpilles et visite d'une bergerie entourée de 6 hectares de terres agricoles.</p></div>
@@ -263,21 +349,50 @@
           <div class="ph"><img src="/img/bidon-grand-768x768.jpg" alt="Bidon d'huile d'olive 2 L" loading="lazy"></div>
           <h3>Bidon d'huile d'olive</h3>
           <div class="meta"><span>2 L</span><span class="price">69 €</span></div>
-          <button class="btn btn-black" type="button" data-add>Ajouter au panier</button>
+          <p class="use">Pour cuisiner tous les jours</p>
+          <button class="btn btn-black" type="button" data-add data-name="Bidon d'huile d'olive · 2 L" data-img="/img/bidon-grand-768x768.jpg" data-price="69">Ajouter au panier</button>
         </article>
         <article class="product">
           <div class="ph"><img src="/img/bouteille-grande-768x768.jpg" alt="Bouteille d'huile d'olive 50 cl" loading="lazy"></div>
           <h3>Huile d'olive</h3>
           <div class="meta"><span>50 cl</span><span class="price">20 €</span></div>
-          <button class="btn btn-black" type="button" data-add>Ajouter au panier</button>
+          <p class="use">Pour la table, en filet</p>
+          <button class="btn btn-black" type="button" data-add data-name="Huile d'olive · 50 cl" data-img="/img/bouteille-grande-768x768.jpg" data-price="20">Ajouter au panier</button>
         </article>
         <article class="product">
           <div class="ph"><img src="/img/bouteille-petite-768x768.jpg" alt="Bouteille d'huile d'olive 25 cl" loading="lazy"></div>
           <h3>Huile d'olive</h3>
           <div class="meta"><span>25 cl</span><span class="price">11 €</span></div>
-          <button class="btn btn-black" type="button" data-add>Ajouter au panier</button>
+          <p class="use">Pour goûter ou pour offrir</p>
+          <button class="btn btn-black" type="button" data-add data-name="Huile d'olive · 25 cl" data-img="/img/bouteille-petite-768x768.jpg" data-price="11">Ajouter au panier</button>
         </article>
       </div>
+      <div class="shop-note"><span>Huile AOP bio du domaine</span><span>Pressée au moulin après la récolte</span><span>Paiement sécurisé</span></div>
+    </div>
+  </section>
+
+  <section class="wrap cuisine">
+    <div class="pic"><img src="/img/olives-recolte.jpg" alt="Récolte des olives au domaine" loading="lazy"></div>
+    <div>
+      <div class="sec-title" style="text-align:left;margin-bottom:0"><small>En cuisine</small></div>
+      <h2>Trois façons de l'utiliser</h2>
+      <ol>
+        <li><div><b>Crue, au dernier moment</b><span>En filet sur une tomate, un poisson grillé ou une burrata.</span></div></li>
+        <li><div><b>Sur du pain</b><span>Une tranche grillée, une pincée de sel, rien d'autre.</span></div></li>
+        <li><div><b>Au quotidien</b><span>Le bidon de 2 L sert pour la cuisson et les marinades.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="avis">
+    <div class="wrap">
+      <div class="sec-title"><small>Avis clients</small><h2>Ce qu'en disent nos clients</h2></div>
+      <div class="cards">
+        <article><div class="stars">★★★★★</div><p>Emplacement d'un avis client vérifié</p></article>
+        <article><div class="stars">★★★★★</div><p>Emplacement d'un avis client vérifié</p></article>
+        <article><div class="stars">★★★★★</div><p>Emplacement d'un avis client vérifié</p></article>
+      </div>
+      <p class="hint">Maquette : les vrais avis Google et ceux laissés après achat s'afficheront ici.</p>
     </div>
   </section>
 
@@ -303,10 +418,40 @@
 
 <script>if(self!==top)document.write("<style>.pbar{display:none}</style>")</script>
 <nav class="pbar" aria-label="Propositions"><a href="/">Les propositions</a><span class="sep"></span><a href="/a/">A<span class="lbl">&nbsp;· Photo</span></a><a href="/b/">B<span class="lbl">&nbsp;· Étiquette</span></a><a href="/c/">C<span class="lbl">&nbsp;· Nuit</span></a><a href="/d/" aria-current="page">D<span class="lbl">&nbsp;· Fidèle</span></a></nav>
-<div class="toast" id="toast" role="status">Ajouté au panier</div>
+<div class="scrim" data-close-cart></div>
+<aside class="cart-drawer" aria-label="Panier">
+  <header><h2>Votre panier</h2><button class="x" type="button" data-close-cart>Fermer</button></header>
+  <div class="lines" id="lines"><p class="empty">Votre panier est vide</p></div>
+  <div class="cart-foot">
+    <label class="gift"><input type="checkbox" id="gift"> C'est un cadeau : ajouter un mot écrit à la main dans le colis</label>
+    <textarea class="gift-msg" placeholder="Votre message"></textarea>
+    <div class="total"><span>Total</span><b id="total">0 €</b></div>
+    <button class="btn btn-black" type="button" id="checkout">Commander</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status">Maquette : le paiement n'est pas encore branché</div>
 <script>
-  let n=0;const c=document.getElementById('count'),t=document.getElementById('toast');let h;
-  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{c.textContent=++n;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1600)}));
+  const cart={},$=id=>document.getElementById(id),fmt=n=>n.toLocaleString('fr-FR')+' €';
+  const render=()=>{const items=Object.values(cart).filter(i=>i.q>0);let n=0,t=0;
+    $('lines').innerHTML=items.length?items.map(i=>{n+=i.q;t+=i.q*i.p;return `<div class="line"><img src="${i.img}" alt=""><div><b>${i.name}</b><small>${fmt(i.p)} l'unité</small><div class="qty"><button type="button" data-d="${i.name}" aria-label="Retirer un">−</button><span>${i.q}</span><button type="button" data-i="${i.name}" aria-label="Ajouter un">+</button></div></div><span class="p">${fmt(i.q*i.p)}</span></div>`}).join(''):'<p class="empty">Votre panier est vide</p>';
+    $('count').textContent=n;$('total').textContent=fmt(t);};
+  const open=()=>document.body.classList.add('cart-open'),close=()=>document.body.classList.remove('cart-open');
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.name;cart[k]=cart[k]||{name:k,img:b.dataset.img,p:+b.dataset.price,q:0};cart[k].q++;render();const c=document.querySelector('.cart');c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),300);setTimeout(open,250)}));
+  $('lines').addEventListener('click',e=>{const k=e.target.dataset.i||e.target.dataset.d;if(!k)return;cart[k].q+=e.target.dataset.i?1:-1;render()});
+  document.querySelectorAll('[data-open-cart]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+  document.querySelectorAll('[data-close-cart]').forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('gift').addEventListener('change',e=>document.querySelector('.cart-foot').classList.toggle('gift-on',e.target.checked));
+  let h;$('checkout').addEventListener('click',()=>{const t=$('toast');t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),2200)});
+  /* Chiffres qui défilent */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,from=to>=2000?to-30:0,t0=performance.now(),d=1600;
+    const step=t=>{const k=Math.min((t-t0)/d,1),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=to>=2000?v:v.toLocaleString('fr-FR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+  /* Trait de la frise */
+  const tl=document.querySelector('.timeline'),steps=[...tl.querySelectorAll('.step')];
+  const onScroll=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));tl.style.setProperty('--p',p);steps.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top+s.offsetHeight/2<mid))};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
+<script src="/motion.js" data-veil="#0d0d0d" data-hero=".hero>img" defer></script>
 </body>
 </html>
