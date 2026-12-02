@@ -1,0 +1,7 @@
+{
+  "name": "domaine-des-sens",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "routes": [{ "pattern": "domaine-des-sens.everbase.fr", "custom_domain": true }]
+}

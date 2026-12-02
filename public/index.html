@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Domaine des Sens · Proposition de nouveau site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f0e7; --raised:#ece4d6; --card:#fbf8f2;
+    --ink:#2a251f; --ink-2:#5f564b; --ink-3:#8b8174;
+    --line:rgba(42,37,31,.12);
+    --olive:#55592b; --olive-d:#3f4220;
+    --serif:"Newsreader",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+  a:focus-visible{outline:2px solid var(--olive);outline-offset:4px;border-radius:4px}
+
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:88px;border-bottom:1px solid var(--line)}
+  header img{height:18px;width:auto}
+  header span{font-size:14px;color:var(--ink-3)}
+
+  .intro{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;padding:96px 0 72px}
+  .intro h1{font-size:clamp(44px,5.6vw,80px);max-width:14ch}
+  .intro p{color:var(--ink-2);max-width:44ch}
+  .intro .tree{width:72px;margin-bottom:28px;filter:invert(1);opacity:.85}
+
+  .props{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:120px}
+  .prop{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:12px;transition:background-color .2s var(--ease)}
+  .prop:hover{background:#fff}
+  .frame{position:relative;aspect-ratio:1440/900;border-radius:8px;overflow:hidden;background:var(--raised)}
+  .frame iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+  .prop .body{padding:20px 12px 12px;display:flex;flex-direction:column;flex:1}
+  .prop .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+  .prop h2{font-size:32px}
+  .prop .letter{font:400 15px var(--sans);color:var(--ink-3)}
+  .prop p{color:var(--ink-2);font-size:15px;margin-bottom:20px}
+  .spec{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid var(--line);margin-top:auto;font-size:14px;color:var(--ink-3)}
+  .sw{display:flex;gap:4px}
+  .sw i{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line)}
+  .go{display:inline-flex;align-items:center;justify-content:center;height:44px;margin-top:16px;border-radius:8px;background:var(--olive);color:#f5f0e7;font:500 15px var(--sans);transition:background-color .2s var(--ease)}
+  .prop:hover .go{background:var(--olive-d)}
+
+  .common{background:var(--raised);padding:112px 0}
+  .common .grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+  .common h2{font-size:clamp(34px,3.6vw,52px)}
+  .common ul{list-style:none;border-top:1px solid var(--line)}
+  .common li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .common li b{font-weight:500}
+  .common li span{color:var(--ink-2)}
+
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:40px 32px;font-size:14px;color:var(--ink-3)}
+
+  @media (max-width:1000px){
+    .props{grid-template-columns:1fr;max-width:640px}
+    .intro,.common .grid{grid-template-columns:1fr;gap:32px}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px}
+    header span{display:none}
+    .intro{padding:56px 0 48px}
+    .common{padding:80px 0}
+    .common li{grid-template-columns:1fr;gap:4px}
+    footer .wrap{padding:32px 20px}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="/img/Le-Domaine-des-Sens-1.png" alt="Le Domaine des Sens">
+  <span>Proposition de nouveau site · décembre 2026</span>
+</div></header>
+
+<main>
+  <section class="wrap intro">
+    <div>
+      <img class="tree" src="/img/DDS_Logotype-blanc-small.png" alt="">
+      <h1>Trois directions pour le nouveau site</h1>
+    </div>
+    <p>Les trois versions gardent votre logo, vos photos, vos gravures et le vert de vos étiquettes. Elles changent l'ambiance et la façon de présenter la boutique. Cliquez sur une version pour la parcourir comme un vrai site.</p>
+  </section>
+
+  <section class="wrap props">
+    <a class="prop" href="/a/">
+      <div class="frame"><iframe src="/a/" title="Aperçu de la version A" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <div class="top"><h2>Photo</h2><span class="letter">Version A</span></div>
+        <p>Le verger au coucher du soleil en plein écran. Le domaine est montré avant tout, la boutique arrive en douceur.</p>
+        <div class="spec"><span>Newsreader · Hanken Grotesk</span><span class="sw"><i style="background:#f5f0e7"></i><i style="background:#ece4d6"></i><i style="background:#55592b"></i><i style="background:#1f1d17"></i></span></div>
+        <span class="go">Voir la version A</span>
+      </div>
+    </a>
+    <a class="prop" href="/b/">
+      <div class="frame"><iframe src="/b/" title="Aperçu de la version B" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <div class="top"><h2>Étiquette</h2><span class="letter">Version B</span></div>
+        <p>Papier crème et filets noirs, comme l'étiquette de vos bouteilles. La boutique se lit comme une carte de prix.</p>
+        <div class="spec"><span>Libre Caslon · Hanken Grotesk</span><span class="sw"><i style="background:#efe7d6"></i><i style="background:#f7f2e8"></i><i style="background:#4f5428"></i><i style="background:#1d1b17"></i></span></div>
+        <span class="go">Voir la version B</span>
+      </div>
+    </a>
+    <a class="prop" href="/c/">
+      <div class="frame"><iframe src="/c/" title="Aperçu de la version C" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="body">
+        <div class="top"><h2>Nuit</h2><span class="letter">Version C</span></div>
+        <p>Fond noir et gravures blanches en très grand. Plus affirmé, avec les bouteilles mises en avant sur des cartes claires.</p>
+        <div class="spec"><span>Cormorant Garamond · Figtree</span><span class="sw"><i style="background:#000"></i><i style="background:#1b1915"></i><i style="background:#c2bd86"></i><i style="background:#efe8da"></i></span></div>
+        <span class="go">Voir la version C</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="common">
+    <div class="wrap grid">
+      <h2>Ce qui change, quelle que soit la version</h2>
+      <ul>
+        <li><b>Un menu qui marche</b><span>Chaque lien mène à sa section : domaine, histoire, boutique, contact.</span></li>
+        <li><b>La boutique visible</b><span>Accessible dès l'ouverture, avec les formats, les prix et l'ajout au panier.</span></li>
+        <li><b>Une histoire plus courte</b><span>La longue frise devient quelques étapes claires, avec les chiffres clés du domaine.</span></li>
+        <li><b>Les trois cultures</b><span>L'olive, la vigne et l'amande présentées avec leurs dates de récolte.</span></li>
+        <li><b>Pensé pour le téléphone</b><span>Chaque version s'adapte au mobile, sans rien perdre de la boutique.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Proposition de site réalisée par Robin Guilhot</span>
+  <span>Maquettes : le panier n'est pas encore relié au paiement</span>
+</div></footer>
+
+<script>
+  const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const i=f.querySelector('iframe');i.style.transform='scale('+(f.clientWidth/1440)+')'});
+  new ResizeObserver(fit).observe(document.body);fit();
+</script>
+</body>
+</html>
