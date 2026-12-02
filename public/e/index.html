@@ -115,7 +115,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:var(--leading-disp
 .glass{background:var(--glass-bg);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));border:1px solid var(--glass-line);box-shadow:var(--glass-highlight),var(--glass-lowlight),var(--glass-shadow)}
 .m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .m>.i{display:inline-block;will-change:transform}
-.corners{position:fixed;inset:0 0 auto;z-index:var(--z-corners);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:var(--header-padding-block) var(--header-padding-inline);color:#fff;mix-blend-mode:difference;pointer-events:none;transition:opacity var(--duration-fade) var(--ease)}
+.corners{position:fixed;inset:0 0 auto;z-index:var(--z-corners);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:var(--header-padding-block) var(--header-padding-inline);color:var(--bone);mix-blend-mode:normal;background:linear-gradient(180deg,rgba(12,11,9,.82) 0%,rgba(12,11,9,.68) 70%,transparent 100%);pointer-events:none;transition:opacity var(--duration-fade) var(--ease)}
 .corners>*{pointer-events:auto}
 .brand{font:500 var(--text-brand)/1 var(--serif);white-space:nowrap}
 .site-nav{justify-self:center;display:flex;align-items:center;gap:24px;font-size:var(--text-nav)}
@@ -136,7 +136,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:var(--leading-disp
 .chapters button[aria-current]{color:#fff}
 .chapters button[aria-current] i{transform:scale(1.6)}
 .on-light .chapters{--glass-bg:var(--glass-bg-light);--glass-line:var(--glass-line-light)}
-.on-light .corners{mix-blend-mode:normal;color:var(--ink)}
+.on-light .corners{mix-blend-mode:normal;color:var(--ink);background:rgba(244,239,230,.96)}
 .on-light .chapters button{color:var(--ink-2)}
 .on-light .chapters button[aria-current],.on-light .chapters button:hover{color:var(--ink)}
 .hint{transition:opacity var(--duration-fade) var(--ease)}
