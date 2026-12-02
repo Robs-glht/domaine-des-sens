@@ -1,7 +1,9 @@
 {
   "name": "domainedesens",
+  "main": "worker/domainedesens.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist-domainedesens" },
+  "assets": { "directory": "./dist-domainedesens", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "edit-domainedesens", "database_id": "cfdee82a-5d07-4209-9529-6e4c6d25f588" }],
   "workers_dev": false,
   "routes": [{ "pattern": "domainedesens.everbase.fr", "custom_domain": true }]
 }

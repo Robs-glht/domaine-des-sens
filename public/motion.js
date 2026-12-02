@@ -7,7 +7,7 @@
   const d = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const framed = self !== top;
-  if (reduce) return;
+  if (reduce || d.hasAttribute('data-edit')) return;
   d.classList.add('mo');
 
   const css = `

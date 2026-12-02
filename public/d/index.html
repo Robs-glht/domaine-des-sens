@@ -446,7 +446,7 @@
   /* Chiffres qui défilent */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,from=to>=2000?to-30:0,t0=performance.now(),d=1600;
     const step=t=>{const k=Math.min((t-t0)/d,1),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=to>=2000?v:v.toLocaleString('fr-FR');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.hasAttribute('data-edit'))document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
   /* Trait de la frise */
   const tl=document.querySelector('.timeline'),steps=[...tl.querySelectorAll('.step')];
   const onScroll=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));tl.style.setProperty('--p',p);steps.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top+s.offsetHeight/2<mid))};

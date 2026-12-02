@@ -1,7 +1,9 @@
 {
   "name": "domaine-des-sens",
+  "main": "worker/domaine-des-sens.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "edit-domaine-des-sens", "database_id": "9503a349-4320-4a39-9235-9c44fe2a1fde" }],
   "workers_dev": true,
   "routes": [{ "pattern": "domaine-des-sens.everbase.fr", "custom_domain": true }]
 }

@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#gift').addEventListener('change', e => $('#dfoot').classList.toggle('gift-on', e.target.checked));
   $('#checkout').addEventListener('click', () => { if (Object.keys(cart).length) location.href = '/e/commande/'; });
   render();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || !window.ScrollTrigger) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-edit') || !window.gsap || !window.ScrollTrigger) return;
   document.documentElement.classList.add('mo');
   gsap.registerPlugin(ScrollTrigger);
   $$('.rv, .rv-img').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 92%', onEnter: () => el.classList.add('in') }));

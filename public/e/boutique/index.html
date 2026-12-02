@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hd = $('.corners');
   const onScroll = () => hd.classList.toggle('scrolled', scrollY > 100);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-edit');
   const C = window.DDSCart;
   const KEY = 'dds-e-cart';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
