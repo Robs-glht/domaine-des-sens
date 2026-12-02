@@ -257,17 +257,17 @@
   main{padding-top:76px}
 
   /* Hero sombre : le mot géant sur la photo d'Eygalières */
-  .hero{position:relative;min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--black);color:var(--bone)}
+  .hero{position:relative;height:60vh;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--black);color:var(--bone)}
   .hero .bg{position:absolute;inset:0}
   .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 68%}
-  .hero .shade{position:absolute;inset:0;background:var(--home-shade);pointer-events:none}
-  .giant{position:relative;font:500 var(--text-giant)/var(--leading-giant) var(--serif);text-align:center;padding:0 var(--gutter-giant);white-space:nowrap;margin-bottom:24px}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,9,.9),rgba(12,11,9,.35) 55%,rgba(12,11,9,.15));pointer-events:none}
+  .giant{position:relative;font:500 var(--text-giant)/var(--leading-giant) var(--serif);text-align:center;padding:0 var(--gutter-giant);white-space:nowrap;margin-bottom:.22em}
   .giant .m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
   .giant .m>.i{display:inline-block;will-change:transform}
-  .hero .place{position:relative;text-align:center;font-size:13px;color:var(--d2);padding:0 24px 40px}
+  .hero .place{position:relative;text-align:center;font-size:16px;color:var(--bone);padding:0 24px 32px}
 
   /* Coordonnées */
-  .come-row{display:grid;grid-template-columns:var(--visit-columns);gap:var(--gap-visit);padding:56px var(--gutter) 48px;border-bottom:1px solid var(--line)}
+  .come-row{display:grid;grid-template-columns:var(--visit-columns);gap:var(--gap-visit);padding:64px var(--gutter) 48px;border-bottom:1px solid var(--line)}
   .come-row .lbl{font-size:13px;color:var(--ink-2);margin-bottom:10px}
   .come-row address{font:500 26px/1.25 var(--serif);font-style:normal}
   .come-row p.n{color:var(--ink-2)}
@@ -277,9 +277,9 @@
   .btn-line:active{transform:scale(.98)}
 
   /* Formulaire de contact — non connecté : ouvre la messagerie (SPEC) */
-  .contact{padding:64px var(--gutter) 88px;max-width:calc(var(--reading-max) + 2 * var(--gutter));margin:0 auto}
+  .contact{padding:64px var(--gutter) 96px;max-width:calc(var(--reading-max) + 2 * var(--gutter));margin:0 auto}
   .contact h2{font-size:clamp(32px,4vw,48px);margin-bottom:12px}
-  .contact .intro{color:var(--ink-2);margin-bottom:32px;max-width:var(--measure-text)}
+  .contact .intro{color:var(--ink-2);margin-bottom:32px;max-width:64ch}
   .field{display:grid;gap:6px;margin-bottom:20px}
   .field label{font:500 14px var(--sans);color:var(--ink-2)}
   .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 15px var(--sans);background:var(--white);color:var(--ink)}
@@ -300,7 +300,7 @@
   .drawer .x{font-size:14px;color:var(--ink-2)}
   .lines{flex:1;overflow:auto;padding:8px 28px}
   .line{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-  .line img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+  .line img{width:72px;height:72px;object-fit:cover;border-radius:8px}
   .line b{display:block;font-weight:600;font-size:15px}
   .line small{color:var(--ink-2);font-size:13px}
   .line .qty{margin-top:8px;border-color:var(--line);display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px}
@@ -313,7 +313,7 @@
   .gift input{margin-top:3px;accent-color:var(--ink)}
   .gift-field{display:none;gap:6px}
   .gift-on .gift-field{display:grid}
-  .gift-field label{font-size:13px;color:var(--ink-2)}
+  .gift-field label{font-size:14px;color:var(--ink-2)}
   .gift-msg{width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 14px var(--sans);background:var(--white);resize:vertical}
   .total{display:flex;justify-content:space-between;font-size:17px}
   .total b{font-variant-numeric:tabular-nums}
@@ -339,7 +339,7 @@
     .brand{font-size:17px}
     .main-nav{order:3;width:100%;gap:16px;font-size:12px}
     main{padding-top:104px}
-    .hero{min-height:48vh}
+    .hero{min-height:400px}
     .come-row{grid-template-columns:1fr;gap:24px;padding:40px 24px}
     .come-row address{font-size:22px}
     .contact{padding:48px 24px 64px}
@@ -424,7 +424,7 @@
   <a class="u-line" href="mailto:contact@ledomainedessens.fr">contact@ledomainedessens.fr</a>
   <ul>
     <li><a class="u-line" href="/e/mentions-legales/">Mentions légales</a></li>
-    <li><a class="u-line" href="/e/boutique/">Boutique</a></li>
+    <li><a class="u-line" href="/e/venir/">Venir au domaine</a></li>
   </ul>
   <span>© 2026 Le Domaine des Sens</span>
 </footer>

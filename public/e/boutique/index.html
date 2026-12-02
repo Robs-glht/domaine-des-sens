@@ -259,13 +259,13 @@
   .kick{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2);margin-bottom:24px}
   .kick b{font-weight:500;font-variant-numeric:tabular-nums}
   .kick i{width:32px;height:1px;background:currentColor;opacity:.5}
-  .shop-head{padding:72px 0 48px}
+  .shop-head{padding:96px 0 64px}
   .shop-head h1{font-size:var(--text-product-title);margin-bottom:16px}
-  .shop-head .lead{color:var(--ink-2);max-width:var(--measure-text);font-size:17px}
+  .shop-head .lead{color:var(--ink-2);max-width:64ch;font-size:17px}
   .shop-head .more{display:inline-block;margin-top:16px;font-size:14px;color:var(--ink-2)}
 
   /* Grille produits */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:64px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:96px}
   .card{display:flex;flex-direction:column;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;transition:transform var(--duration-ui) var(--ease),box-shadow var(--duration-ui) var(--ease)}
   .card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(23,21,17,.08)}
   .card figure{border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--paper)}
@@ -276,9 +276,9 @@
   .card .add{margin-top:8px}
 
   /* Configurateur (repris de E, adapté Paper) */
-  .config{display:grid;grid-template-columns:var(--product-columns);gap:var(--gap-product);align-items:center;padding:0 0 72px}
+  .config{display:grid;grid-template-columns:var(--product-columns);gap:var(--gap-product);align-items:center;padding:0 0 96px}
   .stage{position:relative;aspect-ratio:1;justify-self:end;width:min(100%,68vh,var(--stage-max));perspective:var(--stage-perspective)}
-  .tilt{position:absolute;inset:0;border-radius:6px;overflow:hidden;transition:transform var(--duration-fade) var(--ease);box-shadow:var(--stage-shadow);background:var(--white)}
+  .tilt{position:absolute;inset:0;border-radius:8px;overflow:hidden;transition:transform var(--duration-fade) var(--ease);box-shadow:var(--stage-shadow);background:var(--white)}
   .tilt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity var(--duration-fade) var(--ease),transform var(--duration-image) var(--ease)}
   .tilt img.on{opacity:1;transform:none}
   .tilt::after{content:"";position:absolute;inset:0;background:var(--product-sheen);transform:translateX(var(--sh,-70%));transition:transform var(--duration-fade) var(--ease);pointer-events:none}
@@ -317,7 +317,7 @@
   .drawer .x{font-size:14px;color:var(--ink-2)}
   .lines{flex:1;overflow:auto;padding:8px 28px}
   .line{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-  .line img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+  .line img{width:72px;height:72px;object-fit:cover;border-radius:8px}
   .line b{display:block;font-weight:600;font-size:15px}
   .line small{color:var(--ink-2);font-size:13px}
   .line .qty{margin-top:8px;border-color:var(--line)}
@@ -329,7 +329,7 @@
   .gift input{margin-top:3px;accent-color:var(--ink)}
   .gift-field{display:none;gap:6px}
   .gift-on .gift-field{display:grid}
-  .gift-field label{font-size:13px;color:var(--ink-2)}
+  .gift-field label{font-size:14px;color:var(--ink-2)}
   .gift-msg{width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 14px var(--sans);background:var(--white);resize:vertical}
   .total{display:flex;justify-content:space-between;font-size:17px}
   .total b{font-variant-numeric:tabular-nums}
@@ -354,11 +354,11 @@
     .brand{font-size:17px}
     .main-nav{order:3;width:100%;gap:16px;font-size:12px}
     main{padding-top:104px}
-    .grid{grid-template-columns:1fr;gap:20px;padding-bottom:56px}
+    .grid{grid-template-columns:1fr;gap:20px;padding-bottom:64px}
     .config{grid-template-columns:1fr;gap:24px;padding-bottom:64px}
     .stage{justify-self:center;width:min(72vw,400px)}
     .panel{padding:24px;max-width:none}
-    .shop-head{padding:48px 0 32px}
+    .shop-head{padding:64px 0 40px}
     .shop-head .lead{font-size:15px}
   }
   @media (max-width:600px){
