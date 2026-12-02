@@ -71,6 +71,20 @@ async function openPage(context, url) {
   return { page, errors };
 }
 
+/* Fait défiler les pages éditoriales pour déclencher les révélations avant audit/capture. */
+async function revealForCapture(page) {
+  await page.evaluate(async () => {
+    const root = document.scrollingElement, previous = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    const pause = () => new Promise(resolve => setTimeout(resolve, 120));
+    const max = root.scrollHeight - innerHeight;
+    for (let y = 0; y < max; y += Math.max(240, innerHeight * .75)) { scrollTo(0, y); await pause(); }
+    scrollTo(0, max); await pause();
+    scrollTo(0, 0); document.documentElement.style.scrollBehavior = previous;
+  });
+  await wait(1400);
+}
+
 /* Capture les clics mailto sans lancer de client mail externe. */
 async function trapMailto(page) {
   await page.evaluate(() => {
@@ -168,6 +182,7 @@ async function trapMailto(page) {
         const { page, errors } = await openPage(context, `${ORIGIN}/e/boutique/`);
         assert.equal(await page.locator('h1').count(), 1);
         assert.equal(await page.locator('header [aria-current="page"]').getAttribute('href'), '/e/boutique/');
+        await revealForCapture(page);
         await checkA11y(page, 'boutique desktop');
         await page.screenshot({ path: path.join(output, 'boutique-desktop.png'), fullPage: true });
         checks.push('boutique loads, one h1, nav active, axe clean');
@@ -253,6 +268,7 @@ async function trapMailto(page) {
         assert.match(await page.locator('main').textContent(), /433 chemin de Tourredon/i);
         const maps = page.locator('a[href^="https://maps.google.com/"]');
         assert.equal(await maps.getAttribute('rel'), 'noopener');
+        await revealForCapture(page);
         await checkA11y(page, 'venir desktop');
         await page.screenshot({ path: path.join(output, 'venir-desktop.png'), fullPage: true });
         checks.push('venir loads: h1 Eygalières, adresse, maps noopener, axe clean');
@@ -295,6 +311,7 @@ async function trapMailto(page) {
           const { page, errors } = await openPage(context, `${ORIGIN}/e/${slug}/`);
           assert.equal(await page.locator('h1').count(), 1, `${slug}: un seul h1`);
           assert.equal(await page.locator('header nav a, header a').count() >= 5, true, `${slug}: nav complète`);
+          await revealForCapture(page);
           await checkA11y(page, slug);
           assert.deepEqual(errors, [], `${slug}: aucune erreur HTTP/console (assets 404 ?)`);
           await page.screenshot({ path: path.join(output, `${slug}-desktop.png`), fullPage: true });
@@ -310,6 +327,7 @@ async function trapMailto(page) {
       try {
         /* accueil (Kimi) — parcours restauré */
         const { page: mobile } = await openPage(small, base);
+        await mobile.screenshot({ path: path.join(output, 'mobile-320-home.png') });
         for (const [index, name] of [[4, 'shop'], [5, 'contact']]) {
           await goScene(mobile, index);
           assert.deepEqual(await clippedControls(mobile, '.scene.cur button, .scene.cur a, .corners button, .corners a, .pbar a'), [], `${name}: clipped controls at 320x568`);
@@ -321,9 +339,10 @@ async function trapMailto(page) {
         await mobile.close();
         checks.push('accueil: shop et contact utilisables à 320x568');
 
-        /* boutique + venir (Qwen) */
-        for (const slug of ['boutique', 'venir']) {
+        /* toutes les pages intérieures : boutique/venir (Qwen), domaine/cultures/mentions (Kimi) */
+        for (const slug of ['boutique', 'venir', 'domaine', 'cultures', 'mentions-legales']) {
           const { page } = await openPage(small, `${ORIGIN}/e/${slug}/`);
+          await revealForCapture(page);
           const overflow = await page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1);
           assert.equal(overflow, false, `${slug}: débordement horizontal à 320 px`);
           assert.deepEqual(await clippedControls(page, 'main button, main a, header button, header a, footer a', true), [], `${slug}: contrôles rognés horizontalement`);
@@ -354,8 +373,8 @@ async function trapMailto(page) {
         await rp.close();
         checks.push('accueil: scènes empilées, aucune animation infinie');
 
-        /* boutique + venir (Qwen) */
-        for (const slug of ['boutique', 'venir']) {
+        /* toutes les pages intérieures : reduced-motion et panier fonctionnel */
+        for (const slug of ['boutique', 'venir', 'domaine', 'cultures', 'mentions-legales']) {
           const { page } = await openPage(reduced, `${ORIGIN}/e/${slug}/`);
           const state = await page.evaluate(() => ({
             infinite: document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getTiming?.().iterations === Infinity).length,

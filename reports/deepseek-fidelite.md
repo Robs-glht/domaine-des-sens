@@ -1,7 +1,7 @@
 # Fidélité du contenu — les 6 pages E-v2 face aux sources
 
 **Auteur :** DeepSeek V4.1 Flash · S45 (exécutant) — brief `briefs/deepseek-04-fidelite.md` [de S11].
-**Exécution : 02/12/2026 16:56.** Branche `e-v2`. Périmètre écrit : ce rapport. Lecture seule partout ailleurs.
+**Exécution : 02/12/2026 16:57.** Branche `e-v2`. Périmètre écrit : ce rapport. Lecture seule partout ailleurs.
 
 **Bilan : 64 OK, 0 KO, 0 à vérifier, 0 nombre(s) à justifier, 6 TODO.**
 
@@ -105,12 +105,12 @@ cours par une autre lane) : ce rapport décrit la version ci-dessus, pas la vers
 
 | Contrôle | Page | Verdict | Extrait |
 |---|---|---|---|
-| 4. Contenu inventé | /e/ | OK | certifications — 3 occurrence(s), toutes traçables dans inventory/ ou l'ancienne page E |
-| 4. Contenu inventé | /e/ | OK | origine géographique nouvelle — 2 occurrence(s), toutes traçables dans inventory/ ou l'ancienne page E |
-| 4. Contenu inventé | /e/domaine/ | OK | certifications — 1 occurrence(s), toutes traçables dans inventory/ ou l'ancienne page E |
-| 4. Contenu inventé | /e/cultures/ | OK | certifications — 1 occurrence(s), toutes traçables dans inventory/ ou l'ancienne page E |
-| 4. Contenu inventé | /e/boutique/ | OK | certifications — 1 occurrence(s), toutes traçables dans inventory/ ou l'ancienne page E |
-| 4. Contenu inventé | /e/venir/ | OK | origine géographique nouvelle — 4 occurrence(s), toutes traçables dans inventory/ ou l'ancienne page E |
+| 4. Contenu inventé | /e/ | OK | certifications — 6 occurrence(s), traçables dans inventory/, design/ ou l'ancienne page E |
+| 4. Contenu inventé | /e/ | OK | origine géographique nouvelle — 2 occurrence(s), traçables dans inventory/, design/ ou l'ancienne page E |
+| 4. Contenu inventé | /e/domaine/ | OK | certifications — 2 occurrence(s), traçables dans inventory/, design/ ou l'ancienne page E |
+| 4. Contenu inventé | /e/cultures/ | OK | certifications — 2 occurrence(s), traçables dans inventory/, design/ ou l'ancienne page E |
+| 4. Contenu inventé | /e/boutique/ | OK | certifications — 2 occurrence(s), traçables dans inventory/, design/ ou l'ancienne page E |
+| 4. Contenu inventé | /e/venir/ | OK | origine géographique nouvelle — 4 occurrence(s), traçables dans inventory/, design/ ou l'ancienne page E |
 
 ### 4 bis. Nombres absents des sources
 
@@ -127,7 +127,29 @@ Aucun nombre absent des sources.
 | /e/mentions-legales/ | 131 | TODO: à fournir par le client. |
 | /e/mentions-legales/ | 132 | TODO: à fournir par le client — politique de confidentialité, traitement des données et cookies. |
 
-## 6. Ce que ce contrôle ne peut pas dire
+## 6. Ce que le script voit mais ne peut pas trancher (lecture humaine)
+
+1. **« 1 500 amandiers » — exact en cumulé, approximatif en datation.** Les sources disent
+   « Plantation de 1100 amandiers » (mars 2022) puis « Plantation de 400 amandiers supplémentaires »
+   (mars 2024) — `inventory/content/accueil.md`. `1 100 + 400 = 1 500` ✔️. Mais `/e/cultures/` écrit
+   « **1 500 amandiers plantés depuis 2022** » : en 2022 il n'y en a eu que 1 100. La tournure
+   « depuis 2022 » sauve le cumul ; « 1 500 plantés **en** 2022 » serait faux. À surveiller si le client
+   relit, c'est la seule formulation qui passe aujourd'hui.
+2. **L'inventaire se contredit sur les dates de récolte.** `inventory/content/accueil.md` contient deux
+   blocs successifs qui donnent des années différentes pour les mêmes cultures :
+   « Août 2024 — La vigne — 1ère récolte » **et** « Août 2025 — La vigne — 1ère récolte » ;
+   « Septembre 2024 — L'amande — 1ère récolte » **et** « Septembre 2025 — L'amande — 1ère récolte ».
+   Les pages ont tranché : vigne **2024**, amande **annoncée 2025** — conforme au brief, mais **ce choix
+   ne vient pas d'une source claire**. À faire confirmer par Julien avant mise en ligne.
+3. **Sur l'amande, l'ancienne page affirmait plus que la nouvelle.** `5167d33:public/e/index.html`
+   écrivait « Première récolte **en** 2025 » (affirmé) ; `/e/cultures/` écrit « Première récolte
+   **annoncée** en 2025 » — donc plus prudent, ce que demande le brief. `design/pages-plan.md` ajoutait
+   « à actualiser avant publication » : c'est toujours vrai aujourd'hui.
+4. **Les prix sont ceux du site actuel, pas une validation client.** `inventory/ANOMALIES.md` §1 :
+   « Prix à faire confirmer par le client avant mise en production de la nouvelle boutique ».
+   Le contrôle garantit « identique à la source », pas « vrai ».
+
+## 7. Ce que ce contrôle ne peut pas dire
 
 - Il compare des **chaînes et des nombres**, pas le sens : une phrase fausse avec les bons mots passerait.
 - Les sources `inventory/` sont elles-mêmes une extraction automatique du site actuel : si l'inventaire
