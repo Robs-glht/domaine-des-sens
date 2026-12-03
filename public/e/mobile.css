@@ -1,19 +1,27 @@
 /* Version mobile commune aux pages intérieures : même en-tête que l'accueil (nom, Menu, Panier). */
+/* En-tête des pages intérieures = celui de l'accueil : barre noire, nom à gauche, liens au centre, panier à droite. */
+html body .corners{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;height:64px;padding:0 32px;flex-wrap:nowrap;background:var(--black);color:var(--bone);border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+html body .corners.scrolled{background:var(--paper);color:var(--ink);border-bottom:0}
+html body .corners .brand{font:500 var(--text-brand,20px)/1 var(--serif);white-space:nowrap}
+html body .corners .main-nav{justify-self:center;display:flex;align-items:center;gap:24px;font-size:13px;order:0;width:auto;overflow:visible}
+html body .corners .main-nav a,html body .corners.scrolled .main-nav a{padding:8px 0;color:inherit;font-weight:400;white-space:nowrap}
+html body .corners .main-nav a[aria-current="page"]::after{transform:scaleX(1)}
+html body .corners .cart-btn{grid-column:3;font-size:13px;min-height:44px;padding:8px 0;color:inherit}
+html body .corners .cart-lbl{display:inline}
 .menu-toggle{display:none}
+@media (max-width:1100px){html body .corners{gap:18px}html body .corners .main-nav{gap:16px}html body .corners .brand{font-size:18px}}
 @media (max-width:900px){
-  .corners{flex-wrap:nowrap!important;height:60px!important;min-height:60px;padding:0 16px!important;gap:16px!important}
-  .corners .brand{margin-right:auto;font-size:18px}
+  html body .corners{grid-template-columns:auto 1fr auto;gap:12px;padding:0 16px}
   .brand-full{display:inline!important}.brand-short{display:none!important}
-  .corners .main-nav{display:none!important}
-  .corners .menu-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:inherit}
-  .corners .cart-btn{min-height:44px;padding:0 4px;font-size:13px}
-  .corners .cart-lbl{display:inline!important}
-  body.menu-open .corners{background:var(--paper)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
-  body.menu-open .corners .main-nav{display:flex!important;flex-direction:column;position:fixed;top:60px;left:0;right:0;width:auto;gap:0;padding:8px 16px 20px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(23,21,17,.08);overflow:visible}
-  body.menu-open .corners .main-nav a{display:flex;align-items:center;min-height:52px;padding:0;font:500 24px/1 var(--serif);color:var(--ink)!important;border-bottom:1px solid var(--line)}
-  body.menu-open .corners .main-nav a:last-child{border-bottom:0}
+  html body .corners .main-nav{display:none}
+  html body .corners .menu-toggle{display:inline-flex;align-items:center;justify-content:center;grid-column:2;grid-row:1;justify-self:end;min-height:44px;padding:0 12px;font:500 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:inherit}
+  html body .corners .cart-btn{grid-column:3;grid-row:1}
+  body.menu-open .corners{background:var(--black);color:var(--bone)}
+  body.menu-open .corners.scrolled{background:var(--paper);color:var(--ink)}
+  body.menu-open .corners .main-nav{position:fixed;top:64px;left:0;right:0;width:auto;justify-self:stretch;display:grid;grid-template-columns:repeat(2,1fr);gap:0;padding:12px 16px 20px;background:var(--black);color:var(--bone);font-size:13px;box-shadow:0 16px 32px rgba(0,0,0,.18)}
+  body.menu-open .corners.scrolled .main-nav{background:var(--paper);color:var(--ink)}
+  body.menu-open .corners .main-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px}
   body.menu-open .corners .main-nav a::after{display:none}
-  body.menu-open .corners .main-nav a[aria-current="page"]{font-style:normal;color:var(--olive,var(--ink))!important}
 }
 @media (max-width:340px){.brand-full{display:none!important}.brand-short{display:inline!important}}
 @media (max-width:900px){
