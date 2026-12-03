@@ -226,7 +226,7 @@ async function currentUser(req, env, cfg) {
   return u.exp > Date.now() ? { name: u.name, email: u.email } : null;
 }
 async function signed(env, cfg, u) {
-  const body = btoa(JSON.stringify({ ...u, exp: Date.now() + 90 * 86400e3 }));
+  const body = btoa(JSON.stringify({ ...u, exp: Date.now() + 365 * 86400e3 }));
   return body + "." + (await sign(env, cfg, body));
 }
 async function login(req, env, cfg) {
@@ -236,7 +236,7 @@ async function login(req, env, cfg) {
   if (env.EDIT_ROBIN && env.EDIT_SECRET && ident.toLowerCase() === ROBIN) {
     if (!same(env.EDIT_ROBIN, await sha256(`${ROBIN}:${password}:site-edit`))) return json({ error: "E-mail ou mot de passe incorrect." }, 401);
     const u = { name: "Robin", email: ROBIN };
-    return json({ user: u }, 200, { "set-cookie": setCookie(await signed(env, cfg, u), 90 * 86400) });
+    return json({ user: u }, 200, { "set-cookie": setCookie(await signed(env, cfg, u), 365 * 86400) });
   }
   const a = cfg.auth;
   if (a.type === "espace") {
@@ -249,18 +249,18 @@ async function login(req, env, cfg) {
     if (!r.ok || !m) { const e = await r.json().catch(() => ({})); return json({ error: e.error || "Identifiant ou mot de passe incorrect." }, r.status === 429 ? 429 : 401); }
     const u = await currentUser(new Request(req.url, { headers: { cookie: `${COOKIE}=${m[1]}` } }), env, cfg);
     if (!u) return json({ error: "Ce compte n'a pas accès à la modification du site." }, 403);
-    return json({ user: u }, 200, { "set-cookie": setCookie(m[1], 90 * 86400) });
+    return json({ user: u }, 200, { "set-cookie": setCookie(m[1], 365 * 86400) });
   }
   if (a.type === "motdepasse") {
     const pass = env[a.secret || "ADMIN_PASS"];
     if (!pass || !ident || !same(password, pass)) return json({ error: "Prénom ou mot de passe incorrect." }, 401);
     const u = { name: ident.slice(0, 40), email: "" };
-    return json({ user: u }, 200, { "set-cookie": setCookie(await signed(env, cfg, u), 90 * 86400) });
+    return json({ user: u }, 200, { "set-cookie": setCookie(await signed(env, cfg, u), 365 * 86400) });
   }
   const c = JSON.parse(env.EDIT_COMPTES || "[]").find((x) => x.email.toLowerCase() === ident.toLowerCase());
   if (!c || !same(c.hash, await sha256(`${ident.toLowerCase()}:${password}:${env.EDIT_SECRET}`))) return json({ error: "E-mail ou mot de passe incorrect." }, 401);
   const u = { name: c.name, email: c.email };
-  return json({ user: u }, 200, { "set-cookie": setCookie(await signed(env, cfg, u), 90 * 86400) });
+  return json({ user: u }, 200, { "set-cookie": setCookie(await signed(env, cfg, u), 365 * 86400) });
 }
 
 // ---------------------------------------------------------------- page en mode édition
